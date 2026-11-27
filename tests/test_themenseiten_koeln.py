@@ -13,8 +13,8 @@ from pathlib import Path
 
 import pytest
 
-from pipeline import actors, check, config, dossier, export, freigaben, gebietsseiten, gremien, mitwirken, rssseite, seo, \
-    themenseiten
+from pipeline import actors, check, config, dossier, export, freigaben, gebietsseiten, gremien, mitwirken, prozessbild, \
+    rssseite, seo, themenseiten
 from pipeline.themenseiten import verkehr
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -771,22 +771,26 @@ def test_datenschutz_der_daten():
 
 # --- Seite und Übersicht ----------------------------------------------------------------------------------------------
 
-def _export(tmp_path, monkeypatch, gd=None, ebenen=False, freigabe=True):
+def _export(tmp_path, monkeypatch, gd=None, ebenen=False, freigabe=True, t=None, extra=()):
     """Freigabe an (monkeypatch; mit freigabe=False wie im Repository), Datei dossiers/verkehr.json, .ics und .xml wie
-    export, dazu suche.json und gremien.json; liefert den Ordner data/export/koeln unter tmp_path/_site."""
+    export, dazu suche.json und gremien.json; liefert den Ordner data/export/koeln unter tmp_path/_site. Mit `t` eine
+    andere Beschreibung unter dem Schlüssel „verkehr“ (monkeypatch), mit `extra` weitere Vorlagen."""
     if freigabe:
         monkeypatch.setattr(config, "THEMENSEITEN_FREIGEGEBEN", ("verkehr",))
         monkeypatch.setitem(config.ZUSATZTHEMEN, "themenseiten", True)
+    if t is not None:
+        monkeypatch.setitem(themenseiten.JE_SCHLUESSEL, "verkehr", t)
     base = tmp_path / "_site" / "data" / "export" / "koeln"
     (base / "dossiers").mkdir(parents=True)
     gd = gd or gremien_daten()
-    d = dossier.daten(T, _cache(), {k: "ortsteil:probestadt" for k in _cache()}, gd, {"note": "abgeleitet"})
+    cache = {**_cache(), **{p["source_object"]: p for p in extra}}
+    d = dossier.daten(t or T, cache, {k: "ortsteil:probestadt" for k in cache}, gd, {"note": "abgeleitet"})
     (base / "dossiers" / "verkehr.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
     (base / "dossiers" / "verkehr.ics").write_text("BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n", encoding="utf-8")
     (base / "dossiers" / "verkehr.xml").write_text("<feed/>", encoding="utf-8")
     (base / "gremien.json").write_text(json.dumps(gd, ensure_ascii=False), encoding="utf-8")
     (base / "zeit.json").write_text(json.dumps({"meetings": []}), encoding="utf-8")
-    rows = [[p["reference"], p["name"], p["date"], 0, 0, 0, [], [], [], -1, [], []] for p in _cache().values()]
+    rows = [[p["reference"], p["name"], p["date"], 0, 0, 0, [], [], [], -1, [], []] for p in cache.values()]
     (base / "suche.json").write_text(json.dumps({"rows": rows}, ensure_ascii=False), encoding="utf-8")
     if ebenen:
         (base / "ebenen.json").write_text(json.dumps({"ebenen": [{"key": "fahrradstrassen"}]}), encoding="utf-8")
@@ -810,10 +814,10 @@ class _Tabellen(HTMLParser):
             self.ohne_l += not a.get("data-l")
 
 
-def _seite(tmp_path, monkeypatch, **k):
-    base = _export(tmp_path, monkeypatch, **k)
+def _seite(tmp_path, monkeypatch, t=None, **k):
+    base = _export(tmp_path, monkeypatch, t=t, **k)
     site = tmp_path / "_site"
-    assert dossier.write(T, site, URL, gebietsseiten._page) == [T.pfad]
+    assert dossier.write(t or T, site, URL, gebietsseiten._page) == [T.pfad]
     return site, (site / T.pfad / "index.html").read_text(encoding="utf-8"), base
 
 
@@ -980,7 +984,8 @@ def test_beschreibung_vollstaendig():
         assert set(t.nach_bezirk) <= straenge and set(t.stichprobe_je_strang) <= straenge
         assert t.kandidat and t.stichprobe_ohne and t.stichprobe_nur_gremium <= t.stichprobe_je_strang.get("weitere", 0)
         assert (t.tor_hoechstens is None) == (t.tor_gremien is None)
-        assert t.tor_hoechstens is None or (t.fachausschuss and t.fachausschuss.gruppe == t.tor_gremien.gruppe)
+        assert t.tor_hoechstens is None or (dossier.tor_auswahl(t) and all(
+            a.gruppe == t.tor_gremien.gruppe for a in dossier.tor_auswahl(t)))
 
 
 def test_freigegeben_reihenfolge_und_hauptschalter(monkeypatch):
@@ -1364,3 +1369,220 @@ def test_sammelmarke_zweiter_knopf_zum_schliessen():
     teil = js[js.index("function sammlung"):js.index("function inhalt")]
     assert '"Schließen, zurück zum Bild", "pb-knopf pb-knopf-leise pb-schliessen-unten"' in teil
     assert "schliessen(true)" in teil
+
+
+# --- Mehrere oder keine Fachausschüsse je Thema (Entscheidung 27.11.2026) ---------------------------------------------
+
+AUS1 = ("aus1", "[Testdaten] Ausschuss 1")   # gremien_daten(weitere_ausschuesse=1): Gruppe „ausschuss“, § 21
+ZWEITER = dossier.Auswahl(gruppe="ausschuss", paragraf=21)
+# erfundenes Thema mit zwei Fachausschüssen und der Bahn „tor“ (dossier.TOR, Beschriftung nach der Zahl der
+# Fachausschüsse)
+ZWEI = dataclasses.replace(
+    T, fachausschuss=(verkehr.MOBIL, ZWEITER),
+    bahnen=[("bv", "Bezirks\u00advertretungen"), ("tor", ""), ("fach", "andere Ausschüsse und Gremien"),
+            ("rat", "Haupt\u00adausschuss und Rat")],
+    bahn_regeln=(("bv", verkehr.BV), ("rat", verkehr.RAT), ("rat", verkehr.HAUPT)),
+    sitzungs_gremien=(verkehr.MOBIL, ZWEITER, verkehr.HAUPT, verkehr.RAT, verkehr.BV),
+    punkt_gremien=(verkehr.RAT, verkehr.HAUPT, verkehr.MOBIL, ZWEITER))
+# dasselbe ohne Fachausschuss (nur Wörter im Titel und Folgevorlagen)
+KEINER = dataclasses.replace(ZWEI, fachausschuss=None)
+NUR_AUS1 = vorlage("12/2026", "Bericht zur Probeplanung", stationen=[station(*AUS1, "2026-07-01", "beschlossen")])
+
+
+def _gd_zwei():
+    """gremien.json mit dem zweiten Fachausschuss (§ 21), nächste Sitzung vor der des Mobilitätsausschusses."""
+    gd = gremien_daten(weitere_ausschuesse=1)
+    gd["gremien"][-1].update(sitzungen_12m=3, vorlagen_12m=12, naechste_sitzung=_sitzung("2026-11-25"))
+    return gd
+
+
+def _daten_mit(t, gd=None):
+    cache = {**_cache(), NUR_AUS1["source_object"]: NUR_AUS1}
+    return dossier.daten(t, cache, {k: "ortsteil:probestadt" for k in cache}, gd or _gd_zwei(), {"note": "abgeleitet"},
+                         [{"start": "2025-11-01", "end": None}])
+
+
+def test_ein_fachausschuss_als_auswahl_oder_tupel_gleich():
+    """Ein Fachausschuss bleibt wie bisher: als Auswahl oder als Tupel mit einer Auswahl dieselben Daten und dieselbe
+    Seite; „Wer berät mit“ ein Eintrag (kein Liste), Bahnen wie in der Beschreibung."""
+    assert dossier.tor_auswahl(T) == (verkehr.MOBIL,) and dossier.bahnen(T) == T.bahnen
+    eins = dataclasses.replace(T, fachausschuss=(verkehr.MOBIL,))
+    assert dossier.lauf(eins, gremien_daten()) == dossier.lauf(T, gremien_daten())
+    assert dossier.lauf(T, gremien_daten()).tore == (MOB,) and LAUF.tore == (MOB,)
+    d = daten()
+    assert isinstance(d["wer_beraet_mit"], dict) and dossier.wer_liste(d) == [d["wer_beraet_mit"]]
+    cache = _cache()
+    assert dossier.daten(eins, cache, {k: "ortsteil:probestadt" for k in cache}, gremien_daten(), {"note": "abgeleitet"},
+                         [{"start": "2025-11-01", "end": None}]) == d
+    assert dossier.body(eins, d, "../../") == dossier.body(T, d, "../../")
+    assert dossier._kachel(eins, d) == dossier._kachel(T, d)
+
+
+def test_mehrere_fachausschuesse_oeffnen_das_tor():
+    """Gremium-Tor: Beratung in einem der Fachausschüsse öffnet es; der Grund nennt jeden, in dem die Vorlage beraten
+    ist. Abgesagte Sitzungen zählen nicht, andere Ausschüsse öffnen kein Tor, die Grenze tor_hoechstens gilt wie bisher;
+    ein Ausschuss ohne eindeutigen Eintrag fällt aus, der andere bleibt."""
+    lauf = dossier.lauf(ZWEI, _gd_zwei())
+    assert lauf.tore == (MOB, AUS1) and lauf.tor_keys == {MOB[0], AUS1[0]} and (lauf.tor, lauf.tor_name) == MOB
+
+    def z(name, *st, lauf_=lauf):
+        return dossier.zuordnen(ZWEI, vorlage("1/2026", name, stationen=list(st)), lauf_)
+    assert z("Sachstandsbericht der Verwaltung", station(*AUS1, "2026-04-01")) == (
+        "weitere", "Beratung im [Testdaten] Ausschuss 1")
+    assert z("Sachstandsbericht der Verwaltung", station(*AUS1, "2026-04-01"), station(*MOB, "2026-05-01")) == (
+        "weitere", "Beratung im Mobilitätsausschuss und im [Testdaten] Ausschuss 1")
+    assert z("Radweg an der Probestraße", station(*AUS1, "2026-04-01")) == (
+        "rad_fuss", "Beratung im [Testdaten] Ausschuss 1; Titel: „Radweg“")
+    assert z("Sachstandsbericht", station(*AUS1, "2026-12-09", hinweis="abgesagt")) is None
+    assert z("Sachstandsbericht", station(*AUS1, "2026-12-09", cancelled=1)) is None
+    assert z("Sachstandsbericht", station("fa", "Finanzausschuss", "2026-04-01")) is None
+    vier = (station(*AUS1, "2026-04-01"), station(*MOB, "2026-04-02"), station("ha", "Hauptausschuss", "2026-04-03"),
+            station("fa", "Finanzausschuss", "2026-04-04"))
+    assert z("Sachstandsbericht", *vier) is None
+    assert z("Radweg an der Probestraße", *vier) == (
+        "rad_fuss", "Beratung im Mobilitätsausschuss und im [Testdaten] Ausschuss 1; Titel: „Radweg“")
+    ohne_aus1 = dossier.lauf(ZWEI, gremien_daten())
+    assert ohne_aus1.tore == (MOB,) and dossier.tor_nicht_eindeutig(ZWEI, gremien_daten()) == 1
+    assert z("Sachstandsbericht", station(*AUS1, "2026-04-01"), lauf_=ohne_aus1) is None
+    assert z("Sachstandsbericht", station(*MOB, "2026-04-01"), lauf_=ohne_aus1)[0] == "weitere"
+
+
+def test_mehrere_fachausschuesse_daten_und_bahn():
+    """Daten: „Wer berät mit“ als Liste je Fachausschuss (Felder wie bei einem), Vorlage nur im zweiten Ausschuss im
+    Strang und als Punkt; Bahn TOR für beide Ausschüsse, beschriftet „Fachausschüsse“; weitere Gremien ohne die
+    Fachausschüsse."""
+    d = _daten_mit(ZWEI)
+    w = d["wer_beraet_mit"]
+    assert isinstance(w, list) and [a["key"] for a in w] == [MOB[0], AUS1[0]]
+    assert all(set(a) <= set(gremien.FELDER) | {"zeitraum", "satzung"} and a["satzung"]["url"] == SATZUNG for a in w)
+    assert w[0] == daten()["wer_beraet_mit"] and w[1]["paragraf"] == 21
+    assert set(d) <= set(check.DOSSIER_SCHLUESSEL) and not set(check._schluessel_rekursiv(d)) & check.DOSSIER_VERBOTEN
+    weitere = next(s for s in d["straenge"] if s["key"] == "weitere")["vorlagen"]
+    assert {r["reference"]: r["grund"] for r in weitere}["12/2026"] == "Beratung im [Testdaten] Ausschuss 1"
+    bahn = {p["reference"]: p["bahn"] for p in d["punkte"]}
+    assert bahn["12/2026"] == bahn["5/2026"] == bahn["2/2026"] == dossier.TOR and bahn["1/2026"] == "rat"
+    assert [(m["gremium"], m["bahn"]) for m in d["sitzungen"] if m["key"] in (MOB[0], AUS1[0])] == [
+        (AUS1[1], dossier.TOR), (MOB[1], dossier.TOR)]
+    assert dossier.bahnen(ZWEI) == [("bv", "Bezirks\u00advertretungen"), (dossier.TOR, "Fach\u00adausschüsse"),
+                                    ("fach", "andere Ausschüsse und Gremien"), ("rat", "Haupt\u00adausschuss und Rat")]
+    assert dict(dossier.bahnen(dataclasses.replace(ZWEI, fachausschuss=verkehr.MOBIL)))[dossier.TOR] == "Fach\u00adausschuss"
+    eigen = dataclasses.replace(ZWEI, bahnen=[(dossier.TOR, "Probe\u00adausschüsse"), ("fach", "andere")])
+    assert dossier.bahnen(eigen) == [(dossier.TOR, "Probe\u00adausschüsse"), ("fach", "andere")]
+    je = {e["key"]: e for e in _gd_zwei()["gremien"]}
+    assert dossier.bahn(ZWEI, "fa", "Finanzausschuss", je) == "fach" and dossier.bahn(ZWEI, "ha", "Hauptausschuss", je) == "rat"
+    # weitere Gremien: ohne jeden Fachausschuss (hier der Hauptausschuss als Fachausschuss)
+    ps = [vorlage("1/2026", "Probe", stationen=[station("ha", "Hauptausschuss", "2026-04-01"), station("rat", "Rat", "2026-05-01")])]
+    assert dossier.weitere_gremien(ps, je, {"ha", MOB[0]}) == ["der Rat"]
+    assert dossier.weitere_gremien(ps, je, MOB[0]) == ["der Hauptausschuss", "der Rat"]
+
+
+def test_mehrere_fachausschuesse_seite_links_und_kachel(tmp_path, monkeypatch):
+    """Seite: „Wer berät mit: Fachausschüsse“ mit je Ausschuss Überschrift, Paragraf, Zahlen und Links („Gremien“ und
+    ?gremium_filter= für jeden); Karten-Links für jeden Ausschuss; Bahnspalte „Fachausschüsse“; Kachel mit der frühesten
+    nächsten Sitzung der Fachausschüsse, ohne Sitzung mit allen Namen."""
+    site, html, _ = _seite(tmp_path, monkeypatch, t=ZWEI, gd=_gd_zwei(), extra=[NUR_AUS1])
+    assert '<h2 id="fachausschuss" tabindex="-1">Wer berät mit: Fachausschüsse</h2>' in html
+    wer = html[html.index('id="fachausschuss"'):html.index('id="sitzungen"')]
+    assert wer.index("<h3>Mobilitätsausschuss</h3>") < wer.index("<h3>[Testdaten] Ausschuss 1</h3>")
+    assert wer.count("Einer von 2 Fachausschüssen für dieses Thema laut") == 2 and "§ 21 der Zuständigkeitsordnung" in wer
+    assert "In den 12 Monaten bis 21.11.2026: 3 Sitzungen, 12 Vorlagen beraten" in wer
+    for key in (MOB[0], AUS1[0]):
+        assert f'href="../../?wer=gremien&amp;kennung={key}"' in wer and f'href="../../?gremium_filter={key}"' in wer
+    assert '<span class="visually-hidden"> ([Testdaten] Ausschuss 1)</span>' in wer and wer.count('href="../../?wer=gremien"') == 1
+    assert "Vorlagen dieses Themas beraten außerdem" in wer
+    nav = re.search(r'<nav class="thema-sprung".*?</nav>', html).group(0)
+    assert re.findall(r'href="#([^"]+)"', nav) == ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"]
+    assert '<span class="pb-bahn">Fach\u00adausschüsse</span>' in html
+    assert ('<a class="pb-knopf pb-knopf-leise" href="../../?gremium_filter=mob-1a2b3c4d">Vorlagen des '
+            "Mobilitätsausschusses: Mobilitätsausschuss</a>") in html
+    assert ('<a class="pb-knopf pb-knopf-leise" href="../../?gremium_filter=aus1">Vorlagen des Mobilitätsausschusses: '
+            "[Testdaten] Ausschuss 1</a>") in html
+    assert "Die Zuordnung folgt festen Regeln: Beratung in einem der Fachausschüsse, Wörter im Titel" in html
+    d = json.loads((site / "data" / "export" / "koeln" / "dossiers" / "verkehr.json").read_text(encoding="utf-8"))
+    kachel = dossier._kachel(ZWEI, d)
+    assert 'Nächste Sitzung: [Testdaten] Ausschuss 1, <time datetime="2026-11-25">Mi. 25.11.2026</time>' in kachel
+    leer = {"straenge": [], "meta": {}, "heute": "2026-11-21", "wer_beraet_mit": [{"key": "a", "name": "A"},
+                                                                                   {"key": "b", "name": "B"}]}
+    assert "Keine kommende Sitzung der Gremien A und B eingetragen" in dossier._kachel(ZWEI, leer)
+    assert dossier.uebersicht([ZWEI], site, URL, gebietsseiten._page) == ["thema/"]
+    assert "feste Regeln (Beratung in einem Fachausschuss des Themas, Wörter im Titel, Folgevorlagen)" in (
+        site / "thema" / "index.html").read_text(encoding="utf-8")
+
+
+def test_ohne_fachausschuss_kein_tor_kein_abschnitt_keine_bahn(tmp_path, monkeypatch):
+    """Thema ohne Fachausschuss (None): kein Tor, Zuordnung nur über Wörter im Titel und Folgevorlagen; kein Abschnitt
+    „Wer berät mit“, kein Sprungziel, keine Bahn TOR und keine Lücke dafür, kein Link auf Vorlagen eines Gremiums, keine
+    Sitzungszeile in der Kachel; check meldet nichts."""
+    gd = _gd_zwei()
+    lauf = dossier.lauf(KEINER, gd)
+    assert lauf.tore == () and lauf.tor is None and dossier.tor_auswahl(KEINER) == ()
+    assert dossier.zuordnen(KEINER, vorlage("1/2026", "Sachstandsbericht", stationen=[station(*MOB, "2026-04-01")]), lauf) is None
+    assert dossier.zuordnen(KEINER, vorlage("1/2026", "Radweg an der Probestraße", stationen=[station(*MOB, "2026-04-01")]),
+                            lauf) == ("rad_fuss", "Titel: „Radweg“")
+    assert [k for k, _ in dossier.bahnen(KEINER)] == ["bv", "fach", "rat"]
+    assert prozessbild.hoehe(KEINER) == prozessbild.hoehe(ZWEI) - prozessbild.BAHN
+    d = _daten_mit(KEINER, gd)
+    assert "wer_beraet_mit" not in d and dossier.wer_beraet_mit(KEINER, gd) is None
+    assert all(p["bahn"] in ("bv", "fach", "rat") for p in d["punkte"] + d["sitzungen"])
+    site, html, base = _seite(tmp_path, monkeypatch, t=KEINER, gd=gd)
+    assert 'id="fachausschuss"' not in html and "Wer berät mit" not in html and "?gremium_filter=" not in html
+    assert html.count('<span class="pb-bahn">') == 3 and "Fach\u00adausschu" not in html
+    nav = re.search(r'<nav class="thema-sprung".*?</nav>', html).group(0)
+    assert re.findall(r'href="#([^"]+)"', nav) == ["sitzungen", "mitwirken", "vorlagen"]
+    assert "Die Zuordnung folgt festen Regeln: Wörter im Titel und Folgevorlagen" in html
+    doc = json.loads((base / "dossiers" / "verkehr.json").read_text(encoding="utf-8"))
+    assert "kachel-sitzung" not in dossier._kachel(KEINER, doc)
+    assert dossier.uebersicht([KEINER], site, URL, gebietsseiten._page) == ["thema/"]
+    assert "feste Regeln (Wörter im Titel, Folgevorlagen)" in (site / "thema" / "index.html").read_text(encoding="utf-8")
+    monkeypatch.setattr(config, "MEETINGS", tmp_path / "fehlt.json")
+    befunde, _ = check.dossiers(base, umgebung={})
+    assert befunde == [], befunde
+
+
+def test_check_jeder_fachausschuss_eindeutig(tmp_path, monkeypatch):
+    """check.dossiers: mit zwei eindeutigen Fachausschüssen kein Befund; fehlt einer in gremien.json oder passt er auf
+    zwei Einträge, ein Befund je Ausschuss."""
+    monkeypatch.setattr(config, "MEETINGS", tmp_path / "fehlt.json")
+    base = _export(tmp_path / "a", monkeypatch, t=ZWEI, gd=_gd_zwei())
+    befunde, fehlend = check.dossiers(base, umgebung={})
+    assert befunde == [] and len(fehlend) == 1, befunde
+    base = _export(tmp_path / "b", monkeypatch, t=ZWEI, gd=gremien_daten())
+    befunde, _ = check.dossiers(base, umgebung={})
+    assert befunde == ["Themenseite verkehr: Fachausschuss nicht eindeutig in gremien.json (kein Gremium-Tor): 1"]
+    breit = dataclasses.replace(ZWEI, fachausschuss=(verkehr.MOBIL, ZWEITER, dossier.Auswahl(gruppe="ausschuss")))
+    base = _export(tmp_path / "c", monkeypatch, t=breit, gd=_gd_zwei())
+    befunde, _ = check.dossiers(base, umgebung={})
+    assert befunde == ["Themenseite verkehr: Fachausschuss nicht eindeutig in gremien.json (kein Gremium-Tor): 1"]
+
+
+def test_themenfeed_mit_zweitem_fachausschuss(tmp_path, monkeypatch):
+    """Der Themenfeed folgt der Zuordnung: eine Vorlage nur im zweiten Fachausschuss steht darin, ohne Fachausschuss nicht."""
+    monkeypatch.setattr(config, "THEMENSEITEN_FREIGEGEBEN", ("verkehr",))
+    monkeypatch.setitem(config.ZUSATZTHEMEN, "themenseiten", True)
+    monkeypatch.setattr(config, "MEETINGS", tmp_path / "fehlt.json")
+    monkeypatch.setattr(config, "LEGISLATIVE_TERMS", tmp_path / "fehlt_terms.json")
+    p = dict(NUR_AUS1, amt=None, steps=[])
+    for t, ordner, drin in ((ZWEI, "zwei", True), (KEINER, "keiner", False)):
+        monkeypatch.setitem(themenseiten.JE_SCHLUESSEL, "verkehr", t)
+        export._themenseiten(tmp_path / ordner, {"a": p}, {"a": "ortsteil:probestadt"}, [], _gd_zwei(), {})
+        feed = (tmp_path / ordner / "dossiers" / "verkehr.xml").read_text(encoding="utf-8")
+        assert ("Bericht zur Probeplanung" in feed) is drin, ordner
+
+
+def test_pruefbogen_mit_mehreren_fachausschuessen(tmp_path):
+    """Prüfbogen (dossier.stichprobe): nur über den zweiten Fachausschuss zugeordnete Vorlagen stehen im Strang des Tors,
+    eine nicht zugeordnete Vorlage mit Beratung dort in der Gegenprobe; die Zählzeilen nennen die Fachausschüsse und wie
+    viele davon eindeutig sind."""
+    import csv
+    haushalt = vorlage("13/2026", "Haushaltsplan: Teilplan Probe", stationen=[station(*AUS1, "2026-07-02")])
+    papiere = {p["source_object"]: p for p in (NUR_AUS1, haushalt)}
+    for gd, eindeutig, ziel in ((_gd_zwei(), "2", tmp_path / "a"), (gremien_daten(), "1", tmp_path / "b")):
+        bogen = dossier.stichprobe(ZWEI, papiere, gd, ziel, [{"start": "2025-11-01"}])
+        with (ziel / "zahlen_verkehr.tsv").open(encoding="utf-8") as f:
+            zahlen = {(z[0], z[1]): z[2] for z in csv.reader(f, delimiter="\t")}
+        assert zahlen[("tor", "Fachausschüsse des Gremium-Tors")] == "2"
+        assert zahlen[("tor", "davon eindeutig in gremien.json")] == eindeutig
+    a = {z[3]: z for z in dossier.stichprobe(ZWEI, papiere, _gd_zwei(), tmp_path / "c", [{"start": "2025-11-01"}])}
+    assert a["[Testdaten] Bericht zur Probeplanung"][6] == "Beratung im [Testdaten] Ausschuss 1"
+    assert a["[Testdaten] Haushaltsplan: Teilplan Probe"][5] == "nicht zugeordnet (Gegenprobe)"
+    assert bogen == []   # ohne eindeutigen zweiten Ausschuss: weder zugeordnet noch Gegenprobe

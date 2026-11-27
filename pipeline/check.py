@@ -1636,8 +1636,9 @@ def dossiers(base=None, umgebung=None):
       liegt dort keine Datei; ein freigegebenes Thema ohne Prüfung von Hand (themenseiten.geprueft) ist ein Befund,
       außer beim Prüfschalter mit Testdaten;
     - je Thema: nur die Schlüssel DOSSIER_SCHLUESSEL, kein Feldname, der auf Personen deutet (PERSONENFELD), keiner aus
-      DOSSIER_VERBOTEN; Datenstand wie gremien.json; der Fachausschuss steht eindeutig in gremien.json (sonst kein
-      Gremium-Tor); „Wer berät mit“ und die Sitzungen gleich der Rechnung aus gremien.json (dossier.wer_beraet_mit,
+      DOSSIER_VERBOTEN; Datenstand wie gremien.json; jeder Fachausschuss des Themas (Thema.fachausschuss: einer oder
+      mehrere; ohne keiner, kein Befund) steht eindeutig in gremien.json (sonst kein Gremium-Tor über ihn; gezählt
+      dossier.tor_nicht_eindeutig); „Wer berät mit“ und die Sitzungen gleich der Rechnung aus gremien.json (dossier.wer_beraet_mit,
       dossier.sitzungen, ohne Sitzungen für das Digitale Berichtswesen nach zeit.json, dossier.berichtssitzungen); jede Drucksache steht in suche.json, mit gleichem (maskiertem) Titel; kein Punkt einer Art,
       die nie ein Punkt ist (dossier.punkt_art, Eingaben);
     - der Themenkalender enthält genau die Sitzungen der Gremien des Themas ab 30 Tagen vor dem Datenstand aus zeit.json
@@ -1698,8 +1699,7 @@ def dossiers(base=None, umgebung=None):
         fehler["Feldnamen, die auf Personen deuten"] = _personenfelder(doc)
         fehler["entfallene Felder (DOSSIER_VERBOTEN)"] = sum(k in DOSSIER_VERBOTEN for k in _schluessel_rekursiv(doc))
         fehler["Datenstand anders als gremien.json"] = int(doc.get("heute") != gd["meta"].get("datenstand"))
-        fehler["Fachausschuss nicht eindeutig in gremien.json (kein Gremium-Tor)"] = int(
-            bool(t.fachausschuss) and dossier.fachausschuss(t, gd) is None)
+        fehler["Fachausschuss nicht eindeutig in gremien.json (kein Gremium-Tor)"] = dossier.tor_nicht_eindeutig(t, gd)
         fehler["„Wer berät mit“ anders als gremien.json"] = int(doc.get("wer_beraet_mit") != dossier.wer_beraet_mit(
             t, gd, bericht))
         fehler["Sitzungen anders als gremien.json"] = int(doc.get("sitzungen") != dossier.sitzungen(t, gd, je_key, bericht))

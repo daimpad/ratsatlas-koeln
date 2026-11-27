@@ -122,6 +122,17 @@ def test_pruefbogen_aus_dem_paket(tmp_path):
     assert not any(k[0] == "hinweis" for k in zahlen)
 
 
+def test_zahlen_nennen_die_fachausschuesse(tmp_path):
+    """Entscheidung 27.11.2026: Die Zählzeilen nennen die Fachausschüsse des Gremium-Tors und wie viele davon eindeutig
+    in gremien.json stehen (Verkehr: einer, eindeutig)."""
+    quelle, ziel = _paket(tmp_path / "paket"), tmp_path / "bogen"
+    r = _lauf(quelle, ziel, tmp_path)
+    assert r.returncode == 0, r.stderr[-2000:]
+    zahlen = {(z[0], z[1]): z[2] for z in _tsv(ziel / "zahlen_verkehr.tsv")[1:]}
+    assert zahlen[("tor", "Fachausschüsse des Gremium-Tors")] == "1"
+    assert zahlen[("tor", "davon eindeutig in gremien.json")] == "1"
+
+
 def test_ziehung_wiederholbar(tmp_path):
     """Gleiche Quelle, gleiche Ziehung (random.Random(2026)): zwei Läufe ergeben dieselben Dateien."""
     quelle = _paket(tmp_path / "paket")

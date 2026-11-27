@@ -267,3 +267,24 @@ def test_legende_erklaert_die_nummer_im_punkt():
     text = prozessbild.abschnitt(T, daten(), "../../")
     assert "Die Zahl in einem einzelnen Punkt ist seine Nummer in der Liste" in text
     assert "die Zahl einer Sammelmarke die Anzahl ihrer Einträge" in text
+
+
+def test_bahn_der_fachausschuesse_in_bild_und_spalte():
+    """Entscheidung 27.11.2026: Die Bahn TOR heißt bei mehreren Fachausschüssen „Fachausschüsse“ und trägt ihre Punkte
+    und Sitzungen; ohne Fachausschuss fehlt sie in Spalte und Bild, ohne leere Zeile."""
+    from test_themenseiten_koeln import KEINER, ZWEI, _daten_mit
+    d = _daten_mit(ZWEI)
+    spalte = prozessbild.bahnen_spalte(ZWEI)
+    assert spalte.count('<span class="pb-bahn">') == 4 and '<span class="pb-bahn">Fach\u00adausschüsse</span>' in spalte
+    svg = prozessbild.svg(ZWEI, d, "../../")
+    assert svg.count(f'width="{prozessbild.W}" height="{prozessbild.BAHN}"') == 4
+    oben = prozessbild._zeile(ZWEI, dossier.TOR)
+    tor = [m for m in prozessbild.lage(ZWEI, d) if m["bahn"] == dossier.TOR]
+    assert tor and all(oben < m["y"] < oben + prozessbild.BAHN for m in tor)
+    k = _daten_mit(KEINER)
+    assert prozessbild.bahnen_spalte(KEINER).count('<span class="pb-bahn">') == 3
+    svg = prozessbild.svg(KEINER, k, "../../")
+    h = prozessbild.hoehe(KEINER)
+    assert svg.count(f'width="{prozessbild.W}" height="{prozessbild.BAHN}"') == 3 and f'height="{h}" viewBox="0 0 {prozessbild.W} {h}"' in svg
+    with pytest.raises(ValueError):
+        prozessbild._zeile(KEINER, dossier.TOR)
