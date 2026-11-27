@@ -9,9 +9,9 @@ ein Entwurf (entwuerfe): nur Prüfbogen, kein Export, keine Seite. Die Themendat
 sind nicht übernommen (Antwort 4 A zum Plan, 25.11.2026); die übrigen Kölner Themen entstehen einzeln als neue Dateien.
 """
 from .. import config
-from . import verkehr
+from . import beteiligung, kultur, verkehr, wirtschaft
 
-ALLE = [verkehr.THEMA]
+ALLE = [verkehr.THEMA, kultur.THEMA, wirtschaft.THEMA, beteiligung.THEMA]
 JE_SCHLUESSEL = {t.key: t for t in ALLE}
 
 
