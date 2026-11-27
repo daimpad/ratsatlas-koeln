@@ -939,7 +939,7 @@ def test_freigabe_verkehr_im_repository():
     if config.themen_pruefung():
         pytest.skip("Prüfschalter gesetzt")
     assert config.THEMENSEITEN_FREIGEGEBEN == ("verkehr",) and config.ZUSATZTHEMEN["themenseiten"] is True
-    assert themenseiten.freigegeben() == [T] and themenseiten.entwuerfe() == [] and themenseiten.geprueft(T)
+    assert themenseiten.freigegeben() == [T] and T not in themenseiten.entwuerfe() and themenseiten.geprueft(T)
     assert T.pruefung_datum == "2026-11-25"
     assert T.pruefung_text == ("Eine Stichprobe von 32 Vorlagen wurde am 25.11.2026 geprüft (Vorschlag einer KI, im "
                                "Gespräch von Hand bestätigt: 19 passend, 3 teilweise, 1 unpassend, 3 ohne angezeigten "
@@ -996,9 +996,9 @@ def test_freigegeben_reihenfolge_und_hauptschalter(monkeypatch):
     assert [t.key for t in themenseiten.freigegeben()] == ["kultur", "verkehr"]
     monkeypatch.setattr(config, "THEMENSEITEN_FREIGEGEBEN", ("verkehr",))
     assert [t.key for t in themenseiten.freigegeben()] == ["verkehr"]
-    assert [t.key for t in themenseiten.entwuerfe()] == []
+    assert [t.key for t in themenseiten.entwuerfe()] == [t.key for t in themenseiten.ALLE if t.key != "verkehr"]
     monkeypatch.setitem(config.ZUSATZTHEMEN, "themenseiten", False)
-    assert themenseiten.freigegeben() == [] and [t.key for t in themenseiten.entwuerfe()] == ["verkehr"]
+    assert themenseiten.freigegeben() == [] and themenseiten.entwuerfe() == themenseiten.ALLE
     monkeypatch.setitem(config.ZUSATZTHEMEN, "themenseiten", True)
     monkeypatch.setattr(config, "THEMENSEITEN_FREIGEGEBEN", ("schule",))
     with pytest.raises(SystemExit):
@@ -1172,7 +1172,9 @@ def test_keine_bonner_reste():
         for wort in ("Bonn", "bonn.de", "bonn.biz", "OParl-Lite", "Bürgerantrag", "21 Tage", "GeschO § 26", "§ 27",
                      "zwei Wochen", "allris-bonn", "FRIST_TAGE", "cairosvg", 'property="og:', "Nordbrücke"):
             assert wort not in text, (datei, wort)
-    assert [p.name for p in sorted((ROOT / "pipeline" / "themenseiten").glob("*.py"))] == ["__init__.py", "verkehr.py"]
+    # nur Kölner Themendateien, je registriertem Thema eine (Schlüssel = Dateiname), keine Dateien der Vorlage
+    assert [p.name for p in sorted((ROOT / "pipeline" / "themenseiten").glob("*.py"))] == sorted(
+        ["__init__.py", *(f"{t.key}.py" for t in themenseiten.ALLE)])
 
 
 def _quellen_js():
