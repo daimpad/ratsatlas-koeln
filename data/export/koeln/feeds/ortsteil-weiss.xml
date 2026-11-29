@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-weiss</id>
 <title>Ratsatlas Köln – Weiß</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Weiß</subtitle>
-<updated>2026-11-27T00:00:00Z</updated>
+<updated>2026-11-29T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-weiss.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136043#vorlage</id>
+<title>Neue Vorlage 3429/2026: Verlängerung der Rampen der Fähre Weiß-Zündorf, Unbeantwortete Anfrage der SPD-Fraktion (AN/1799/2026) aus der Sitzung am 16.11.2026</title>
+<updated>2026-11-29T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#3429/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135994#vorlage</id>
 <title>Neue Vorlage 3401/2026: Ergänzung der Stellungnahme der Fachverwaltung aus der Sitzung der BV 2 am 16.11.2026 zum Beschluss 1469/2026</title>
@@ -700,12 +707,5 @@
 <updated>2022-12-05T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#AN/0288/2020"/>
 <summary>Entscheidung am 2022-12-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/112013#beratung-2022-12-05-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 3927/2022 Sachstand Umgestaltung Spielplatz Zum Hedelsberg / Im Salzgrund</title>
-<updated>2022-12-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#3927/2022"/>
-<summary>Kenntnisnahme (Mitteilung) am 2022-12-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
