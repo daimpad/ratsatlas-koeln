@@ -470,10 +470,14 @@ def export_all():
     publish.write_feeds(out / "feeds", areas, cache, names, home, slug, feed_grenze(stand))
     zahl_sitzungen = {}
     meetings = _meetings(db, zahl_sitzungen)
+    # ohne Sitzungen nur für das Digitale Berichtswesen (Entscheidung 25.11.2026 (2) (9) A, 30.11.2026 (2)): dieselbe
+    # Liste wie in zeit.json (_time_index) für termine.ics, gremien.json und „Aktuell in Köln“
+    sitzungen = proc.ohne_berichtssitzungen(meetings)
     print(zeile_beginn(meetings))
     print(zeile_sitzungsnamen(zahl_sitzungen))
-    print(zeile_hinweise(meetings))
-    publish.write_calendar(out / "termine.ics", meetings)
+    print(zeile_hinweise(sitzungen))
+    print(zeile_berichtswesen(meetings))
+    publish.write_calendar(out / "termine.ics", sitzungen)
     # Stationen der Prozesslinie (Hinweis aus dem Sitzungsnamen, Kennung des Gremiums) und, mit Freigabe „gremien“,
     # gremien.json und aemter.json (Entscheidung 21.11.2026 (2), Pull Request 4a); ohne Vorlagen (Kartenvorschau) wie
     # zeit.json keine der beiden Dateien
@@ -485,7 +489,7 @@ def export_all():
     if cache and gremien.an():
         # Liste der Sitzungen nicht aktuell: keine nächste Sitzung (gremien.sitzungsliste); Vorlagen in keiner
         # Gebietsdatei nur für das Log (sie zählen nicht bei vorlagen_12m). Der Inhalt dient den Themenseiten
-        gremien_daten = gremien.schreiben(out / gremien.DATEI, db, meetings, in_gebieten,
+        gremien_daten = gremien.schreiben(out / gremien.DATEI, db, sitzungen, in_gebieten,
                           stichtag(kalendertag_des_abrufs(stand), _stand()), gremien.sitzungsliste(_stand()),
                           [cache[pid] for pid in sorted(set(cache) - set(heimat))])
         aufbau = aemter.aufbau()
@@ -522,7 +526,7 @@ def export_all():
     # Übersichtskarte: Vorlagen der letzten zwölf Monate und auffälliges Thema je Gebiet
     gebietszahlen.annotate(index, areas, cache, stand or datetime.now(timezone.utc).isoformat())
     # „Aktuell in Köln“ (Entscheidung 19.11.2026 (1) (E)): nur, wenn mindestens eine Karte Daten hat
-    aktuell = _aktuell(cache, _heimat(areas), ortsname, meetings, heute, _stand())
+    aktuell = _aktuell(cache, _heimat(areas), ortsname, sitzungen, heute, _stand())
     if aktuell:
         index["aktuell"] = aktuell
     # ausgesetzte Listen (sessionnet, Entscheidung 13.11.2026) nur, wenn es welche gibt: sonst bleibt index.json gleich
@@ -543,7 +547,8 @@ def _themenseiten(out, cache, home, meetings, gremien_daten, meta):
     """Themenseiten (pipeline/dossier.py), nur für freigegebene Themen (themenseiten.freigegeben): je Thema
     dossiers/<key>.json, der Kalender mit allen Sitzungen der Gremien des Themas ab 30 Tagen vor dem Datenstand (über
     die Organisationen der Sitzungen in meetings.json, gremien.organisationen_der_sitzungen, nicht über den Namen; Absage
-    nach export.absage wie in termine.ics) und der Feed mit den Vorlagen der Stränge. Setzt gremien.json voraus
+    nach export.absage wie in termine.ics; ohne Sitzungen nur für das Digitale Berichtswesen wie zeit.json,
+    process.ohne_berichtssitzungen) und der Feed mit den Vorlagen der Stränge. Setzt gremien.json voraus
     (Freigabe „gremien“): ohne Vorlagen (Kartenvorschau) keine Themenseiten, sonst bricht der Export ab."""
     themen = themenseiten.freigegeben()
     if not themen:
@@ -564,11 +569,13 @@ def _themenseiten(out, cache, home, meetings, gremien_daten, meta):
         _dump(out / "dossiers" / f"{t.key}.json", thema)
         oparl = {e["source_object"] for a in t.sitzungs_gremien for e in dossier.gremien_auswahl(gremien_daten, a)}
         publish.write_calendar(out / "dossiers" / f"{t.key}.ics",
-                               [m for m in meetings if oparl & set(orgs_je_sitzung.get(m["source_object"]) or ())],
+                               [m for m in proc.ohne_berichtssitzungen(meetings)
+                                if oparl & set(orgs_je_sitzung.get(m["source_object"]) or ())],
                                date.fromisoformat(heute))
         # Feed nach Vorlage (Schlüssel aus dossier.daten), nicht nach Drucksache: eine zweite Vorlage mit derselben
         # Drucksache, aber ohne Zuordnung, stünde sonst im Feed und nicht auf der Seite. Keine Einträge nach dem
         # Datenstand (bis): Sitzungen für das Digitale Berichtswesen tragen ein Ergebnis mit einem Tag in der Zukunft
+        # (seit dem 30.11.2026 lässt publish.events ihre Ereignisse in allen Feeds aus; `bis` bleibt)
         publish.write_topic_feed(out / "dossiers" / f"{t.key}.xml", t.key,
                                  t.titel, [(pid, p) for pid, p in cache.items() if pid in zugeordnet],
                                  home, f"{config.SITE_URL}{t.pfad}", bis=heute)
@@ -799,7 +806,8 @@ def _aktuell(cache, home, ortsname, meetings, heute, stand):
       „abgesagt“ aus dem Namen, hinweis_sitzung; seit der Entscheidung 21.11.2026 (1) (c) (9) über absage, dieselbe
       Regel wie termine.ics und audit_zeit.tsv: Sie gelten nicht als nächste Sitzung und belegen keinen Platz), nach
       Tag und Uhrzeit; eine Sitzung ohne Uhrzeit (00:00 Uhr in Köln, _meetings) steht hinter denen mit Uhrzeit am
-      selben Tag, sonst gilt die Reihenfolge von _meetings. Alle Sitzungen am
+      selben Tag, sonst gilt die Reihenfolge von _meetings. Sitzungen nur für das Digitale Berichtswesen übergibt
+      export_all nicht (process.ohne_berichtssitzungen, Entscheidung 30.11.2026 (2)). Alle Sitzungen am
       Stichtag und dazu höchstens AKTUELL_SITZUNGEN spätere: Der nächtliche Lauf beginnt um 22:10 Uhr UTC, im Winter
       also um 23:10 Uhr Kölner Zeit, der Stichtag ist dann der Abend des Laufs. Seine Sitzungen sind vergangen, sobald
       Besucher:innen die Seite am nächsten Tag öffnen; zählten sie mit, könnten sie alle Plätze belegen, und die Karte
@@ -945,9 +953,11 @@ def _months(first, last):
 
 def _time_index(db, areas, cache):
     """Monatszählungen je Gebiet für zwei Zeitdimensionen: Datum der Vorlage (belegt) und
-    Sitzungsdatum der Beratungen (abgeleitet über die Verknüpfung mit der Sitzung); dazu Sitzungen und Wahlperioden."""
+    Sitzungsdatum der Beratungen (abgeleitet über die Verknüpfung mit der Sitzung); dazu Sitzungen und Wahlperioden.
+    Sitzungen nur für das Digitale Berichtswesen fehlen in `meetings` (process.ohne_berichtssitzungen), und ihre
+    Stationen zählen nicht bei „sitzung“ (process.berichtsschritte; Entscheidung 30.11.2026 (2))."""
     from collections import Counter
-    meetings = _meetings(db)
+    meetings = proc.ohne_berichtssitzungen(_meetings(db))
     papers = list(cache.values())
     dates = [p["date"] for p in papers if p["date"]] + [m["date"] for m in meetings]
     months = _months(min(d for d in dates if d >= "2019")[:7], max(dates)[:7])
@@ -962,8 +972,10 @@ def _time_index(db, areas, cache):
             p = by_ref[pid]
             if p["date"] and p["date"][:7] in pos:
                 vorlage[p["paper_type"] if p["paper_type"] in types else "Sonstige"][pos[p["date"][:7]]] += 1
-            for st in p["steps"]:
-                if st["typ"] in ("beratung", "entscheidung") and st.get("date") and st["date"][:7] in pos:
+            bericht = proc.berichtsschritte(p)
+            for i, st in enumerate(p["steps"]):
+                if (st["typ"] in ("beratung", "entscheidung") and st.get("date") and st["date"][:7] in pos
+                        and i not in bericht):
                     sitzung[pos[st["date"][:7]]] += 1
         return {"vorlage": {k: v for k, v in vorlage.items() if any(v)}, "sitzung": sitzung}
 
@@ -1066,10 +1078,20 @@ def hinweis_station(station, namen):
 
 
 def zeile_hinweise(meetings):
-    """Zeile im Log von `export`, nur Zahlen (Entscheidung 20.11.2026 (7) (b)): Sitzungen aus _meetings (alle in
-    zeit.json, auch vergangene und abgesagte) je Hinweis zum Stand aus dem Namen (hinweis_sitzung)."""
+    """Zeile im Log von `export`, nur Zahlen (Entscheidung 20.11.2026 (7) (b)): Sitzungen wie in zeit.json (alle,
+    auch vergangene und abgesagte; seit dem 30.11.2026 ohne die Sitzungen nur für das Digitale Berichtswesen,
+    process.ohne_berichtssitzungen) je Hinweis zum Stand aus dem Namen (hinweis_sitzung)."""
     n = {h: sum(m.get("hinweis") == h for m in meetings) for h in ("abgesagt", "verschoben")}
     return f"Sitzungen mit Hinweis zum Stand aus dem Namen: abgesagt {n['abgesagt']}, verschoben {n['verschoben']}"
+
+
+def zeile_berichtswesen(meetings):
+    """Zeile im Log von `export`, nur Zahlen (Entscheidung 30.11.2026 (2)): Sitzungen aus _meetings nur für das
+    Digitale Berichtswesen (process.berichtssitzung), die in zeit.json, termine.ics, den Themenkalendern, gremien.json
+    und „Aktuell in Köln“ fehlen."""
+    n = sum(proc.berichtssitzung(m.get("name")) for m in meetings)
+    return (f"Sitzungen nur für das Digitale Berichtswesen (nicht in zeit.json, im Kalender, in gremien.json und "
+            f"„Aktuell in Köln“): {n}")
 
 
 # Grund einer Absage (absage) in Worten, für audit_zeit.tsv (time_audit_rows) und verifikation_zeit.tsv
@@ -1094,6 +1116,21 @@ def absage(m):
     if m.get("hinweis") == "abgesagt":
         return "name"
     return None
+
+
+def verschobene_tage(meetings):
+    """Paare (Gremium, Kölner Tag), an denen alle nicht abgesagten Sitzungen des Gremiums (absage) laut Namen verschoben
+    sind (Hinweis „verschoben“, hinweis_sitzung), für den Zusatz publish.ZUSATZ_VERSCHOBEN in audit_zeit.tsv
+    (time_audit_rows) und verifikation_zeit.tsv (verify.verify_time; Entscheidung 21.11.2026 (3), #47 (1), umgesetzt am
+    30.11.2026 (2)). Lauf 70 zeigte: Solche Sitzungen stehen auf dem alten Tag. Sie zählen weiter als Sitzung
+    (sitzungstage), nur der Zusatz kommt hinzu; ist am selben Tag eine andere Sitzung des Gremiums weder abgesagt noch
+    verschoben, entfällt er."""
+    tage = {}
+    for m in meetings:
+        if not absage(m):
+            k = (m["gremium"], m["date"])
+            tage[k] = tage.get(k, True) and m.get("hinweis") == "verschoben"
+    return {k for k, v in tage.items() if v}
 
 
 def sitzungstage(meetings):
@@ -1332,8 +1369,12 @@ def time_audit_rows(papers, meetings):
     Vorher stand „keine Sitzung …“ nur, wenn alle Sitzungen des Gremiums an dem Tag OParl `cancelled` trugen; eine
     Sitzung mit Absage nur im Namen zählte als Treffer („Sitzung des Gremiums …“ ohne Zusatz). Da die Stadt OParl
     `cancelled` bei keiner Sitzung setzt (absage), bekommen in Köln bisherige Treffer den Zusatz; die Zeilen mit „keine
-    Sitzung …“ bleiben dieselben."""
+    Sitzung …“ bleiben dieselben. Sind alle nicht abgesagten Sitzungen des Gremiums an dem Tag laut Namen verschoben
+    (verschobene_tage), steht hinter „Sitzung des Gremiums …“ der Zusatz publish.ZUSATZ_VERSCHOBEN („ (laut
+    Sitzungsnamen verschoben)“; Entscheidung 21.11.2026 (3), #47 (1), seit dem 30.11.2026), die Zeile zählt weiter als
+    Treffer."""
     tage = sitzungstage(meetings)
+    verschoben = verschobene_tage(meetings)
     rows = []
     for p in papers:
         rows.append([p["reference"], "datum_vorlage", p["date"] or "", config.QUELLE_OPARL,
@@ -1346,7 +1387,8 @@ def time_audit_rows(papers, meetings):
                     sitzung = "Sitzung des Gremiums an diesem Tag in der OParl-API der Stadt"
                     rows.append([p["reference"], dim, st["date"], config.QUELLE_SITZUNG, "abgeleitet",
                                  f"keine {sitzung}" if k not in tage
-                                 else f"{sitzung}, {ABSAGE_TEXT[tage[k]]}" if tage[k] else sitzung])
+                                 else f"{sitzung}, {ABSAGE_TEXT[tage[k]]}" if tage[k]
+                                 else sitzung + (publish.ZUSATZ_VERSCHOBEN if k in verschoben else "")])
                 else:
                     rows.append([p["reference"], dim, "", "", "unklar", "Beratung ohne verknüpfte Sitzung"])
             elif st["typ"] == "folgevorlage":

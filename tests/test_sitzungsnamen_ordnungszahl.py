@@ -265,7 +265,9 @@ def test_kette_namen_unveraendert(oparl, capsys):
     assert erwartet["o6"] == "Rat"
     for k, (name, _) in SITZUNGEN.items():
         assert zeit[k]["name"] == name and zeit[k]["gremium"] == erwartet[k], k
-        assert publish.ics_sitzungsname(ics[k]["DESCRIPTION"]) == name and ics[k]["SUMMARY"] == erwartet[k], k
+        # Zusatz „verschoben“ aus dem Namen seit dem 30.11.2026 (2), #47 (1) (publish.zusatz_termin)
+        assert publish.ics_sitzungsname(ics[k]["DESCRIPTION"]) == name, k
+        assert ics[k]["SUMMARY"] == erwartet[k] + publish.zusatz_termin(zeit[k]), k
     for k in list(SITZUNGEN)[:6]:
         assert aktuell[k]["gremium"] == erwartet[k], k
     for pfad in (base / "zeit.json", base / "termine.ics"):

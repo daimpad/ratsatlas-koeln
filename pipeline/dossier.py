@@ -342,27 +342,28 @@ def verfahren(t, papiere, lauf_):
     return folge, zahl
 
 
-# Sitzungen nur für das Digitale Berichtswesen der Stadt („Berichtssitzung des Mobilitätsausschusses (nur für Digitales
-# Berichtswesen)“, „Berichtswesen Bauausschuss …“; im Sitzungskalender am 31.12. ohne Uhrzeit, Ergebnis „für das Digitale
-# Berichtswesen“): keine Sitzung, zu der man kommen kann, und keine Beratung mit Datum. Die Themenseite zeigt sie nicht
-# als kommende Sitzung (sitzungen, wer_beraet_mit) und zählt ihre Stationen nicht für Stand der Zeile und Lage der Punkte
-# (daten); das Detailfeld nennt sie in der Beratungsfolge wörtlich (Durchsicht vom 25.11.2026). Erkannt am Namen der
-# Sitzung (nach der Maske, wie in zeit.json); die übrigen Seiten (Gremien, Kalender, Feeds) sind davon unberührt
-BERICHTSWESEN = re.compile(r"Berichtswesen|Berichtssitzung", re.I)
+# Sitzungen nur für das Digitale Berichtswesen der Stadt (Regel und Erkennung am Namen: process.BERICHTSWESEN,
+# process.berichtssitzung, eine Funktion für alle Stellen). Die Themenseite zeigt sie nicht als kommende Sitzung
+# (sitzungen, wer_beraet_mit) und zählt ihre Stationen nicht für Stand der Zeile und Lage der Punkte (daten); das
+# Detailfeld nennt sie in der Beratungsfolge wörtlich (Durchsicht vom 25.11.2026). Seit der Entscheidung 30.11.2026 (2)
+# fehlen sie auch in zeit.json, termine.ics, den Themenkalendern, gremien.json und „Aktuell in Köln“, und die Feeds
+# nennen kein Ereignis ihrer Stationen (Entscheidung 25.11.2026 (2) (9) A); berichtssitzungen findet sie daher nur noch
+# in export._meetings, nicht mehr in zeit.json
+BERICHTSWESEN = proc.BERICHTSWESEN
 
 
 def berichtssitzungen(meetings):
-    """Kennungen (source_object) der Sitzungen für das Digitale Berichtswesen (BERICHTSWESEN im Namen) in `meetings`
-    (Sitzungen aus zeit.json bzw. export._meetings)."""
+    """Kennungen (source_object) der Sitzungen für das Digitale Berichtswesen (process.berichtssitzung über den Namen)
+    in `meetings` (Sitzungen aus export._meetings; zeit.json enthält sie seit dem 30.11.2026 nicht mehr)."""
     return frozenset(m["source_object"] for m in meetings or () if isinstance(m, dict) and m.get("source_object")
-                     and isinstance(m.get("name"), str) and BERICHTSWESEN.search(m["name"]))
+                     and proc.berichtssitzung(m.get("name")))
 
 
 def ohne_berichtswesen(p, ohne=frozenset()):
-    """Vorgang ohne die Stationen in Sitzungen für das Digitale Berichtswesen (Name der Sitzung an der Station oder
-    Kennung `meeting_id` in `ohne`, berichtssitzungen)."""
+    """Vorgang ohne die Stationen in Sitzungen für das Digitale Berichtswesen (Name der Sitzung an der Station,
+    process.berichtssitzung, oder Kennung `meeting_id` in `ohne`, berichtssitzungen)."""
     process = [s for s in p.get("process") or () if not (
-        (isinstance(s.get("meeting"), str) and BERICHTSWESEN.search(s["meeting"])) or s.get("meeting_id") in ohne)]
+        proc.berichtssitzung(s.get("meeting")) or s.get("meeting_id") in ohne)]
     return p if len(process) == len(p.get("process") or ()) else {**p, "process": process}
 
 
@@ -510,8 +511,9 @@ def sitzungen(t, gremien_daten, gremien_je, ohne=frozenset()):
     """Nächste Sitzungen der Gremien aus t.sitzungs_gremien laut gremien.json: naechste_sitzung und, wenn sie am Tag des
     Datenstands liegt, folgende_sitzung (gremien.json führt sie nur dann). Abgesagte fehlen dort schon (export.absage);
     `hinweis` nur „verschoben“. Bei nicht aktueller Liste der Sitzungen keine (gremien.json führt dann keine). Ohne die
-    Sitzungen für das Digitale Berichtswesen (`ohne`, berichtssitzungen): Ist die nächste Sitzung eines Gremiums eine
-    solche, fehlt sie (gremien.json nennt keine weitere)."""
+    Sitzungen für das Digitale Berichtswesen (`ohne`, berichtssitzungen). Seit der Entscheidung 30.11.2026 (2) nennt
+    gremien.json solche Sitzungen nicht mehr als nächste oder folgende Sitzung, sondern die nächste andere; `ohne`
+    bleibt als zweite Sicherung."""
     out = []
     for e in gremien_daten["gremien"]:
         if not any(a.passt(e) for a in t.sitzungs_gremien):
@@ -571,9 +573,10 @@ def daten(t, cache, home, gremien_daten, meta, terms=(), zugeordnet_in=None, mee
     """Inhalt der Themenseite aus den Vorlagen des Exports (cache: id → Vorgang, home: id → Gebiet) und gremien.json
     (`gremien_daten`, Inhalt der Datei); `terms`: Wahlperioden wie in zeit.json. Datenstand ist der von gremien.json.
     `zugeordnet_in`: Menge, in die daten die Schlüssel (cache) der zugeordneten Vorlagen legt (Feed des Themas: nach
-    Vorlage, nicht nach Drucksache, weil Drucksachen in Köln teils mehrfach vergeben sind). `meetings`: Sitzungen wie in
-    zeit.json, nur für die Namen der Sitzungen für das Digitale Berichtswesen (berichtssitzungen); sie zählen nicht als
-    kommende Sitzung und nicht für Stand der Zeile und Lage der Punkte."""
+    Vorlage, nicht nach Drucksache, weil Drucksachen in Köln teils mehrfach vergeben sind). `meetings`: Sitzungen wie
+    export._meetings (mit den Sitzungen für das Digitale Berichtswesen, die zeit.json seit dem 30.11.2026 nicht mehr
+    enthält), nur für deren Kennungen (berichtssitzungen); sie zählen nicht als kommende Sitzung und nicht für Stand
+    der Zeile und Lage der Punkte."""
     heute = gremien_daten["meta"]["datenstand"]
     ohne = berichtssitzungen(meetings)
     gremien_je = {e["key"]: e for e in gremien_daten["gremien"]}

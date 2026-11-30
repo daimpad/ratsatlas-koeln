@@ -9,6 +9,7 @@ Evidenzstatus
 
 Lücken werden als eigene Schritte ausgegeben, nicht weggelassen.
 """
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -142,6 +143,46 @@ def stationen_der_schritte(p):
 
 # Felder einer Station, die ihr Schritt mit demselben Wert trägt (E1); ohne Wert an der Station fehlt das Feld
 FELDER_AUS_STATION = ("hinweis", "gremium_key")
+
+
+# Sitzungen nur für das Digitale Berichtswesen der Stadt („Berichtssitzung des Mobilitätsausschusses (nur für Digitales
+# Berichtswesen)“, „Berichtswesen Bauausschuss …“; im Sitzungskalender am 31.12. ohne Uhrzeit, Ergebnis „für das Digitale
+# Berichtswesen“): keine Sitzung, zu der man kommen kann, und keine Beratung mit Datum. Erkannt nur am Namen der Sitzung
+# nach der Maske (wie in zeit.json bzw. `meeting` an der Station). Eine Regel für alle Stellen (Entscheidung 25.11.2026
+# (2) (9) A, umgesetzt am 30.11.2026 (2)): Themenseiten (dossier.berichtssitzungen, dossier.ohne_berichtswesen),
+# Sitzungskalender (zeit.json, termine.ics, Themenkalender), gremien.json, „Aktuell in Köln“ (ohne_berichtssitzungen)
+# und Feeds sowie Zählung „sitzung“ der Zeitleiste (berichtsschritte)
+BERICHTSWESEN = re.compile(r"Berichtswesen|Berichtssitzung", re.I)
+
+
+def berichtssitzung(name):
+    """Ist `name` (Name einer Sitzung nach der Maske) der Name einer Sitzung nur für das Digitale Berichtswesen
+    (BERICHTSWESEN)? Ohne Text nein."""
+    return isinstance(name, str) and bool(BERICHTSWESEN.search(name))
+
+
+def ohne_berichtssitzungen(meetings):
+    """Sitzungen (export._meetings, zeit.json) ohne die Sitzungen nur für das Digitale Berichtswesen (berichtssitzung
+    über `name`), Reihenfolge unverändert."""
+    return [m for m in meetings if not berichtssitzung(m.get("name"))]
+
+
+def _schluessel_station(s):
+    """Gremium, Kölner Tag, Ergebnis und TOP-Nummer einer Station, wie ihr Schritt sie trägt (_schritte: `label`,
+    `date`, `result`, `number`)."""
+    return (s.get("gremium") or "Gremium unbekannt", local_day(s.get("start_date")), s.get("result"), s.get("number"))
+
+
+def berichtsschritte(p):
+    """Stellen in p["steps"] (Beratungen und Entscheidungen), deren Station in einer Sitzung nur für das Digitale
+    Berichtswesen liegt (berichtssitzung über den Namen `meeting` der Station). Zugeordnet über Gremium, Tag, Ergebnis
+    und TOP-Nummer (_schluessel_station), nicht über die Reihenfolge: die Schritte im Export sind gefiltert und nach
+    Datum geordnet. Ohne solche Station eine leere Menge."""
+    bericht = {_schluessel_station(s) for s in p.get("process") or () if berichtssitzung(s.get("meeting"))}
+    if not bericht:
+        return set()
+    return {i for i, st in enumerate(p.get("steps") or ()) if st.get("typ") in ("beratung", "entscheidung")
+            and (st.get("label"), st.get("date"), st.get("result"), st.get("number")) in bericht}
 
 
 def _schritte(p):

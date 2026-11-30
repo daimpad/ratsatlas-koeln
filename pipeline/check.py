@@ -91,6 +91,7 @@ def check():
     b, f = aemter_aufbau()
     befunde += b
     fehlend += f
+    befunde += federfuehrung_aemter()
     befunde += ds["befunde"]
     fehlend += ds["fehlend"]
     b, f = hinweise_sitzungen()
@@ -100,6 +101,7 @@ def check():
     befunde += b
     fehlend += f
     befunde += zeitstempel_kalender()
+    befunde += berichtswesen()
     b, f = zusatzthemen()
     befunde += b
     fehlend += f
@@ -627,6 +629,18 @@ def _ics_ereignisse(pfad):
     return out
 
 
+def _zusaetze_termin():
+    """Alle Zusätze am Ende der Zusammenfassung eines Termins (publish.ZUSATZ_ABSAGE und publish.ZUSATZ_VERSCHOBEN),
+    längere zuerst."""
+    from .publish import ZUSATZ_ABSAGE, ZUSATZ_VERSCHOBEN
+    return sorted({*ZUSATZ_ABSAGE.values(), ZUSATZ_VERSCHOBEN}, key=len, reverse=True)
+
+
+def _zusatz_im_termin(e):
+    """Zusatz am Ende der Zusammenfassung (SUMMARY) eines Termins aus _ics_ereignisse („“ ohne Zusatz)."""
+    return next((z for z in _zusaetze_termin() if (e.get("SUMMARY") or "").endswith(z)), "")
+
+
 def _sitzung_offen(m, sitzung, texte, offen, ohne, datei):
     """Würde die Maske einen der Texte einer Sitzung (Name, Gremium aus dem Namen) noch ändern
     (Maske.sitzungsname_offen, dieselbe Regel wie export._meetings)? Dann ein Befund: unter der Drucksache einer Vorlage
@@ -644,8 +658,9 @@ def _sitzungen(base, db, m, zahl, ohne):
     """Namen aller Sitzungen in zeit.json (`meetings[].name` und `gremium`) und termine.ics (Name: alle Zeilen der
     Beschreibung vor der Zeile „Tagesordnung …“, publish.ics_sitzungsname, auch bei einem Namen mit Zeilenumbruch;
     Gremium: die Zusammenfassung ohne den Zusatz einer Absage am Ende, publish.ZUSATZ_ABSAGE: „ (abgesagt)“ und, seit
-    der Entscheidung 21.11.2026 (1) (c) (9), „ (laut Sitzungsnamen abgesagt)“; ohne diesen zweiten stünde der Zusatz im
-    Gremium, und ein Gremium mit dem Namen einer Organisation gälte als Gremium aus dem Namen): export maskiert jeden
+    der Entscheidung 21.11.2026 (1) (c) (9), „ (laut Sitzungsnamen abgesagt)“, seit dem 30.11.2026 (2) auch ohne
+    publish.ZUSATZ_VERSCHOBEN; ohne das stünde der Zusatz im Gremium, und ein Gremium mit dem Namen einer Organisation
+    gälte als Gremium aus dem Namen): export maskiert jeden
     Namen und jedes Gremium, das aus dem Namen stammt (Maske.sitzungsname; Entscheidung 19.11.2026 (3) (c); bis dahin
     nur bei Sitzungen, in denen eine Vorlage der Maske beraten wird, Maske.sitzungen, Offen (9) der Nachprüfung der
     dritten Korrektur). Ein Gremium mit dem Namen einer Organisation der Datenbank stammt nicht aus dem Namen und bleibt
@@ -653,10 +668,10 @@ def _sitzungen(base, db, m, zahl, ohne):
     einer Vorlage der Maske; Befunde bei Sitzungen ohne eine solche zählt `ohne` je Datei (_sitzung_offen). Zählt die
     Sitzungen in `zahl`."""
     from .export import gremium_aus_namen
-    from .publish import ZUSATZ_ABSAGE, ics_sitzungsname
+    from .publish import ics_sitzungsname
     organisationen = {r[0] for r in db.execute("SELECT name FROM organization") if r[0]}
     offen = set()
-    zusatz = re.compile("(?:" + "|".join(map(re.escape, ZUSATZ_ABSAGE.values())) + ")$")
+    zusatz = re.compile("(?:" + "|".join(map(re.escape, _zusaetze_termin())) + ")$")
 
     def pruefen(datei, sitzung, name, gremium):
         zahl["sitzungen"] = zahl.get("sitzungen", 0) + 1
@@ -768,13 +783,14 @@ def absagen_kalender(base=None):
     Sitzung in zeit.json (UID = `source_object`). Er trägt STATUS:CANCELLED genau dann, wenn diese Sitzung als abgesagt
     gilt (OParl `cancelled` oder Hinweis „abgesagt“ aus dem Namen), sonst STATUS:CONFIRMED, und am Ende der
     Zusammenfassung den Zusatz ihres Grundes (publish.ZUSATZ_ABSAGE: „ (abgesagt)“ bei OParl `cancelled`, „ (laut
-    Sitzungsnamen abgesagt)“ beim Hinweis aus dem Namen), ohne Absage keinen dieser Zusätze. Ohne Termine nichts zu
-    prüfen; fehlt zeit.json neben Terminen oder termine.ics neben zeit.json, gilt die Prüfung als nicht durchgeführt.
+    Sitzungsnamen abgesagt)“ beim Hinweis aus dem Namen), ohne Absage keinen dieser Zusätze, aber seit dem 30.11.2026
+    (2) bei Hinweis „verschoben“ aus dem Namen den Zusatz publish.ZUSATZ_VERSCHOBEN (publish.zusatz_termin, dieselbe
+    Regel; STATUS:CONFIRMED). Ohne Termine nichts zu prüfen; fehlt zeit.json neben Terminen oder termine.ics neben zeit.json, gilt die Prüfung als nicht durchgeführt.
     Befunde und Ausgabe nur mit Zahlen, ohne Namen und Kennungen; die Ausgabe nennt die Termine und davon die
     abgesagten je Grund nach zeit.json (ohne Befund dieselben Zahlen wie die Zeile von write_calendar im Log von
     `export`). Liefert (befunde, fehlend)."""
     from .export import absage
-    from .publish import ZUSATZ_ABSAGE
+    from .publish import ZUSATZ_ABSAGE, zusatz_termin
     base = Path(base) if base else config.EXPORT / config.STADT
     befunde, fehlend = [], []
     termine = _ics_ereignisse(base / "termine.ics") if (base / "termine.ics").exists() else None
@@ -788,8 +804,8 @@ def absagen_kalender(base=None):
         fehlend.append(_fehlt("Absagen im Kalender", base / "termine.ics", "export"))
         return befunde, fehlend
     zeit = json.loads((base / "zeit.json").read_text())
-    grund = {x.get("source_object"): absage(x) for x in zeit.get("meetings") or () if isinstance(x, dict)}
-    zusatz = {z: g for g, z in ZUSATZ_ABSAGE.items()}
+    sitzung = {x.get("source_object"): x for x in zeit.get("meetings") or () if isinstance(x, dict)}
+    grund = {k: absage(x) for k, x in sitzung.items()}
     ohne = status = anders = 0
     zahl = dict.fromkeys(ZUSATZ_ABSAGE, 0)
     for e in termine:
@@ -800,7 +816,7 @@ def absagen_kalender(base=None):
         if g:
             zahl[g] += 1
         status += e.get("STATUS") != ("CANCELLED" if g else "CONFIRMED")
-        anders += next((zusatz[z] for z in zusatz if (e.get("SUMMARY") or "").endswith(z)), None) != g
+        anders += _zusatz_im_termin(e) != zusatz_termin(sitzung[e["UID"]])
     if ohne:
         befunde.append(f"Kalender: Termine in termine.ics ohne dieselbe Sitzung in zeit.json (UID): {ohne}")
     if status:
@@ -809,7 +825,8 @@ def absagen_kalender(base=None):
                        f"aus dem Namen, sonst STATUS:CONFIRMED): {status}")
     if anders:
         befunde.append(f"Kalender: Termine in termine.ics, deren Zusatz am Ende der Zusammenfassung nicht dem Grund "
-                       f"der Absage der Sitzung in zeit.json folgt (publish.ZUSATZ_ABSAGE): {anders}")
+                       f"der Absage oder dem Hinweis „verschoben“ der Sitzung in zeit.json folgt "
+                       f"(publish.zusatz_termin): {anders}")
     print(f"Termine in termine.ics: {len(termine)}, davon abgesagt laut OParl {zahl['oparl']}, abgesagt laut "
           f"Sitzungsnamen {zahl['name']}")
     return befunde, fehlend
@@ -874,6 +891,31 @@ def zeitstempel_kalender(base=None):
 
 # Feldnamen, die auf Personen, Mitgliedschaften oder Besetzung deuten: in gremien.json und aemter.json nie (keine
 # Besetzung, keine Namen von Personen; Entscheidung 19.11.2026 (1) (B))
+def berichtswesen(base=None):
+    """Sitzungen nur für das Digitale Berichtswesen (process.berichtssitzung; Entscheidung 25.11.2026 (2) (9) A,
+    umgesetzt am 30.11.2026 (2)) im Kölner Export (`base`, Vorgabe config.EXPORT / config.STADT): Keine Sitzung in
+    zeit.json und kein Termin in termine.ics (Name aus der Beschreibung, publish.ics_sitzungsname) trägt einen solchen
+    Namen. gremien.json, „Aktuell in Köln“ und die Themenkalender nennen nur Sitzungen aus zeit.json (geprüft in
+    gremien, hinweise_sitzungen und dossiers), sie sind damit mit abgedeckt. Ohne Dateien nichts zu prüfen. Befunde und
+    Ausgabe nur mit Zahlen. Liefert die Befunde."""
+    from .process import berichtssitzung
+    from .publish import ics_sitzungsname
+    base = Path(base) if base else config.EXPORT / config.STADT
+    befunde = []
+    print("\nSitzungen nur für das Digitale Berichtswesen (process.berichtssitzung)")
+    zeit = json.loads((base / "zeit.json").read_text()) if (base / "zeit.json").exists() else {}
+    zeit = zeit if isinstance(zeit, dict) else {}
+    in_zeit = sum(isinstance(x, dict) and berichtssitzung(x.get("name")) for x in zeit.get("meetings") or ())
+    termine = _ics_ereignisse(base / "termine.ics") if (base / "termine.ics").exists() else []
+    im_kalender = sum(berichtssitzung(ics_sitzungsname(e.get("DESCRIPTION"))) for e in termine)
+    if in_zeit:
+        befunde.append(f"Berichtswesen: Sitzungen nur für das Digitale Berichtswesen in zeit.json: {in_zeit}")
+    if im_kalender:
+        befunde.append(f"Berichtswesen: Termine nur für das Digitale Berichtswesen in termine.ics: {im_kalender}")
+    print(f"in zeit.json {in_zeit}, in termine.ics {im_kalender}")
+    return befunde
+
+
 PERSONENFELD = re.compile(r"person|member|mitglied|besetzung|vorsitz|sprecher|kontakt|email|telefon", re.I)
 
 
@@ -1091,6 +1133,77 @@ def aemter_aufbau(base=None):
           f"Dienststellen {je['dienststelle']}, Punktdienststellen {je['punktdienststelle']}, ohne Zuordnung "
           f"{len(ohne)}; Untereinheiten im Plan (nicht aufgenommen) {len(unter)}")
     return befunde, fehlend
+
+
+def federfuehrung_aemter(base=None, audit=None):
+    """Federführung aus der Ämtertabelle gegen aemter.json (Entscheidung 21.11.2026 (3) (G12), Variante A laut
+    Entscheidung 30.11.2026 (2); aemter.fuer_export): Jede Zuordnung (Status in aemter.ZUGEORDNET) in
+    `responsibility[].aemtertabelle` der Gebietsdateien (`base`, Vorgabe config.EXPORT / config.STADT) und in
+    `audit_federfuehrung.tsv` (`audit`, Vorgabe config.EXPORT) steht in aemter.json: mit Kennung als Dezernat oder
+    Eintrag eines Dezernats mit derselben Bezeichnung (und im Export demselben Dezernat), ohne Kennung als Eintrag
+    unter `ohne_zuordnung` („●“, dieselbe Bezeichnung). Im Export kein `uebergeordnet`, keine Ebene „untereinheit“ und
+    bei „●“ nur die Felder aus aemter.FELDER_OHNE_ZUORDNUNG neben Status und Plan. Verglichen werden nur Zuordnungen zum
+    Plan von aemter.json (`meta.quelle.stand`), die übrigen werden gezählt. Ohne aemter.json nichts zu prüfen (ob sie
+    fehlen darf, prüft aemter_aufbau). Befunde und Ausgabe nur mit Zahlen. Liefert die Befunde."""
+    import csv
+    from . import aemter
+    base = Path(base) if base else config.EXPORT / config.STADT
+    audit = Path(audit) if audit else config.EXPORT / "audit_federfuehrung.tsv"
+    befunde = []
+    print("\nFederführung gegen aemter.json (aemter.fuer_export, G12)")
+    pfad = base / aemter.DATEI_AUFBAU
+    if not pfad.exists():
+        print(f"{aemter.DATEI_AUFBAU} fehlt: nichts zu prüfen")
+        return befunde
+    doc = json.loads(pfad.read_text())
+    stand = ((doc.get("meta") or {}).get("quelle") or {}).get("stand")
+    mit_kennung = {}
+    for d in doc.get("dezernate") or ():
+        mit_kennung[d.get("kennung")] = (d.get("label"), d.get("label"))
+        for e in d.get("einheiten") or ():
+            mit_kennung[e.get("kennung")] = (e.get("label"), d.get("label"))
+    ohne = {e.get("label") for e in doc.get("ohne_zuordnung") or ()}
+    erlaubt_ohne = {"status", "methode", "stand", "geprueft", *aemter.FELDER_OHNE_ZUORDNUNG}
+    fehler, zahl, anderer = Counter(), 0, 0
+    for p in _gebietsvorlagen(base) or ():
+        for r in p.get("responsibility") or ():
+            a = r.get("aemtertabelle") if isinstance(r, dict) else None
+            if not isinstance(a, dict) or a.get("status") not in aemter.ZUGEORDNET:
+                continue
+            if a.get("stand") != stand:
+                anderer += 1
+                continue
+            zahl += 1
+            fehler["Export: Zuordnungen mit uebergeordnet"] += "uebergeordnet" in a
+            fehler["Export: Zuordnungen mit Ebene untereinheit"] += a.get("ebene") == "untereinheit"
+            if "kennung" in a:
+                ist = (a.get("label"), a.get("dezernat_label")) if a.get("ebene") != "dezernat" else \
+                    (a.get("dezernat_label"), a.get("dezernat_label"))
+                fehler["Export: Zuordnungen mit Kennung, die nicht so in aemter.json stehen"] += \
+                    mit_kennung.get(a["kennung"]) != ist
+            else:
+                fehler["Export: Zuordnungen ohne Kennung, die nicht unter ohne_zuordnung stehen"] += (
+                    a.get("label") not in ohne or a.get("markierung") != aemter.OHNE_ZUORDNUNG)
+                fehler["Export: Zuordnungen ohne Kennung mit Feldern außerhalb von ohne_zuordnung"] += bool(
+                    set(a) - erlaubt_ohne)
+    zeilen = 0
+    if audit.exists():
+        with open(audit, encoding="utf-8", newline="") as f:
+            for z in csv.DictReader(f, delimiter="\t"):
+                if z.get("abgleich") not in aemter.ZUGEORDNET or z.get("plan_stand") != stand:
+                    continue
+                zeilen += 1
+                if z.get("kennung"):
+                    fehler["audit_federfuehrung.tsv: Zuordnungen mit Kennung, die nicht so in aemter.json stehen"] += \
+                        mit_kennung.get(z["kennung"]) != (z.get("dienststelle"), z.get("dezernat"))
+                else:
+                    fehler["audit_federfuehrung.tsv: Zuordnungen ohne Kennung, die nicht unter ohne_zuordnung stehen"] \
+                        += z.get("dienststelle") not in ohne
+    for text, n in fehler.items():
+        if n:
+            befunde.append(f"Federführung: {text}: {n}")
+    print(f"Zuordnungen im Export {zahl} (zu einem anderen Plan {anderer}), in audit_federfuehrung.tsv {zeilen}")
+    return befunde
 
 
 def stationen(db, base=None):
@@ -1639,17 +1752,18 @@ def dossiers(base=None, umgebung=None):
       DOSSIER_VERBOTEN; Datenstand wie gremien.json; jeder Fachausschuss des Themas (Thema.fachausschuss: einer oder
       mehrere; ohne keiner, kein Befund) steht eindeutig in gremien.json (sonst kein Gremium-Tor über ihn; gezählt
       dossier.tor_nicht_eindeutig); „Wer berät mit“ und die Sitzungen gleich der Rechnung aus gremien.json (dossier.wer_beraet_mit,
-      dossier.sitzungen, ohne Sitzungen für das Digitale Berichtswesen nach zeit.json, dossier.berichtssitzungen); jede Drucksache steht in suche.json, mit gleichem (maskiertem) Titel; kein Punkt einer Art,
+      dossier.sitzungen; Sitzungen für das Digitale Berichtswesen fehlen seit dem 30.11.2026 (2) in zeit.json und
+      gremien.json, dossier.berichtssitzungen nach zeit.json bleibt als zweite Sicherung); jede Drucksache steht in suche.json, mit gleichem (maskiertem) Titel; kein Punkt einer Art,
       die nie ein Punkt ist (dossier.punkt_art, Eingaben);
     - der Themenkalender enthält genau die Sitzungen der Gremien des Themas ab 30 Tagen vor dem Datenstand aus zeit.json
-      (über meetings.json, gremien.organisationen_der_sitzungen), mit STATUS und Zusatz nach export.absage wie
-      termine.ics.
+      (über meetings.json, gremien.organisationen_der_sitzungen), mit STATUS nach export.absage und Zusatz nach
+      publish.zusatz_termin wie termine.ics.
     Ohne Vorlagen im Export (zeit.json fehlt) keine Datei erwartet. Befunde und Ausgabe nur mit Zahlen. Liefert
     (befunde, fehlend)."""
     from datetime import date, timedelta
     from . import dossier, gremien as gr, themenseiten
     from .export import absage
-    from .publish import ZUSATZ_ABSAGE
+    from .publish import zusatz_termin
     base = Path(base) if base else config.EXPORT / config.STADT
     befunde, fehlend = [], []
     print("\nThemenseiten (dossiers/, Freigabe „themenseiten“ und config.THEMENSEITEN_FREIGEGEBEN)")
@@ -1720,13 +1834,11 @@ def dossiers(base=None, umgebung=None):
             ist = {e.get("UID") for e in termine}
             fehler["Themenkalender: Sitzungen der Gremien des Themas fehlen"] = len(set(soll) - ist)
             fehler["Themenkalender: Termine ohne Sitzung der Gremien des Themas"] = len(ist - set(soll))
-            zusatz = {z: g for g, z in ZUSATZ_ABSAGE.items()}
             fehler["Themenkalender: STATUS nicht nach export.absage"] = sum(
                 e.get("STATUS") != ("CANCELLED" if absage(soll[e["UID"]]) else "CONFIRMED")
                 for e in termine if e.get("UID") in soll)
-            fehler["Themenkalender: Zusatz der Absage nicht nach export.absage"] = sum(
-                next((zusatz[z] for z in zusatz if (e.get("SUMMARY") or "").endswith(z)), None) != absage(soll[e["UID"]])
-                for e in termine if e.get("UID") in soll)
+            fehler["Themenkalender: Zusatz nicht nach publish.zusatz_termin"] = sum(
+                _zusatz_im_termin(e) != zusatz_termin(soll[e["UID"]]) for e in termine if e.get("UID") in soll)
         elif ics.exists():
             fehlend.append(_fehlt("Themenkalender (Sitzungen je Gremium)", config.MEETINGS, "fetch"))
         for text, n in fehler.items():

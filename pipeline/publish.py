@@ -13,7 +13,7 @@ from urllib.parse import quote
 from xml.sax.saxutils import escape, quoteattr
 
 from . import config, strukturdaten_web
-from .process import BERLIN, _ortszeit, local_day, local_time
+from .process import BERLIN, _ortszeit, berichtsschritte, local_day, local_time
 
 FEED_LIMIT = 100
 GANZ_BONN = f"ganz-{config.STADT}"   # Feed über alle Gebiete (Seite rss/); Name aus Bonn übernommen
@@ -37,21 +37,26 @@ def site_link(area, reference=None):
 
 # --- Atom-Feeds --------------------------------------------------------------------------------------
 
-def events(p, with_followups=False, federfuehrung_unbekannt=True):
-    """Ereignisse einer Vorlage: neue Vorlage, Beratungen mit Ergebnis, auf Wunsch Folgevorlagen. Die Zusammenfassung
-    der neuen Vorlage nennt die Federführung; ist sie unbekannt (amt leer), steht dort „federführend: unbekannt“, mit
-    federfuehrung_unbekannt=False nichts (Themenfeed, Entscheidung 25.11.2026 (6); die übrigen Feeds folgen später)."""
+def events(p, with_followups=False):
+    """Ereignisse einer Vorlage: neue Vorlage, Beratungen mit Ergebnis, auf Wunsch Folgevorlagen. Eine Regel für alle
+    Feeds (je Gebiet, ganz Köln, je Vorlage, Themenseiten). Die Zusammenfassung der neuen Vorlage nennt die
+    Federführung nur, wenn sie bekannt ist (amt nicht leer); ohne sie steht dort nichts, kein „federführend: unbekannt“
+    (Entscheidung 25.11.2026 (2) (6) A: im Themenfeed seit dem 25.11.2026, in den übrigen Feeds seit dem 30.11.2026 (2),
+    Aufgabe #79). Beratungen in Sitzungen nur für das Digitale Berichtswesen ergeben kein Ereignis
+    (process.berichtsschritte; Entscheidung 25.11.2026 (2) (9) A, seit dem 30.11.2026 (2)): Die Stadt führt sie am
+    31.12. mit Ergebnis, ein Eintrag stünde mit einem Tag in der Zukunft im Feed."""
     out = []
     if p["date"]:
-        fuehrung = (f" · federführend: {p['amt'] or 'unbekannt'}" if p["amt"] or federfuehrung_unbekannt else "")
+        fuehrung = f" · federführend: {p['amt']}" if p["amt"] else ""
         out.append({"date": p["date"], "id": f"{p['source_object']}#vorlage",
                     "title": f"Neue Vorlage {p['reference']}: {p['name']}",
                     "summary": f"{p['paper_type']}{fuehrung} · Stand: {p['stand']}"
                                + (f" · KI-Kurzfassung (abgeleitet, Einzelheiten können ungenau sein): {p['kurzfassung']['text']}"
                                   if p.get("kurzfassung") else "")})
     vergeben = set()
-    for s in p["steps"]:
-        if s["typ"] in ("beratung", "entscheidung") and s.get("result") and s.get("date"):
+    bericht = berichtsschritte(p)
+    for i, s in enumerate(p["steps"]):
+        if s["typ"] in ("beratung", "entscheidung") and s.get("result") and s.get("date") and i not in bericht:
             # ID aus Datum und Gremium, nicht aus der Position: eine neue Folgevorlage oder Beratung verschob sonst
             # die Nummern, und Feed-Reader zeigten Einträge doppelt (Code-Prüfung 23.10.2026). Berät dasselbe Gremium
             # die Vorlage am selben Tag mehrmals (seit der Entscheidung 17.11.2026 (14) je Eintrag eine Station, etwa
@@ -160,13 +165,15 @@ def write_feeds(out, areas, cache, names, home, slug, since):
 
 
 def write_topic_feed(path, key, title, papers, home, page_url, bis=None):
-    """Feed einer Themenseite: letzte Ereignisse der Vorlagen aller Stränge; ohne „federführend: unbekannt“, wo die
-    Federführung fehlt (events, federfuehrung_unbekannt=False). Mit `bis` (ISO-Tag, Datenstand) keine Ereignisse nach
-    diesem Tag: Die Stadt führt Sitzungen für das Digitale Berichtswesen am 31.12. mit Ergebnis (Durchsicht vom
-    25.11.2026); ein Beratungsergebnis in der Zukunft gäbe dem Feed ein Datum nach dem Datenstand."""
+    """Feed einer Themenseite: letzte Ereignisse der Vorlagen aller Stränge (events, wie die übrigen Feeds ohne
+    „federführend: unbekannt“ und ohne Ereignisse aus Sitzungen nur für das Digitale Berichtswesen). Mit `bis`
+    (ISO-Tag, Datenstand) keine Ereignisse nach diesem Tag: Die Stadt führt Sitzungen für das Digitale Berichtswesen am
+    31.12. mit Ergebnis (Durchsicht vom 25.11.2026); ein Beratungsergebnis in der Zukunft gäbe dem Feed ein Datum nach
+    dem Datenstand. Seit dem 30.11.2026 (2) lässt events solche Ereignisse schon selbst aus; `bis` bleibt als zweite
+    Sicherung."""
     entries = []
     for pid, p in papers:
-        for e in events(p, federfuehrung_unbekannt=False):
+        for e in events(p):
             if bis and (e["date"] or "")[:10] > bis:
                 continue
             entries.append({**e, "link": site_link(home.get(pid, "gesamt"), p["reference"]), "original": p["web"]})
@@ -184,6 +191,22 @@ def write_topic_feed(path, key, title, papers, home, page_url, bis=None):
 # (1) (c) (9)): „ (abgesagt)“ bei OParl `cancelled` wie bisher, „ (laut Sitzungsnamen abgesagt)“ beim Hinweis aus dem
 # Namen. check._sitzungen nimmt ihn vor der Prüfung des Gremiums ab, check.absagen_kalender prüft ihn
 ZUSATZ_ABSAGE = {"oparl": " (abgesagt)", "name": " (laut Sitzungsnamen abgesagt)"}
+# Zusatz bei Hinweis „verschoben“ aus dem Namen (export.hinweis_sitzung) ohne Absage (Entscheidung 21.11.2026 (3), #47
+# (1), umgesetzt am 30.11.2026 (2)): in termine.ics und den Themenkalendern am Ende der Zusammenfassung (zusatz_termin,
+# STATUS bleibt CONFIRMED), in audit_zeit.tsv und verifikation_zeit.tsv hinter dem Treffer (export.verschobene_tage).
+# Lauf 70 zeigte: Verschobene Sitzungen stehen auf dem alten Tag; die Zählungen bleiben unverändert
+ZUSATZ_VERSCHOBEN = " (laut Sitzungsnamen verschoben)"
+
+
+def zusatz_termin(m):
+    """Zusatz am Ende der Zusammenfassung eines Termins (write_calendar) für eine Sitzung aus export._meetings oder
+    zeit.json: bei einer Absage (export.absage) ZUSATZ_ABSAGE ihres Grundes, sonst bei Hinweis „verschoben“
+    ZUSATZ_VERSCHOBEN, sonst nichts. Eine Regel für write_calendar, check.absagen_kalender und check.dossiers."""
+    from .export import absage   # export importiert dieses Modul; hier erst beim Aufruf
+    grund = absage(m)
+    if grund:
+        return ZUSATZ_ABSAGE[grund]
+    return ZUSATZ_VERSCHOBEN if m.get("hinweis") == "verschoben" else ""
 
 
 def _ics_text(value):
@@ -249,8 +272,10 @@ def write_calendar(path, meetings, today=None, aufbau=None):
     übergeben den Kölner Tag des Datenstands); abgesagte mit STATUS:CANCELLED und dem Zusatz ihres Grundes in der
     Zusammenfassung (ZUSATZ_ABSAGE), sonst STATUS:CONFIRMED. Als abgesagt gilt eine Sitzung nach export.absage: OParl
     `cancelled` oder, seit der Entscheidung 21.11.2026 (1) (c) (9), Hinweis „abgesagt“ aus dem Namen (vorher nur
-    `cancelled`); der Hinweis „verschoben“ ändert weder STATUS noch Zusammenfassung (offen beim Auftraggeber), der
-    Name mit dem Hinweis steht ohnehin in der Beschreibung. Eine Sitzung ohne Uhrzeit (_ganztaegig) steht als
+    `cancelled`); der Hinweis „verschoben“ ändert STATUS nicht, die Zusammenfassung erhält seit dem 30.11.2026 (2) den
+    Zusatz ZUSATZ_VERSCHOBEN (zusatz_termin; Entscheidung 21.11.2026 (3), #47 (1)), und die Zählung im Log bleibt.
+    Sitzungen nur für das Digitale Berichtswesen übergibt der Aufrufer nicht (process.ohne_berichtssitzungen, wie
+    zeit.json). Eine Sitzung ohne Uhrzeit (_ganztaegig) steht als
     ganztägiger Termin am Kölner Kalendertag (process.local_day) darin, ohne DTEND: Nach RFC 5545 (3.6.1) dauert ein
     Termin mit einem Datum in DTSTART ohne DTEND und DURATION einen Tag; so steht kein Ende im Kalender, das die Quelle
     nicht nennt (Entscheidung 19.11.2026 (2) (a)). DTSTAMP ist bei allen Terminen der Datei derselbe Zeitpunkt des
@@ -289,7 +314,7 @@ def write_calendar(path, meetings, today=None, aufbau=None):
         grund = absage(m)
         if grund:
             abgesagt[grund] += 1
-        lines += [f"SUMMARY:{_ics_text(m['gremium'] + ZUSATZ_ABSAGE.get(grund, ''))}",
+        lines += [f"SUMMARY:{_ics_text(m['gremium'] + zusatz_termin(m))}",
                   f"DESCRIPTION:{_ics_text(chr(10).join(desc))}",
                   "STATUS:CANCELLED" if grund else "STATUS:CONFIRMED"]
         if m.get("web"):

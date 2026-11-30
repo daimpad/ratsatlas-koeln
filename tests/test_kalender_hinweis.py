@@ -26,6 +26,7 @@ from pipeline import build, check, config, export, kontext, maske, publish, sess
 ROOT = Path(__file__).resolve().parents[1]
 M = "https://example.invalid/oparl/meetings"
 SITZUNG = "Sitzung des Gremiums an diesem Tag in der OParl-API der Stadt"
+VERSCHOBEN = " (laut Sitzungsnamen verschoben)"   # Zusatz seit dem 30.11.2026 (2), #47 (1)
 
 
 def _sitzung(k, gremium="Probebeirat", name=None, cancelled=False, hinweis=None, tag="2026-12-01"):
@@ -69,8 +70,9 @@ def _text(pfad):
 
 def test_kalender_status_zusammenfassung_und_log(tmp_path, capsys):
     """termine.ics: STATUS:CANCELLED bei jeder Absage nach export.absage, Zusatz in der Zusammenfassung nach dem Grund;
-    „verschoben“ ändert weder STATUS noch Zusammenfassung (der Name mit dem Hinweis steht in der Beschreibung). Das Log
-    zählt die Absagen getrennt nach Grund, nur Zahlen."""
+    „verschoben“ ändert STATUS nicht, die Zusammenfassung erhält seit dem 30.11.2026 (2) den Zusatz „ (laut
+    Sitzungsnamen verschoben)“ (#47 (1)); eine abgesagte Sitzung mit „verschoben“ nur den Zusatz der Absage. Das Log
+    zählt die Absagen getrennt nach Grund wie bisher, nur Zahlen."""
     namen = {"a": "Probebeirat - Sitzung entfällt", "b": "Probebeirat - fällt aus", "v": "Probebeirat - verschoben",
              "cv": "Probebeirat - vertagt"}
     sitzungen = [_sitzung(k, name=namen.get(k), cancelled=c, hinweis=h) for k, (c, h, _) in FAELLE.items()]
@@ -79,11 +81,13 @@ def test_kalender_status_zusammenfassung_und_log(tmp_path, capsys):
         "termine.ics: 6 Termine, davon ganztägig 0, abgesagt laut OParl 3, abgesagt laut Sitzungsnamen 1"]
     ics = {e["UID"].rsplit("/", 1)[1]: e for e in check._ics_ereignisse(tmp_path / "termine.ics")}
     zusatz = {"oparl": " (abgesagt)", "name": " (laut Sitzungsnamen abgesagt)", None: ""}
-    for k, (_, _, grund) in FAELLE.items():
+    for k, (_, h, grund) in FAELLE.items():
         assert ics[k]["STATUS"] == ("CANCELLED" if grund else "CONFIRMED"), k
-        assert ics[k]["SUMMARY"] == "Probebeirat" + zusatz[grund], k
+        erwartet = zusatz[grund] or (" (laut Sitzungsnamen verschoben)" if h == "verschoben" else "")
+        assert ics[k]["SUMMARY"] == "Probebeirat" + erwartet, k
         assert ics[k]["DESCRIPTION"].startswith(namen.get(k, "[Testdaten] Probebeirat") + "\n"), k
-    assert ics["v"]["SUMMARY"] == "Probebeirat" and "verschoben" in ics["v"]["DESCRIPTION"]
+    assert ics["v"]["SUMMARY"] == "Probebeirat (laut Sitzungsnamen verschoben)" and ics["v"]["STATUS"] == "CONFIRMED"
+    assert ics["cv"]["SUMMARY"] == "Probebeirat (abgesagt)"
     assert all(len(z) <= 75 for z in _physische_zeilen(tmp_path / "termine.ics"))
 
 
@@ -132,7 +136,8 @@ def test_sitzungstage_rangfolge():
 # verifikation_zeit.tsv statt der OParl-API)
 BERATUNGEN = {
     "Gehalten": ("2026-12-01", SITZUNG, "2026-12-01"),
-    "Verschoben": ("2026-12-02", SITZUNG, "2026-12-02"),
+    "Verschoben": ("2026-12-02", f"{SITZUNG} (laut Sitzungsnamen verschoben)",
+                   "2026-12-02 (laut Sitzungsnamen verschoben)"),
     "Namensabsage": ("2026-12-03", f"{SITZUNG}, laut Sitzungsnamen abgesagt", "laut Sitzungsnamen abgesagt"),
     "Oparlabsage": ("2026-12-04", f"{SITZUNG}, abgesagt laut OParl (cancelled)", "abgesagt laut OParl (cancelled)"),
     "Beides": ("2026-12-05", f"{SITZUNG}, abgesagt laut OParl (cancelled)", "abgesagt laut OParl (cancelled)"),
@@ -161,7 +166,8 @@ def _vorlage():
 def test_audit_zeit_zaehlt_nur_sitzungen_ohne_absage():
     """audit_zeit.tsv (export.time_audit_rows): Eine Sitzung mit Hinweis „abgesagt“ aus dem Namen gilt nicht als
     Sitzung, ebenso eine mit OParl `cancelled`; die Bemerkung nennt den Grund getrennt. „verschoben“ zählt als Sitzung;
-    eine nicht abgesagte Sitzung am selben Tag geht vor. Spalten unverändert."""
+    eine nicht abgesagte Sitzung am selben Tag geht vor. Seit dem 30.11.2026 (2) trägt der Treffer einer laut Namen
+    verschobenen Sitzung den Zusatz „ (laut Sitzungsnamen verschoben)“ (#47 (1)). Spalten unverändert."""
     zeilen = export.time_audit_rows([_vorlage()], SITZUNGEN_TAGE)
     assert export.TIME_AUDIT == ["drucksache", "zeitdimension", "wert", "quelle", "status", "bemerkung"]
     beratung = {z[1].removeprefix("beratung: ").removesuffix(" (beratend)"): z for z in zeilen[1:]}
@@ -203,7 +209,9 @@ def test_verify_time_mit_attrappen(tmp_path, monkeypatch, capsys):
     assert zeilen[0] == ["drucksache", "pruefung", "export", "oparl_api", "ergebnis"]
     je = {z[1]: z for z in zeilen[1:]}
     for g, (tag, _, wert) in BERATUNGEN.items():
-        assert je[f"sitzung {g}"][2:] == [tag, wert, "ok" if wert == tag else "abweichend"], g
+        # der Zusatz „verschoben“ ändert die Zählung nicht: verglichen wird ohne ihn (#47 (1))
+        ok = wert.removesuffix(" (laut Sitzungsnamen verschoben)") == tag
+        assert je[f"sitzung {g}"][2:] == [tag, wert, "ok" if ok else "abweichend"], g
     assert je["datum_vorlage"][4] == "ok" and je["beratungen"][4] == "ok"
     assert "Zeitleiste: 0 von 1 Vorlagen ohne Abweichung" in capsys.readouterr().out
 
@@ -221,9 +229,10 @@ def test_vorher_nachher_bisherige_treffer_in_koeln():
         return {g: (SITZUNG, tag) if (g, tag) in held else (f"keine {SITZUNG}", "keine Sitzung")
                 for g, (tag, *_) in BERATUNGEN.items()}
 
-    def jetzt(sitzungen):
+    def jetzt(sitzungen):   # ohne den Zusatz „verschoben“ vom 30.11.2026 (2): er ändert keine Zählung (#47 (1))
         zeilen = export.time_audit_rows([_vorlage()], sitzungen)
-        return {z[1].removeprefix("beratung: ").removesuffix(" (beratend)"): z[5] for z in zeilen[1:] if z[2]}
+        return {z[1].removeprefix("beratung: ").removesuffix(" (beratend)"): z[5].removesuffix(VERSCHOBEN)
+                for z in zeilen[1:] if z[2]}
 
     name, oparl = "laut Sitzungsnamen abgesagt", "abgesagt laut OParl (cancelled)"
     alt, neu = bisher(SITZUNGEN_TAGE), jetzt(SITZUNGEN_TAGE)
@@ -232,7 +241,8 @@ def test_vorher_nachher_bisherige_treffer_in_koeln():
         "Oparlabsage": (f"keine {SITZUNG}", f"{SITZUNG}, {oparl}"),
         "Beides": (SITZUNG, f"{SITZUNG}, {oparl}")}   # am Tag auch eine Absage nur im Namen: vorher ein Treffer
     tage = {g: tag for g, (tag, *_) in BERATUNGEN.items()}
-    assert {g: (alt[g][1], wert) for g, (_, _, wert) in BERATUNGEN.items() if wert != alt[g][1]} == {
+    assert {g: (alt[g][1], wert) for g, (_, _, wert) in BERATUNGEN.items()
+            if wert.removesuffix(VERSCHOBEN) != alt[g][1]} == {
         "Namensabsage": (tage["Namensabsage"], name), "Oparlabsage": ("keine Sitzung", oparl),
         "Beides": (tage["Beides"], oparl)}
     koeln = [m for m in SITZUNGEN_TAGE if not m["cancelled"]]   # wie in Köln: OParl `cancelled` bei keiner Sitzung
@@ -306,8 +316,8 @@ def test_check_kalender_meldet_abweichungen_nur_mit_zahlen(tmp_path, capsys):
         "Kalender: Termine in termine.ics, deren STATUS nicht der Absage der Sitzung in zeit.json folgt "
         "(export.absage; STATUS:CANCELLED genau bei OParl `cancelled` oder Hinweis „abgesagt“ aus dem Namen, sonst "
         "STATUS:CONFIRMED): 3",
-        "Kalender: Termine in termine.ics, deren Zusatz am Ende der Zusammenfassung nicht dem Grund der Absage der "
-        "Sitzung in zeit.json folgt (publish.ZUSATZ_ABSAGE): 4"]
+        "Kalender: Termine in termine.ics, deren Zusatz am Ende der Zusammenfassung nicht dem Grund der Absage oder "
+        "dem Hinweis „verschoben“ der Sitzung in zeit.json folgt (publish.zusatz_termin): 4"]
     assert "Termine in termine.ics: 7, davon abgesagt laut OParl 2, abgesagt laut Sitzungsnamen 1\n" in out
     for teil in ("Probebeirat", "example.invalid", "meetings/", "unbekannt"):
         assert teil not in out and teil not in " ".join(befunde), teil
@@ -358,7 +368,7 @@ KETTE = {
     "k1": ("Probebeirat - Sitzung entfällt", False, "name"),
     "k2": ("Probebeirat", True, "oparl"),
     "k3": ("Probebeirat\nAchtung: Die Sitzung wurde abgesagt und fällt aus!", True, "oparl"),
-    "k4": ("Probebeirat - verschoben", False, None),
+    "k4": ("Probebeirat - verschoben", False, None),   # Zusatz „ (laut Sitzungsnamen verschoben)“
     "k5": ("Probebeirat", False, None),
     "k6": ("Rat - ENTFÄLLT", False, "name"),
 }
@@ -387,7 +397,8 @@ def test_kette_testserver_kalender_log_und_check(oparl, monkeypatch, capsys):
     zusatz = {"oparl": " (abgesagt)", "name": " (laut Sitzungsnamen abgesagt)", None: ""}
     for k, (_, _, grund) in KETTE.items():
         assert ics[k]["STATUS"] == ("CANCELLED" if grund else "CONFIRMED"), k
-        assert ics[k]["SUMMARY"] == ("Rat" if k == "k6" else "Probebeirat") + zusatz[grund], k
+        erwartet = " (laut Sitzungsnamen verschoben)" if k == "k4" else zusatz[grund]
+        assert ics[k]["SUMMARY"] == ("Rat" if k == "k6" else "Probebeirat") + erwartet, k
     zeit = {x["source_object"].rsplit("/", 1)[1]: x for x in json.loads((base / "zeit.json").read_text())["meetings"]}
     assert {k: export.absage(zeit[k]) for k in KETTE} == {k: g for k, (*_, g) in KETTE.items()}
     capsys.readouterr()
