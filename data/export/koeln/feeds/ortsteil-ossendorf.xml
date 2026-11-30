@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-ossendorf</id>
 <title>Ratsatlas Köln – Ossendorf</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Ossendorf</subtitle>
-<updated>2026-11-24T00:00:00Z</updated>
+<updated>2026-11-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-ossendorf.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ossendorf"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136022#vorlage</id>
+<title>Neue Vorlage 3419/2026: Beantwortung einer Anfrage des JAEB (AN/1933/2026) zur Schließung der Kita Rochusstraße</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ossendorf#3419/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135937#vorlage</id>
 <title>Neue Vorlage AN/1903/2026: Antrag der Fraktion Bündnis 90/Die Grünen, betr.: Erweiterung der Photovoltaik-Anlage Ossendorfbad</title>
@@ -700,12 +707,5 @@
 <updated>2024-04-18T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ossendorf#1217/2024"/>
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/119490#beratung-2024-03-21-Rat</id>
-<title>Rat: „zurückgestellt“ – 0258/2024 Beschluss über Stellungnahmen sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) 63482/02, Arbeitstitel: Rochusstraße in Köln-Ossendorf</title>
-<updated>2024-03-21T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ossendorf#0258/2024"/>
-<summary>Entscheidung am 2024-03-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

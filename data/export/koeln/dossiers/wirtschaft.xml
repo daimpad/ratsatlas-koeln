@@ -3,11 +3,74 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/wirtschaft</id>
 <title>Ratsatlas Köln – Wirtschaft und Finanzen</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Wirtschaft und Finanzen (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-29T00:00:00Z</updated>
+<updated>2026-11-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/wirtschaft.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/wirtschaft-und-finanzen/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136026#vorlage</id>
+<title>Neue Vorlage 3421/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Bündnis 90/Die Grünen betreffend "Aktualität von Stellenbeschreibungen und Stellenbewertungen sowie Einsatz Künstlicher Intelligenz" (AN/1920/2026)</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3421/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135779#vorlage</id>
+<title>Neue Vorlage 3284/2026: Auswirkung der Steuerschätzung aus Oktober 2026</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3284/2026"/>
+<summary>Mitteilung Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135762#vorlage</id>
+<title>Neue Vorlage 3268/2026: Eigenbetriebsähnliche Einrichtung Veranstaltungszentrum der Stadt Köln - Wirtschaftsplan für das Geschäftsjahr 2027</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3268/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135223#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „ungeändert empfohlen“ – 2919/2026 Satzung über die Straßenreinigung und die Erhebung von Straßenreinigungsgebühren in der Stadt Köln 2027</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2919/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134941#vorlage</id>
+<title>Neue Vorlage 2716/2026: Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134910#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „ungeändert empfohlen“ – 2696/2026 Beschluss einer Entgeltordnung für die Teilnahme an Veranstaltungen der Feuerwehr- und Rettungsdienstschule der Berufsfeuerwehr der Stadt Köln</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2696/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134896#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „ungeändert empfohlen“ – 2687/2026 Änderung der Satzungen über die Erhebung von Kostenersatz und Gebühren für die Leistungen der Berufsfeuerwehr und der Freiwilligen Feuerwehr der Stadt Köln (Feuerwehrsatzungen und Entgeltordnung)</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2687/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134385#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „ohne Votum behandelt“ – 2438/2026 Elternbeitragssatzung</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2438/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134156#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „ohne Votum behandelt“ – 2259/2026 Neufassung der Allgemeinen Verwaltungsgebührensatzung der Stadt Köln (AVwGebS)</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2259/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136042#vorlage</id>
 <title>Neue Vorlage AN/1950/2026: Stärkung des Einzelhandels in Rodenkirchen durch kostenloses Aktionsparken an verkaufsstarken Tagen</title>
@@ -34,7 +97,7 @@
 <title>Neue Vorlage 2259/2026: Neufassung der Allgemeinen Verwaltungsgebührensatzung der Stadt Köln (AVwGebS)</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2259/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/120836#vorlage</id>
@@ -153,7 +216,7 @@
 <title>Neue Vorlage 2696/2026: Beschluss einer Entgeltordnung für die Teilnahme an Veranstaltungen der Feuerwehr- und Rettungsdienstschule der Berufsfeuerwehr der Stadt Köln</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2696/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134908#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -167,14 +230,14 @@
 <title>Neue Vorlage 2687/2026: Änderung der Satzungen über die Erhebung von Kostenersatz und Gebühren für die Leistungen der Berufsfeuerwehr und der Freiwilligen Feuerwehr der Stadt Köln (Feuerwehrsatzungen und Entgeltordnung)</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2687/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134388#beratung-2026-11-26-Ausschuss%20f%C3%BCr%20Wirtschaft%20und%20Digitalisierung</id>
 <title>Ausschuss für Wirtschaft und Digitalisierung: „Kenntnis genommen“ – 2441/2026 Stadtentwicklung und Strukturpolitik - Fachdialog Wirtschaft und Stadtentwicklung</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2441/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132548#beratung-2026-11-26-Ausschuss%20f%C3%BCr%20Wirtschaft%20und%20Digitalisierung</id>
@@ -223,7 +286,7 @@
 <title>Neue Vorlage 2438/2026: Elternbeitragssatzung</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2438/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134360#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
@@ -279,7 +342,7 @@
 <title>Neue Vorlage 2441/2026: Stadtentwicklung und Strukturpolitik - Fachdialog Wirtschaft und Stadtentwicklung</title>
 <updated>2026-11-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2441/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
+<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135697#vorlage</id>
@@ -644,68 +707,5 @@
 <updated>2026-10-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2783/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135017#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „Kenntnis genommen“ – AN/1595/2026 Gestaltungsspielraum, Planungsgenauigkeit und Risiken im Haushaltsentwurf 2027/2028</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1595/2026"/>
-<summary>Antrag / Anfrage am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134989#beratung-2026-10-16-Jugendhilfeausschuss</id>
-<title>Jugendhilfeausschuss: „geändert beschlossen“ – 2752/2026 Beratung des Entwurfs für den Doppelhaushalt 2027/2028 sowie der mittelfristigen Finanzplanung</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2752/2026"/>
-<summary>Entscheidung am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134749#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert beschlossen“ – 2610/2026 Anregung des Ausschusses für Chancengerechtigkeit und Integration betreffend "Zusatzantrag zum Haushaltsplanentwurf 2027/28</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2610/2026"/>
-<summary>Entscheidung am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134745#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert beschlossen“ – 2607/2026 Anregung des Ausschuss für Chancengerechtigkeit und Integration betreffend Zusatzantrag zum Haushaltsplanentwurf 2027/28 zum Thema Streichung der Antirassismus-/Antidiskriminierungsarbeit und Mittel für Antirassismustraining</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2607/2026"/>
-<summary>Entscheidung am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134416#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „geändert beschlossen“ – 2456/2026 Haushaltssatzung der Stadt Köln für die Haushaltsjahre 2027/2028 einschließlich mittelfristiger Finanzplanung bis 2031</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2456/2026"/>
-<summary>Entscheidung am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133978#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert empfohlen“ – 2111/2026 Stellenplan der Bühnen der Stadt Köln für die Kalenderjahre 2027/2028</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2111/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133977#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert empfohlen“ – 2110/2026 Stellenplan des Gürzenich-Orchester Köln für die Kalenderjahre 2027/2028</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2110/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133930#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert empfohlen“ – 2070/2026 Stellenplan 2027/2028 der Gebäudewirtschaft der Stadt Köln</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2070/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133862#beratung-2026-10-16-Finanzausschuss</id>
-<title>Finanzausschuss: „ungeändert empfohlen“ – 2007/2026 Stellenplan 2027/2028</title>
-<updated>2026-10-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2007/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-10-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

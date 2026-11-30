@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-altstadt-sued</id>
 <title>Ratsatlas Köln – Altstadt/Süd</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Altstadt/Süd</subtitle>
-<updated>2026-11-27T00:00:00Z</updated>
+<updated>2026-11-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-altstadt-sued.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136061#vorlage</id>
+<title>Neue Vorlage AN/1962/2026: Zukunft des Standorts Hohe Straße, Anfrage Die Linke</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1962/2026"/>
+<summary>Anfrage nach § 4 BV1 (Die Linke) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136007#vorlage</id>
 <title>Neue Vorlage AN/1932/2026: TOP 3.1 - Suchthilfezentrum am Perlengraben Beschluss Trägerschaft</title>
@@ -700,12 +707,5 @@
 <updated>2026-06-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1655/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-06-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132316#vorlage</id>
-<title>Neue Vorlage 1117/2026: Umgestaltung Spielplatz Trude Herr Park</title>
-<updated>2026-06-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1117/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 </feed>

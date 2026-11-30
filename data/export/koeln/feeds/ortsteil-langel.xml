@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-langel</id>
 <title>Ratsatlas Köln – Langel</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Langel</subtitle>
-<updated>2026-11-05T00:00:00Z</updated>
+<updated>2026-11-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-langel.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136097#vorlage</id>
+<title>Neue Vorlage AN/1981/2026: Änderungsantrag der Fraktion Bündnis 90/Die Grünen und Volt "Begrünung des Platzes Langeler Berg / Hintergasse durch Pflanzkübel"</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel#AN/1981/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136068#vorlage</id>
+<title>Neue Vorlage AN/1966/2026: Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel#AN/1966/2026"/>
+<summary>Anfrage nach § 4 BV6 (CDU) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134410#beratung-2026-11-05-Bezirksvertretung%207%20%28Porz%29</id>
 <title>Bezirksvertretung 7 (Porz): „vertagt“ – AN/1309/2026 Antrag der Fraktion Bündnis90/DieGrünenVolt "Aufwertung des Platzes Langeler Berg / Hintergasse"</title>
@@ -693,19 +707,5 @@
 <updated>2023-03-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel#0892/2023"/>
 <summary>Kenntnisnahme (Mitteilung) am 2023-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/113836#beratung-2023-03-16-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „ungeändert beschlossen“ – AN/0382/2023 Einrichtung einer Einbahnstraße Mohlenweg in Köln-Langel</title>
-<updated>2023-03-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel#AN/0382/2023"/>
-<summary>Entscheidung am 2023-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/113162#beratung-2023-03-16-Stadtentwicklungsausschuss</id>
-<title>Stadtentwicklungsausschuss: „ungeändert empfohlen“ – 0348/2023 Beschluss über Stellungnahmen sowie Satzungsbeschluss zum Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) 71356/02, Arbeitstitel "An der Mühle" in Köln-Porz-Langel</title>
-<updated>2023-03-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:langel#0348/2023"/>
-<summary>Vorberatung (Fachausschuss) am 2023-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

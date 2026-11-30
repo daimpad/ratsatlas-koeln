@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/bezirk-innenstadt</id>
 <title>Ratsatlas Köln – Stadtbezirk Innenstadt, ohne genaueren Ort</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Stadtbezirk Innenstadt, ohne genaueren Ort</subtitle>
-<updated>2026-11-27T00:00:00Z</updated>
+<updated>2026-11-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/bezirk-innenstadt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136076#vorlage</id>
+<title>Neue Vorlage AN/1974/2026: Voraussetzungen des Züricher Modells (4-Säulen-Modell), Anfrage CDU</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1974/2026"/>
+<summary>Anfrage nach § 4 BV1 (CDU) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135801#vorlage</id>
 <title>Neue Vorlage 3303/2026: Mitteilung – Erweiterung von Feuerwerksverbotszonen (Mitführ- und Verwendungsverbot von Feuerwerkskörpern)</title>
@@ -699,13 +706,6 @@
 <title>Neue Vorlage AN/1325/2026: Grinding (Abschleifen) von Kopfsteinpflaster, Antrag der SPD</title>
 <updated>2026-09-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1325/2026"/>
-<summary>Antrag nach § 3 BV1 (SPD) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134444#vorlage</id>
-<title>Neue Vorlage AN/1324/2026: Lutherkirche, Antrag der SPD</title>
-<updated>2026-09-07T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1324/2026"/>
 <summary>Antrag nach § 3 BV1 (SPD) · Stand: entschieden</summary>
 </entry>
 </feed>
