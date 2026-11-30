@@ -1,7 +1,8 @@
-"""Entwurf der Themenseite „Bauen und Stadtentwicklung“ (pipeline/themenseiten/bauen.py, Entscheidungen vom
-27.11.2026): Gremium-Tor über zwei Fachausschüsse (§ 9 und § 22, Kennung zur Laufzeit), höchstens drei Ausschüsse,
+"""Themenseite „Bauen und Stadtentwicklung“ (pipeline/themenseiten/bauen.py, Entscheidungen vom 27.11.2026):
+Gremium-Tor über zwei Fachausschüsse (§ 9 und § 22, Kennung zur Laufzeit), höchstens drei Ausschüsse,
 Ausschluss vor allen Regeln, Wortregeln mit Treffern und Gegenproben, Abgrenzung zu Verkehr (Straßenbau bleibt Verkehr),
-Kölner Straßennamen ohne Treffer, Entwurf ohne Freigabe. Alle Vorlagen, Drucksachen, Gremien und Orte sind erfunden;
+Kölner Straßennamen ohne Treffer; nach dem Prüfbogen vom 27.11.2026 Planfeststellungen und Autobahnen zugelassen,
+Energiewörter sperren das Tor; Freigabe mit Prüfvermerk. Alle Vorlagen, Drucksachen, Gremien und Orte sind erfunden;
 keine Anfragen nach außen."""
 import json
 import re
@@ -140,17 +141,63 @@ PERSONALIEN = ["Wahl der Mitglieder des Gestaltungsbeirates", "Neubesetzung von 
                "Bestellung einer Schriftführung für den Ausschuss für Bauen und Wohnen",
                "Sitzungskalender des Ausschusses für Stadtentwicklung", "Mitgliederwechsel im Probebeirat Wohnen"]
 AUSSCHLUSS = ["Benennung einer Planstraße im Bebauungsplan Probefeld", "Umbenennung des Probeplatzes",
-              "Benennung eines Mitgliedes der Bezirksvertretung für den Gestaltungsbeirat",
-              "Planfeststellungsverfahren für den Neubau des Probebahnhofs", "Lärmschutz an der Autobahn bei Probestadt",
-              "BAB 9: Ersatzneubau der Probebrücke"]
+              "Benennung eines Mitgliedes der Bezirksvertretung für den Gestaltungsbeirat"]
 
 
 @pytest.mark.parametrize("titel", PERSONALIEN + AUSSCHLUSS)
 def test_ausschluss_vor_allen_regeln(titel):
-    """Personalien, Sitzungsorganisation, Benennungen, Planfeststellungen und Autobahnen: nie zugeordnet, auch nicht über
-    das Tor oder ein Wort im Titel."""
+    """Personalien, Sitzungsorganisation und Benennungen: nie zugeordnet, auch nicht über das Tor oder ein Wort im
+    Titel."""
     assert T.ausschluss.search(f"[Testdaten] {titel}")
     assert zu(titel) is None and zu(titel, [bau()]) is None
+
+
+@pytest.mark.parametrize("titel, ohne, mit", [
+    ("Planfeststellung: Stellungnahme zum Bebauungsplan Probefeld", ("bauleitplanung", "Titel: „Bebauungsplan“"),
+     ("bauleitplanung", f"Beratung im {BAU[1]}; Titel: „Bebauungsplan“")),
+    ("BAB 4: Wohnungsbau am Probefeld", ("wohnen", "Titel: „Wohnungsbau“"),
+     ("wohnen", f"Beratung im {BAU[1]}; Titel: „Wohnungsbau“")),
+    ("Planfeststellungsverfahren für das Probevorhaben", None, ("weitere", f"Beratung im {BAU[1]}; Titel: „Probevorhaben“")),
+    ("Ausbau der Autobahn bei Probestadt: Stellungnahme der Stadt", None, ("weitere", f"Beratung im {BAU[1]}")),
+    ("Lärmschutz an der Autobahn bei Probestadt", None, ("weitere", f"Beratung im {BAU[1]}")),
+])
+def test_planfeststellung_und_autobahn_zugelassen(titel, ohne, mit):
+    """Prüfbogen vom 27.11.2026, Entscheidung B: Planfeststellungen, Autobahnen und BAB schließt kein Ausschluss mehr aus;
+    sie stehen hier über ein Wort im Titel oder das Tor (Verkehrswörter sperren das Tor weiter)."""
+    assert not T.ausschluss.search(titel)
+    assert zu(titel) == ohne and zu(titel, [bau()]) == mit
+    assert zu("Planfeststellung für den Neubau des Probebahnhofs", [bau()]) is None   # Bahnhof: Verkehrswort
+
+
+def test_planfeststellung_als_folgevorlage():
+    wurzel = vorlage("20/2026", "Aufstellung des Bebauungsplanes Probefeld", sub=["21/2026"])
+    kind = vorlage("21/2026", "Planfeststellungsverfahren an der Autobahn: Stellungnahme", sup=["20/2026"])
+    papiere = {p["source_object"]: p for p in (wurzel, kind)}
+    folge, _ = dossier.verfahren(T, papiere, LAUF)
+    assert dossier.zuordnen(T, kind, LAUF, folge) == ("bauleitplanung", "Folgevorlage zu 20/2026")
+
+
+ENERGIE = ["Wärmeplanung für Probestadt: Sachstand", "Fernwärme im Probeviertel", "Photovoltaik auf städtischen Dächern",
+           "PV-Anlagen auf Probedächern", "Solarpflicht im Probegebiet", "Windkraft in Probestadt",
+           "Klimaschutzkonzept für das Probeviertel", "Energetische Standards für das Probeareal",
+           "Energieversorgung des Probequartiers"]
+
+
+@pytest.mark.parametrize("titel", ENERGIE)
+def test_energiewoerter_sperren_das_tor(titel):
+    """Prüfbogen vom 27.11.2026, Entscheidung A: Wörter zu Energie und Klimaschutz sperren das Tor (auch mit einem
+    mehrdeutigen Wort wie Areal oder Quartier); solche Vorlagen ohne Wort zum Bauen stehen nur unter Umwelt, Grün und
+    Klima (Strang „Klimaschutz und Energie“ über Wörter oder dort über das Tor)."""
+    assert bauen.TOR_ENERGIE.search(titel) and bauen.TOR_AUSSCHLUSS.search(titel)
+    assert zu(titel, [bau()]) is None and zu(titel, [bau(), station(*STEA, "2026-05-01")]) is None
+
+
+def test_energiewoerter_lassen_woerter_zum_bauen_gelten():
+    assert zu("Energetische Sanierung der Probeschule", [bau()]) == (
+        "hochbau", f"Beratung im {BAU[1]}; Titel: „Sanierung“ und „Probeschule“")
+    assert zu("Wärmepumpen im Wohnungsbau", [bau()]) == ("wohnen", f"Beratung im {BAU[1]}; Titel: „Wohnungsbau“")
+    from pipeline.themenseiten import umwelt
+    assert umwelt.KLIMASCHUTZ.search("Wärmeplanung für Probestadt: Sachstand")
 
 
 def test_personalien_wie_verkehr():
@@ -257,12 +304,19 @@ def test_koelner_strassennamen_allein_ohne_strang():
     assert not treffer, sorted(treffer)
 
 
-# --- Beschreibung, Entwurf ------------------------------------------------------------------------------------------------
+# --- Beschreibung, Freigabe -----------------------------------------------------------------------------------------------
 
-def test_entwurf_ohne_freigabe():
+def test_freigabe_mit_pruefung():
     assert T in themenseiten.ALLE and themenseiten.JE_SCHLUESSEL["bauen"] is T
-    assert "bauen" not in config.THEMENSEITEN_FREIGEGEBEN or config.themen_pruefung()
-    assert T.pruefung_text == "" and T.pruefung_datum == "" and not themenseiten.geprueft(T)
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "bauen" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 15 passend, 1 teilweise; in der Gegenprobe fehlte keine von 4), danach wurden die Regeln "
+        "geändert.")
 
 
 def test_beschreibung():

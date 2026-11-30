@@ -1,9 +1,13 @@
 // Browserprüfung der Kölner Themenseiten (Entscheidung 24.11.2026 (3), Antworten zum Plan vom 25.11.2026: Pilot
-// „Verkehr und Mobilität“) mit Testdaten bei 1440×900, 1024×768, auf dem iPhone 13 und bei 320×256 (etwa 400 % Zoom).
+// „Verkehr und Mobilität“; Freigabe aller zehn Themen am 27.11.2026) mit Testdaten bei 1440×900, 1024×768, auf dem
+// iPhone 13 und bei 320×256 (etwa 400 % Zoom). Die neun übrigen Themenseiten nur bei 1440×900 (weitereThemen).
 // Die Seite entsteht in einem eigenen Bau mit tools/testdaten.py --themen und dem Prüfschalter RATSATLAS_THEMEN_PRUEFUNG
 // (wirkt nur mit Testdaten; .github/workflows/tests.yml, „Seite mit Themenseiten bauen (Testdaten)“). Geprüft werden:
-// - Übersicht thema/: lädt ohne Skriptfehler, Einzahl bei einem Thema, ganze Kachel klickbar, Symbol für Screenreader
-//   ausgeblendet, Karte „Themenseiten“ im Menü „Themen“ der Startseite;
+// - Übersicht thema/: lädt ohne Skriptfehler, zehn Kacheln in der Reihenfolge von THEMEN (Einzahl nur bei einem Thema),
+//   ganze Kachel klickbar, Symbol für Screenreader ausgeblendet, Karte „Themenseiten“ im Menü „Themen“ der Startseite;
+// - die übrigen neun Themenseiten (nur 1440×900): laden mit Status 200, Kopfband mit Titel, Sprungleiste mit #vorlagen
+//   (#fachausschuss nur mit Tor-Ausschuss, also nicht bei „Sicherheit und Ordnung“), keine waagerechte Verschiebung,
+//   axe, keine Skriptfehler, keine Anfrage an andere Hosts;
 // - Themenseite: lädt ohne Skriptfehler, Kopfband mit „Alle Themen“, Sprungleiste (h2) mit genau den Zielen
 //   #fachausschuss, #sitzungen, #mitwirken, #vorlagen (per Tastatur angesprungen), keine waagerechte Verschiebung der
 //   Seite, Akkordeons per Tastatur, Zeitleiste: Punkt und Sitzung per Tastatur (Enter, Esc, Fokus zurück, Ansage,
@@ -18,7 +22,8 @@
 //   Sitzung), Schalter umgeschaltet;
 // - keine Anfrage an andere Hosts: Jeder Browserkontext bricht sie ab (ctx.route, auch aus neuen Fenstern), und die
 //   Prüfung zählt sie auf den Themenseiten als Befund.
-// Aufruf (Seite mit Themenseiten, z. B. RATSATLAS_THEMEN_PRUEFUNG=verkehr nach python3 tools/testdaten.py --themen,
+// Aufruf (Seite mit Themenseiten, z. B. RATSATLAS_THEMEN_PRUEFUNG=<alle zehn Schlüssel, kommagetrennt> nach
+//   python3 tools/testdaten.py --themen,
 //   Pipeline, tools/seite_bauen.py _site_themen, dann python3 -m http.server --bind 127.0.0.1 8791 -d _site_themen):
 //   NODE_PATH=<…/node_modules mit playwright> AXE_PFAD=<…/axe.min.js> [FOTOS=<Ordner>] node tests/browser/themen.js http://127.0.0.1:8791/ [ergebnis.json]
 // Ausgabe: je Prüfung eine Zeile; Exit-Code 1 bei einem Befund (auch ohne AXE_PFAD, ohne Themenseite oder bei Abbruch).
@@ -37,6 +42,11 @@ const PROFILE = {
 };
 const UEBERSICHT = "thema/";
 const PILOT = "thema/verkehr-und-mobilitaet/";
+// alle freigegebenen Themen in der Reihenfolge von pipeline/themenseiten.ALLE (Übersicht); das erste ist PILOT
+const THEMEN = [PILOT, "thema/bauen-und-stadtentwicklung/", "thema/umwelt-gruen-und-klima/", "thema/schule-und-bildung/",
+  "thema/kinder-jugend-und-familie/", "thema/soziales-wohnen-und-gesundheit/", "thema/kultur-und-sport/",
+  "thema/wirtschaft-und-finanzen/", "thema/sicherheit-und-ordnung/", "thema/beteiligung-integration-und-internationales/"];
+const OHNE_TOR = ["thema/sicherheit-und-ordnung/"];   // ohne Fachausschuss: kein Abschnitt „Wer berät mit“
 const SPRUNGZIELE = ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"];
 // Legende; die Einträge der Sammelmarken nur, wenn das Bild welche zeigt, die Nummer im Punkt nur mit einzelnen
 // Punkten (pipeline/prozessbild.py, legende)
@@ -117,6 +127,8 @@ async function uebersicht(browser, profil) {
   pruefen(profil, "Übersicht: Überschrift, Kacheln mit Link und ausgeblendetem Symbol, ohne Frist", u.h1 === "Themen" && u.kacheln.length >= 1
     && u.kacheln.every((k) => k.titel && k.href && k.symbol === "true" && !k.frist)
     && u.kacheln.some((k) => new URL(k.href, BASIS + UEBERSICHT).href === BASIS + PILOT), u.kacheln);
+  pruefen(profil, "Übersicht: zehn Kacheln in der Reihenfolge der Themen", JSON.stringify(u.kacheln.map((k) =>
+    new URL(k.href, BASIS + UEBERSICHT).href)) === JSON.stringify(THEMEN.map((t) => BASIS + t)), u.kacheln.map((k) => k.href));
   pruefen(profil, "Übersicht: Einzahl bei einem Thema", !eins || (u.lead.startsWith("Die Themenseite ordnet") && u.lead.includes(" zeigt, ")
     && u.zahlen.includes("1 Thema")), { lead: u.lead.slice(0, 40), zahlen: u.zahlen });
   const v = await ohneVerschiebung(s.page);
@@ -575,6 +587,32 @@ async function kartenLinks(browser, profil) {
   await s.ctx.close();
 }
 
+// die übrigen neun Themenseiten (Freigabe vom 27.11.2026): Laden, Aufbau, axe und Skriptfehler in einer Größe
+async function weitereThemen(browser, profil) {
+  for (const pfad of THEMEN.slice(1)) {
+    const s = await neueSeite(browser, profil);
+    const r = await s.page.goto(BASIS + pfad, { waitUntil: "load" });
+    pruefen(profil, `${pfad} geladen`, r && r.status() === 200, r && r.status());
+    await s.page.waitForFunction(() => !document.querySelector(".pb-filter")?.hidden, null, { timeout: 10000 }).catch(() => {});
+    const a = await s.page.evaluate(() => ({
+      h1: document.querySelector(".thema-kopf h1")?.textContent.trim(), titel: document.title,
+      alle: document.querySelector(".thema-kopf a.thema-alle")?.href || "",
+      sprung: [...document.querySelectorAll("nav.thema-sprung a")].map((x) => x.getAttribute("href")),
+      vorlagen: document.querySelectorAll("table.vorlagen tbody tr").length,
+      thema: [...document.querySelectorAll("a[href]")].filter((x) => /[?&]thema=/.test(x.getAttribute("href"))).length }));
+    const tor = !OHNE_TOR.includes(pfad);
+    pruefen(profil, `${pfad}: Kopfband, Sprungleiste (mit #fachausschuss nur mit Tor), Vorlagen, keine Links auf ?thema=`,
+      a.h1 && a.titel.startsWith(a.h1) && a.alle === BASIS + UEBERSICHT && a.sprung.includes("#vorlagen")
+      && a.sprung.includes("#fachausschuss") === tor && a.vorlagen > 0 && a.thema === 0, a);
+    const v = await ohneVerschiebung(s.page);
+    pruefen(profil, `${pfad}: keine waagerechte Verschiebung`, v.breite <= v.fenster, v);
+    await axe(s.page, profil, pfad);
+    pruefen(profil, `${pfad}: keine Skriptfehler`, s.fehler.length === 0, s.fehler);
+    pruefen(profil, `${pfad}: keine Anfrage an andere Hosts`, s.fremd.length === 0, s.fremd.slice(0, 5));
+    await s.ctx.close();
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({ args: ["--no-proxy-server"] });
   try {
@@ -592,6 +630,7 @@ async function kartenLinks(browser, profil) {
         await einzeln(profil, "Zeitleiste", () => zeitleiste(browser, profil));
       }
       await einzeln("1440", "Links in die Karte", () => kartenLinks(browser, "1440"));
+      await einzeln("1440", "Weitere Themenseiten", () => weitereThemen(browser, "1440"));
     }
   } catch (e) {
     pruefen("-", "Ablauf", false, String(e && e.stack || e).slice(0, 800));

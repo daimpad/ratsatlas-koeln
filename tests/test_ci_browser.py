@@ -2,8 +2,9 @@
 mit Testdaten im Browser, parallel zum Job „test“, mit festen Versionen von Playwright und axe-core und ohne Anfrage an
 die Stadt; dazu die Syntaxprüfung aller Skripte im Job „test“ und tools/wcag_pruefen.js (Größe und Port aus der
 Umgebung, Exit-Code bei Befund). Themenseiten (Entscheidung 24.11.2026 (3)): zweiter Bau mit tools/testdaten.py
---themen und dem Prüfschalter RATSATLAS_THEMEN_PRUEFUNG=verkehr, Server auf 127.0.0.1:8791 und tests/browser/themen.js;
-der erste Bau mit dem Prüfschalter „aus“, unabhängig von der Freigabe im Repository. Der Workflow wird ohne YAML-Bibliothek gelesen (PyYAML steht nicht in
+--themen und dem Prüfschalter RATSATLAS_THEMEN_PRUEFUNG mit allen zehn Themen (seit der Freigabe vom 27.11.2026),
+Server auf 127.0.0.1:8791 und tests/browser/themen.js; der erste Bau mit dem Prüfschalter „aus“, unabhängig von der
+Freigabe im Repository. Der Workflow wird ohne YAML-Bibliothek gelesen (PyYAML steht nicht in
 requirements.txt, also nicht in GitHub Actions); wo PyYAML installiert ist, prüft ein Test die Auswertung gegen YAML.
 Alle Daten sind erfunden; keine Anfragen nach außen."""
 import json
@@ -14,7 +15,7 @@ import subprocess
 
 import pytest
 
-from pipeline import abruf, config
+from pipeline import abruf, config, themenseiten
 
 ROOT = config.ROOT
 WORKFLOW = ROOT / ".github" / "workflows" / "tests.yml"
@@ -29,6 +30,8 @@ KETTE = ["python tools/testdaten.py", "python -m pipeline build", "python -m pip
          "python tools/seite_bauen.py _site", "python tools/linkpruefung.py _site"]
 # zweiter Bau mit den Themenseiten (Entscheidung 24.11.2026 (3)): eigene Testdaten, eigener Ordner, eigener Port
 SEITE_THEMEN = "http://127.0.0.1:8791/"
+# Prüfschalter des zweiten Baus: alle zehn Themen (Freigabe vom 27.11.2026)
+ALLE_THEMEN = "verkehr,bauen,umwelt,bildung,kinder,soziales,kultur,wirtschaft,sicherheit,beteiligung"
 KETTE_THEMEN = ["python tools/testdaten.py --themen", *KETTE[1:7], "python tools/seite_bauen.py _site_themen",
                 "python tools/linkpruefung.py _site_themen"]
 WENN_SEITE = "${{ !cancelled() && steps.seite.outcome == 'success' }}"
@@ -312,7 +315,8 @@ def test_pruefschalter_themen_nur_in_den_beiden_bauten():
     """Der Prüfschalter RATSATLAS_THEMEN_PRUEFUNG setzt die Freigabe der Themenseiten für einen Lauf (pipeline/config.py;
     er wirkt nur mit Testdaten in STAND.json): In tests.yml steht er nur unter env der beiden Bauschritte, im ersten mit
     „aus“ (Testdaten ohne Mobilitätsausschuss nach § 17; so bleibt der erste Bau gleich, wenn die Freigabe im Repository
-    eingeschaltet wird), im zweiten mit „verkehr“; in keinem anderen Schritt (auch nicht im Job „test“) und in keinem
+    eingeschaltet wird), im zweiten mit allen zehn Themen in der Reihenfolge von themenseiten.ALLE (Freigabe vom
+    27.11.2026); in keinem anderen Schritt (auch nicht im Job „test“) und in keinem
     anderen Workflow, aktiv oder inaktiv (pages.yml, live.yml, kacheln.yml, .github/workflows-inaktiv/)."""
     assert config.THEMEN_PRUEFUNG == "RATSATLAS_THEMEN_PRUEFUNG" and config.THEMEN_AUS == "aus"
     gefunden = []
@@ -321,9 +325,10 @@ def test_pruefschalter_themen_nur_in_den_beiden_bauten():
             if config.THEMEN_PRUEFUNG in s.get("env", {}) or config.THEMEN_PRUEFUNG in s.get("run", ""):
                 gefunden.append((name, s.get("name"), s.get("env", {}).get(config.THEMEN_PRUEFUNG)))
     assert gefunden == [("browser", "Seite mit Testdaten bauen", "aus"),
-                        ("browser", "Seite mit Themenseiten bauen (Testdaten)", "verkehr")], gefunden
+                        ("browser", "Seite mit Themenseiten bauen (Testdaten)", ALLE_THEMEN)], gefunden
+    assert ALLE_THEMEN == ",".join(t.key for t in themenseiten.ALLE)
     zeilen = [z for z in TEXT.splitlines() if config.THEMEN_PRUEFUNG in z and not z.strip().startswith("#")]
-    assert zeilen == ["          RATSATLAS_THEMEN_PRUEFUNG: aus", "          RATSATLAS_THEMEN_PRUEFUNG: verkehr"], zeilen
+    assert zeilen == ["          RATSATLAS_THEMEN_PRUEFUNG: aus", f"          RATSATLAS_THEMEN_PRUEFUNG: {ALLE_THEMEN}"], zeilen
     andere = [p for d in ("workflows", "workflows-inaktiv") for p in sorted((ROOT / ".github" / d).glob("*.y*ml"))
               if p != WORKFLOW]
     assert {p.name for p in andere} >= {"pages.yml", "live.yml", "kacheln.yml"}

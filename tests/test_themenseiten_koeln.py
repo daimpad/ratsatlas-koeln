@@ -934,12 +934,20 @@ def test_freigabe_im_repository():
 
 
 def test_freigabe_verkehr_im_repository():
-    """Freigabe am 25.11.2026 nach dem Prüfbogen: ohne Prüfschalter liefert freigegeben() das Thema, es ist geprüft, und
-    pruefung_text und pruefung_datum stehen wie entschieden in der Themendatei."""
+    """Freigabe „verkehr“ am 25.11.2026, der übrigen neun Themen am 27.11.2026, jeweils nach dem Prüfbogen: ohne
+    Prüfschalter liefert freigegeben() alle zehn Themen in der Reihenfolge von themenseiten.ALLE, keines ist Entwurf,
+    jedes ist geprüft; pruefung_text und pruefung_datum von Verkehr stehen wie entschieden in der Themendatei (die der
+    übrigen prüfen tests/test_thema_<schlüssel>.py)."""
     if config.themen_pruefung():
         pytest.skip("Prüfschalter gesetzt")
-    assert config.THEMENSEITEN_FREIGEGEBEN == ("verkehr",) and config.ZUSATZTHEMEN["themenseiten"] is True
-    assert themenseiten.freigegeben() == [T] and T not in themenseiten.entwuerfe() and themenseiten.geprueft(T)
+    assert config.THEMENSEITEN_FREIGEGEBEN == ("verkehr", "bauen", "umwelt", "bildung", "kinder", "soziales", "kultur",
+                                               "wirtschaft", "sicherheit", "beteiligung")
+    assert config.THEMENSEITEN_FREIGEGEBEN == tuple(t.key for t in themenseiten.ALLE)
+    assert config.ZUSATZTHEMEN["themenseiten"] is True
+    assert themenseiten.freigegeben() == themenseiten.ALLE and themenseiten.entwuerfe() == []
+    assert all(themenseiten.geprueft(t) for t in themenseiten.ALLE)
+    assert themenseiten.freigegeben()[0] is T and themenseiten.geprueft(T)
+    assert {t.pruefung_datum for t in themenseiten.ALLE if t is not T} == {"2026-11-27"}
     assert T.pruefung_datum == "2026-11-25"
     assert T.pruefung_text == ("Eine Stichprobe von 32 Vorlagen wurde am 25.11.2026 geprüft (Vorschlag einer KI, im "
                                "Gespräch von Hand bestätigt: 19 passend, 3 teilweise, 1 unpassend, 3 ohne angezeigten "
@@ -947,15 +955,36 @@ def test_freigabe_verkehr_im_repository():
                                "ergänzt.")
 
 
+# Tor-Ausschüsse der neun Themen vom 27.11.2026 (Paragrafen der Zuständigkeitsordnung), erfunden wie der
+# Mobilitätsausschuss in gremien_daten
+TOR_PARAGRAFEN = (9, 22, 14, 19, 13, 20, 15, 21, 23, 10, 12)
+
+
 def test_check_dossiers_ohne_befund_mit_freigabe_des_repositorys(tmp_path, monkeypatch):
-    """check.dossiers mit der Freigabe und der Themendatei aus dem Repository (ohne Ersatz): kein Befund (nur der
-    Themenkalender ist ohne Sitzungsdatei nicht prüfbar)."""
+    """check.dossiers mit der Freigabe und den Themendateien aus dem Repository (ohne Ersatz, alle zehn Themen): kein
+    Befund, wenn jeder Tor-Ausschuss eindeutig in gremien.json steht (nur die Themenkalender sind ohne Sitzungsdatei
+    nicht prüfbar); fehlt einer, ist das ein Befund des Themas."""
     if config.themen_pruefung():
         pytest.skip("Prüfschalter gesetzt")
     monkeypatch.setattr(config, "MEETINGS", tmp_path / "fehlt.json")
-    base = _export(tmp_path, monkeypatch, freigabe=False)
+    gd = gremien_daten()
+    gd["gremien"] += [{"key": f"p{nr}", "name": f"[Testdaten] Ausschuss nach § {nr}", "gruppe": "ausschuss",
+                       "paragraf": nr, "source_object": O + f"p{nr}"} for nr in TOR_PARAGRAFEN]
+    base = _export(tmp_path, monkeypatch, gd=gd, freigabe=False)
+    themen = themenseiten.freigegeben()
+    assert [t.key for t in themen] == [t.key for t in themenseiten.ALLE]
+    cache = _cache()
+    for t in themen[1:]:
+        d = dossier.daten(t, cache, {k: "ortsteil:probestadt" for k in cache}, gd, {"note": "abgeleitet"})
+        (base / "dossiers" / f"{t.key}.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        (base / "dossiers" / f"{t.key}.ics").write_text("BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n", encoding="utf-8")
+        (base / "dossiers" / f"{t.key}.xml").write_text("<feed/>", encoding="utf-8")
     befunde, fehlend = check.dossiers(base, umgebung={})
-    assert befunde == [] and len(fehlend) == 1 and "Themenkalender" in fehlend[0]
+    assert befunde == [] and len(fehlend) == len(themen) and all("Themenkalender" in f for f in fehlend)
+    gd["gremien"] = [e for e in gd["gremien"] if e.get("paragraf") != 22]
+    (base / "gremien.json").write_text(json.dumps(gd, ensure_ascii=False), encoding="utf-8")
+    befunde, _ = check.dossiers(base, umgebung={})
+    assert "Themenseite bauen: Fachausschuss nicht eindeutig in gremien.json (kein Gremium-Tor): 1" in befunde
 
 
 def test_seite_nennt_methode_und_pruefung(tmp_path, monkeypatch):

@@ -1,5 +1,5 @@
-"""Themenseite „Wirtschaft und Finanzen“ (pipeline/themenseiten/wirtschaft.py, Entwurf nach den Entscheidungen vom
-27.11.2026): Treffer und Gegenproben je Regel, Gremium-Tor nur über den Ausschuss für Wirtschaft und Digitalisierung
+"""Themenseite „Wirtschaft und Finanzen“ (pipeline/themenseiten/wirtschaft.py, nach den Entscheidungen vom
+27.11.2026, freigegeben): Treffer und Gegenproben je Regel, Gremium-Tor nur über den Ausschuss für Wirtschaft und Digitalisierung
 (§ 23), nie über den Finanzausschuss (§ 11), Grenze von drei Ausschüssen, Haushalt und Wirtschaftspläne als eigener
 Strang, Ausschluss und Personalien, Kölner Straßennamen, Daten und Seite. Nur erfundene Titel; Gremien aus
 tests/test_thema_kultur.py (gremien_koeln)."""
@@ -109,6 +109,35 @@ def test_tor_hoechstens_drei_ausschuesse():
         "digital", "Beratung im Ausschuss für Wirtschaft und Digitalisierung; Titel: „Glasfaser“")
 
 
+@pytest.mark.parametrize("titel", ["Ladebordsteine am Probeplatz", "Probebericht zum Baustellenmanagement",
+                                   "Probebilanz zum Adventsverkehr in Probestadt", "Parken im Probeviertel",
+                                   "Ladeinfrastruktur für Probestadt", "Ladesäulen im Probeviertel",
+                                   "Lieferverkehr in der Fußgängerzone", "Laden von Elektrofahrzeugen im Probeviertel"])
+def test_verkehrswoerter_sperren_das_tor(titel):
+    """Prüfbogen vom 27.11.2026, Entscheidung A: Wörter zum Verkehr sperren das Tor von § 23 (Ladebordsteine,
+    Baustellen, Verkehr in jeder Zusammensetzung, Parken, Ladesäulen und die Wörter der Seite Verkehr und Mobilität)."""
+    assert wirtschaft.TOR_AUSSCHLUSS.search(titel)
+    assert z(titel, station(*WIRT, "2026-04-01")) is None
+
+
+def test_verkehrswoerter_mit_wort_zur_wirtschaft_und_gegenproben():
+    """Mit einem Wort zur Wirtschaft bleibt die Vorlage über die Wortregeln hier; Zahlungsverkehr und ein Laden (Geschäft)
+    sind keine Verkehrswörter; eine Folgevorlage erbt nichts, wenn die Wurzel nur über das gesperrte Tor käme."""
+    wirt = station(*WIRT, "2026-04-01")
+    assert z("Baustellen und Einzelhandel in der Probestraße", wirt) == (
+        "wirtschaft", "Beratung im Ausschuss für Wirtschaft und Digitalisierung; Titel: „Einzelhandel“")
+    assert z("Parkgebühren im Probeviertel", wirt)[0] == "abgaben"
+    for titel in ("Zahlungsverkehr der Probekasse", "Neuer Laden im Probeviertel"):
+        assert z(titel, wirt) == ("weitere", "Beratung im Ausschuss für Wirtschaft und Digitalisierung")
+    wurzel = vorlage("30/2026", "Probebilanz zum Adventsverkehr in Probestadt", stationen=[wirt], sub=["31/2026"])
+    kind = vorlage("31/2026", "Ergänzung zur Vorlage", stationen=[wirt], sup=["30/2026"])
+    papiere = {p["source_object"]: p for p in (wurzel, kind)}
+    lauf = dossier.lauf(T, gremien_koeln(), TERMS)
+    folge, _ = dossier.verfahren(T, papiere, lauf)
+    assert dossier.zuordnen(T, wurzel, lauf, folge) is None
+    assert dossier.zuordnen(T, kind, lauf, folge) == ("weitere", "Beratung im Ausschuss für Wirtschaft und Digitalisierung")
+
+
 @pytest.mark.parametrize("titel", [
     "Probebäder GmbH: Entsendung in den Aufsichtsrat", "Probewerke AG: Vorschläge für die Wahl in den Aufsichtsrat",
     "Probe GmbH: Bestellung einer Arbeitnehmervertreterin in den Aufsichtsrat",
@@ -128,9 +157,16 @@ def test_koelner_strassennamen_allein_ohne_strang():
     assert treffer == set()
 
 
-def test_entwurf_und_beschreibung():
-    assert T in themenseiten.entwuerfe() and "wirtschaft" not in config.THEMENSEITEN_FREIGEGEBEN
-    assert T.pruefung_text == "" and T.pruefung_datum == ""
+def test_freigabe_und_beschreibung():
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "wirtschaft" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 12 passend, 3 teilweise, 1 unpassend; in der Gegenprobe fehlte keine von 4), danach wurden die "
+        "Regeln ergänzt.")
     assert [a for a, _, _ in T.karten_links] == ["gremium"]
     assert sum(T.stichprobe_je_strang.values()) + T.stichprobe_folge + T.stichprobe_ohne == 20
     # Punkte nie über den Finanzausschuss; seine Sitzungen stehen in „Nächste Sitzungen“

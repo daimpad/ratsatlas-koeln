@@ -1,5 +1,6 @@
-"""Themenseite „Kinder, Jugend und Familie“ (thema/kinder-jugend-und-familie/), Entwurf (Entscheidungen 27.11.2026):
-noch nicht freigegeben (nicht in config.THEMENSEITEN_FREIGEGEBEN), noch ohne Prüfbogen im Gespräch.
+"""Themenseite „Kinder, Jugend und Familie“ (thema/kinder-jugend-und-familie/) nach den Entscheidungen vom
+27.11.2026; Prüfbogen an echten Vorlagen im Gespräch am 27.11.2026 (tools/themen_pruefbogen.py; Ergebnis in
+pruefung_text, Regeln unverändert), freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei Verkehr (dossier.zuordnen) nur über die Beratung im Jugendhilfeausschuss (Gremium-Tor: Gruppe
 „ausschuss“ und § 13 der Zuständigkeitsordnung, Ausschuss für Kinder, Jugend und Familie; Kennung zur Laufzeit; nur bei
@@ -126,8 +127,10 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Kinder, Jugend und Familie in Bezirksvertretungen, Jugendhilfeausschuss, Hauptausschuss "
                "und Rat",
     feed_text="zu Kinder, Jugend und Familie",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 14 passend, 1 teilweise, 1 nicht beurteilbar; in der Gegenprobe fehlte keine von "
+                  "4); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen und Bestellungen von Personen, "
             "Sitzungsorganisation, Benennungen, Maßnahmen des Verkehrs an Kitas wie Tempo, Zebrastreifen und Parken), "
             "Zeitraum, Folgevorlagen, Wörter im Titel je Strang (Kitas zuerst), zuletzt die Beratung im "

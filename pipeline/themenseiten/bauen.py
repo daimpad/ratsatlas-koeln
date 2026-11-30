@@ -1,5 +1,6 @@
-"""Themenseite „Bauen und Stadtentwicklung“ (thema/bauen-und-stadtentwicklung/), Entwurf (Entscheidungen des
-Auftraggebers vom 27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, pruefung_text und pruefung_datum leer).
+"""Themenseite „Bauen und Stadtentwicklung“ (thema/bauen-und-stadtentwicklung/) nach den Entscheidungen des
+Auftraggebers vom 27.11.2026 (Fachausschüsse, Prüfbogen, Regeln); freigegeben am 27.11.2026
+(config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py) nur über
 - die Beratung im Ausschuss für Bauen und Wohnen (§ 9 der Zuständigkeitsordnung) oder im Ausschuss für
@@ -10,23 +11,27 @@ Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py
 Rat, Hauptausschuss, Bezirksvertretungen, Liegenschafts-, Rechnungsprüfungs- und Finanzausschuss öffnen kein Tor.
 Abgrenzung zu Verkehr (Entscheidung 27.11.2026): Straßenbau bleibt Verkehr. Bauen meint Hochbau, Bauleitplanung,
 Wohnungsbau und Stadtentwicklung: Die Wortlisten nennen keine Straßen, Brücken oder Bahnen, Bauarbeiten zählen nur
-zusammen mit einem Gebäude, das Gremium-Tor öffnet nicht für Titel mit den Wörtern der Stränge von Verkehr und
-Mobilität (TOR_AUSSCHLUSS), und Planfeststellungen und Autobahnen (Verkehrswege) schließt AUSSCHLUSS ganz aus. Eine
-Vorlage kann zugleich auf der Verkehrsseite stehen, wenn ihr Titel Wörter beider Themen nennt.
-Geprüft mit erfundenen Titeln (tests/test_thema_bauen.py) und am Datenpaket vom 26.11.2026 nachgezählt; der Prüfbogen
-im Gespräch steht aus. Farben und Symbol nach der Seite „Wohnen“ in daimpad/ratsatlas-bonn (nur Gestaltung)."""
+zusammen mit einem Gebäude, und das Gremium-Tor öffnet nicht für Titel mit den Wörtern der Stränge von Verkehr und
+Mobilität (TOR_AUSSCHLUSS). Planfeststellungen und Autobahnen sind seit dem Prüfbogen vom 27.11.2026 nicht mehr
+ausgeschlossen (Entscheidung B): Sie stehen hier, wenn ein Wort im Titel, das Tor oder eine Folgevorlage sie zuordnet.
+Wörter zu Energie und Klimaschutz sperren das Tor (TOR_ENERGIE, Entscheidung A): Solche Vorlagen ohne Wort zum Bauen
+stehen nur unter „Umwelt, Grün und Klima“. Eine Vorlage kann zugleich auf einer anderen Themenseite stehen, wenn ihr
+Titel Wörter beider Themen nennt.
+Geprüft mit erfundenen Titeln (tests/test_thema_bauen.py) und am 27.11.2026 mit dem Prüfbogen an echten Vorlagen
+(tools/themen_pruefbogen.py; Ergebnis in pruefung_text), danach Ausschluss und Tor-Sperre wie oben geändert. Farben und
+Symbol nach der Seite „Wohnen“ in daimpad/ratsatlas-bonn (nur Gestaltung)."""
 import re
 
 from ..dossier import TOR, Auswahl, Regel, Thema
 from ..topics import THEMES
-from . import verkehr
+from . import umwelt, verkehr
 
 # vor allen Regeln, auch vor Folgevorlagen: Personalien und Sitzungsorganisation wie bei Verkehr (verkehr.PERSONALIEN),
 # dazu Mitgliederwechsel, Berufungen und personelle Besetzungen (Jurys, Beiräte): Solche Titel können Namen von Personen
-# enthalten; Benennungen (Straßen, Plätze, Mitglieder für den Gestaltungsbeirat, auch nach Personen) wie bei Verkehr;
-# Planfeststellungen und Autobahnen (Verkehrswege, Straßenbau bleibt Verkehr)
+# enthalten; Benennungen (Straßen, Plätze, Mitglieder für den Gestaltungsbeirat, auch nach Personen) wie bei Verkehr.
+# Planfeststellungen und Autobahnen nicht mehr (Prüfbogen vom 27.11.2026, Entscheidung B: zulassen)
 PERSONALIEN = verkehr.PERSONALIEN + r"|Mitgliederwechsel|(?<![a-zäöüß])(?:Neu|Wieder)?[Bb]erufung|personelle\s+Besetzung"
-AUSSCHLUSS = re.compile(r"(?:Um)?[Bb]enennung|Straßenname|Planfeststellung|Autobahn|\bBAB\b|" + PERSONALIEN, re.I)
+AUSSCHLUSS = re.compile(r"(?:Um)?[Bb]enennung|Straßenname|" + PERSONALIEN, re.I)
 
 # Bebauungspläne (auch vorhabenbezogen) und Flächennutzungsplan, „B-Plan“ und „FNP“ als Abkürzung, Bauleitplanung und
 # Veränderungssperre; Satzungs- und Aufstellungsbeschlüsse nicht allein (sie stehen fast immer zusammen mit dem Plan)
@@ -84,11 +89,16 @@ WEITERE = re.compile(r"Bauantr[aä]g|Baugenehmigung|Bauaufsicht|Bauordnung|Bauvo
 # mehrdeutige Wörter: nur zusammen mit der Beratung in einem der Fachausschüsse
 MEHRDEUTIG = re.compile(r"Quartier|Areal|Gelände|Grundstück|Fläche|Vorhaben|Projekt|Konzept", re.I)
 # Gremium-Tor nie: Haushalt und Wirtschaftspläne, Geschäftsordnung, Bestellung (wie verkehr.TOR_AUSSCHLUSS); Titel mit
-# Wörtern der Stränge von Verkehr und Mobilität (Straßenbau bleibt Verkehr, Entscheidung 27.11.2026)
-_VERKEHR = "|".join(f"(?:{r.pattern})" if r is verkehr.STRASSENBAU else f"(?i:{r.pattern})"
-                    for r in (verkehr.PARKEN, verkehr.BUS_BAHN, verkehr.STRASSENBAU, verkehr.RAD_FUSS, verkehr.TEMPO,
-                              verkehr.STRASSEN, verkehr.STRASSENRECHT, verkehr.WEITERE))
-TOR_AUSSCHLUSS = re.compile(f"(?i:{verkehr.TOR_AUSSCHLUSS.pattern})|{_VERKEHR}")
+# Wörtern der Stränge von Verkehr und Mobilität (VERKEHR_WOERTER, auch für wirtschaft.TOR_AUSSCHLUSS; Straßenbau bleibt
+# Verkehr, Entscheidung 27.11.2026); Titel mit Wörtern zu Energie und Klimaschutz (TOR_ENERGIE: die Wörter des Strangs
+# „Klimaschutz und Energie“ von Umwelt, Grün und Klima, umwelt.KLIMASCHUTZ, auch Solar und Windkraft im Namen einer
+# Gesellschaft, dazu Energie und Wärme in jeder Form; Prüfbogen vom 27.11.2026, Entscheidung A: Wärmeplanung und
+# Ähnliches ohne Wort zum Bauen nur unter Umwelt)
+VERKEHR_WOERTER = "|".join(f"(?:{r.pattern})" if r is verkehr.STRASSENBAU else f"(?i:{r.pattern})"
+                           for r in (verkehr.PARKEN, verkehr.BUS_BAHN, verkehr.STRASSENBAU, verkehr.RAD_FUSS,
+                                     verkehr.TEMPO, verkehr.STRASSEN, verkehr.STRASSENRECHT, verkehr.WEITERE))
+TOR_ENERGIE = re.compile(umwelt.KLIMASCHUTZ.pattern + r"|Solar|Windkraft|Energie|energetisch|Wärme", re.I)
+TOR_AUSSCHLUSS = re.compile(f"(?i:{verkehr.TOR_AUSSCHLUSS.pattern})|{VERKEHR_WOERTER}|(?i:{TOR_ENERGIE.pattern})")
 
 BAU = Auswahl(gruppe="ausschuss", paragraf=9)    # Ausschuss für Bauen und Wohnen, § 9 der Zuständigkeitsordnung
 STEA = Auswahl(gruppe="ausschuss", paragraf=22)  # Ausschuss für Stadtentwicklung und regionale Zusammenarbeit, § 22
@@ -129,7 +139,7 @@ THEMA = Thema(
          "Ausschuss für Bauen und Wohnen oder im Ausschuss für Stadtentwicklung und regionale Zusammenarbeit, die "
          "höchstens drei Ausschüsse beraten: mit Quartier, Areal, Gelände, Grundstück, Fläche, Vorhaben, Projekt oder "
          "Konzept im Titel oder ohne passendes Wort, beides nicht zu Haushalt und Wirtschaftsplänen und nicht mit "
-         "Wörtern der Stränge von Verkehr und Mobilität; nach Stadtbezirk"),
+         "Wörtern der Stränge von Verkehr und Mobilität oder zu Energie und Klimaschutz; nach Stadtbezirk"),
     ],
     regeln=[
         Regel("bauleitplanung", titel=BAULEITPLANUNG),
@@ -166,15 +176,18 @@ THEMA = Thema(
             "Vorlage mit Grund; keine Zitate",
     bild_titel="Zeitleiste: Bauen und Stadtentwicklung in Bezirksvertretungen, Fachausschüssen, Hauptausschuss und Rat",
     feed_text="zu Bauen und Stadtentwicklung",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+                  "bestätigt: 15 passend, 1 teilweise; in der Gegenprobe fehlte keine von 4), danach wurden die Regeln "
+                  "geändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Bestellungen und Berufungen von "
-            "Personen, Sitzungsorganisation, Benennungen, Planfeststellungen und Autobahnen), Zeitraum, "
-            "Folgevorlagen, Wörter im Titel je Strang (Bauarbeiten nur "
-            "zusammen mit einem Gebäude), zuletzt die Beratung im Ausschuss für Bauen und Wohnen oder im Ausschuss für "
-            "Stadtentwicklung und regionale Zusammenarbeit allein, aber nur, wenn höchstens drei Ausschüsse die "
-            "Vorlage beraten und der Titel weder Haushalt noch Wirtschaftspläne noch Wörter der Stränge von Verkehr "
-            "und Mobilität nennt.",
+            "Personen, Sitzungsorganisation, Benennungen), Zeitraum, Folgevorlagen, Wörter im Titel je Strang "
+            "(Bauarbeiten nur zusammen mit einem Gebäude), zuletzt die Beratung im Ausschuss für Bauen und Wohnen oder "
+            "im Ausschuss für Stadtentwicklung und regionale Zusammenarbeit allein, aber nur, wenn höchstens drei "
+            "Ausschüsse die Vorlage beraten und der Titel weder Haushalt noch Wirtschaftspläne noch Wörter der Stränge "
+            "von Verkehr und Mobilität noch Wörter zu Energie und Klimaschutz nennt. Nach der Stichprobe vom "
+            "27.11.2026 geändert: Planfeststellungen und Autobahnen sind nicht mehr ausgeschlossen, Wörter zu Energie "
+            "und Klimaschutz sperren die Beratung in den Fachausschüssen allein.",
     nicht_gezeigt=[
         "<strong>Beträge:</strong> Kosten von Maßnahmen stehen in den Dokumenten der Vorlagen, nicht in den Daten des "
         "Ratsinformationssystems; die Seite nennt keine Beträge und keine Haushaltsdaten.",
@@ -182,8 +195,10 @@ THEMA = Thema(
         "zeigt die Karte. Titel stehen wie im Ratsinformationssystem, bei Vorlagen aus der Einwohnerschaft (etwa "
         "Eingaben nach § 24 GO NRW) ohne Hausnummer.",
         "<strong>Straßen, Brücken und Bahnen:</strong> Sie stehen auf der Seite „Verkehr und Mobilität“; die Beratung "
-        "in den Fachausschüssen allein ordnet solche Vorlagen hier nicht zu, Planfeststellungen von Verkehrswegen und "
-        "Vorlagen zu Autobahnen nie.",
+        "in den Fachausschüssen allein ordnet solche Vorlagen hier nicht zu.",
+        "<strong>Energie und Klimaschutz:</strong> Vorlagen etwa zur Wärmeplanung, zu Fernwärme oder Photovoltaik "
+        "stehen ohne Wort zum Bauen im Titel auf der Seite „Umwelt, Grün und Klima“; die Beratung in den "
+        "Fachausschüssen allein ordnet sie hier nicht zu.",
         "<strong>Personalien und Sitzungsorganisation:</strong> Wahlen, Besetzungen, Berufungen, Bestellungen von "
         "Vertreterinnen und Vertretern, Mitgliedern und Schriftführungen, Sitzungskalender und Niederschriften ordnet "
         "die Seite keinem Strang zu, ebenso Benennungen von Straßen, Plätzen und Mitgliedern.",

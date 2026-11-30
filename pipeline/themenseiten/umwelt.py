@@ -1,5 +1,5 @@
-"""Themenseite „Umwelt, Grün und Klima“ (thema/umwelt-gruen-und-klima/), Entwurf (Entscheidungen des Auftraggebers vom
-27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, pruefung_text und pruefung_datum leer).
+"""Themenseite „Umwelt, Grün und Klima“ (thema/umwelt-gruen-und-klima/) nach den Entscheidungen des Auftraggebers vom
+27.11.2026 (Fachausschuss, Prüfbogen); freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py) nur über
 - die Beratung im Ausschuss Klima, Umwelt und Grün (Gremium-Tor: Eintrag in gremien.json mit Gruppe „ausschuss“ und
@@ -11,8 +11,9 @@ Rat, Hauptausschuss, Bezirksvertretungen, Liegenschafts-, Rechnungsprüfungs- un
 Kölner Titel nennen „Klima“, „Umwelt“ und „Grün“ oft nur im Namen des Ausschusses („aus der Sitzung des Ausschusses
 Klima, Umwelt und Grün“), einer Fraktion („Bündnis 90/Die Grünen“) oder einer Ratsgruppe („GUT & KLIMA FREUNDE“); die
 Wortlisten nennen diese Wörter deshalb nie allein, nur in Zusammensetzungen (Klimaschutz, Grünfläche, Umweltschutz).
-Geprüft mit erfundenen Titeln (tests/test_thema_umwelt.py) und am Datenpaket vom 26.11.2026 nachgezählt; der Prüfbogen
-im Gespräch steht aus. Farben und Symbol nach der Seite „Klima“ in daimpad/ratsatlas-bonn (nur Gestaltung)."""
+Geprüft mit erfundenen Titeln (tests/test_thema_umwelt.py) und am 27.11.2026 mit dem Prüfbogen an echten Vorlagen
+(tools/themen_pruefbogen.py; Ergebnis in pruefung_text); danach ist das Muster der Gegenprobe (kandidat) geschärft, die
+Regeln blieben unverändert. Farben und Symbol nach der Seite „Klima“ in daimpad/ratsatlas-bonn (nur Gestaltung)."""
 import re
 
 from ..dossier import Auswahl, Regel, Thema
@@ -155,8 +156,10 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Umwelt, Grün und Klima in Bezirksvertretungen, Ausschuss Klima, Umwelt und Grün, "
                "Hauptausschuss und Rat",
     feed_text="zu Umwelt, Grün und Klima",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+                  "bestätigt: 13 passend, 3 ohne angezeigten Titel nicht beurteilbar; in der Gegenprobe fehlte keine "
+                  "von 4), danach wurde die Gegenprobe geschärft.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Bestellungen und Berufungen von "
             "Personen, Sitzungsorganisation, Benennungen), Zeitraum, Folgevorlagen, Wörter im Titel je Strang "
             "(„Klima“, „Umwelt“ und „Grün“ nur in Zusammensetzungen), zuletzt die Beratung im Ausschuss Klima, "
@@ -186,8 +189,16 @@ THEMA = Thema(
     stichprobe_nur_gremium=1,
     stichprobe_folge=2,
     stichprobe_ohne=4,
-    kandidat=re.compile(r"Klima|Umwelt|Grün(?!e\b|en\b)|Energie|Wärme|B[aä]um|Natur|Park|Garten|(?<![\w-])Wald|Wasser|"
-                        r"(?<![\w-])Tier|Müll|Lärm|Luft", re.I),
+    # Gegenprobe: „Park“ nur als Grünanlage (Prüfbogen vom 27.11.2026: vorher trafen Parken, Parkplatz, Parkhaus und
+    # Ähnliches, und die Gegenprobe zog fast nur Verkehrsvorlagen): als eigenes Wort (nicht Park and Ride), Parks,
+    # Parkanlage oder am Ende eines Namens wie Stadtpark, Volkspark, Rheinpark (nicht Gewerbe-, Technologie-, Sport-,
+    # Wohn-, Wind- oder Solarpark und Ähnliches)
+    kandidat=re.compile(r"Klima|Umwelt|Grün(?!e\b|en\b)|Energie|Wärme|B[aä]um|Natur|"
+                        r"(?<![\w-])Parks?(?![\w-])(?!\s*(?:&|and|\+)\s*Ride)|Parkanlage|"
+                        r"(?<=[a-zäöüß])(?<!gewerbe)(?<!industrie)(?<!technologie)(?<!business)(?<!innovations)"
+                        r"(?<!sport)(?<!wohn)(?<!wind)(?<!solar)(?<!fuhr)(?<!fahrzeug)(?<!auto)(?<!freizeit)"
+                        r"park(?:s)?(?![\w-])|"
+                        r"Garten|(?<![\w-])Wald|Wasser|(?<![\w-])Tier|Müll|Lärm|Luft", re.I),
     farben=("#047857", "#059669", "#84cc16"),  # Übersicht thema/: Schrift, Verlauf
     symbol='<path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19 13 11"/>',
 )

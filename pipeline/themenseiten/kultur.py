@@ -1,5 +1,5 @@
-"""Themenseite „Kultur und Sport“ (thema/kultur-und-sport/), Entwurf nach den Entscheidungen des Auftraggebers vom
-27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, also nur Prüfbogen (themenseiten.entwuerfe).
+"""Themenseite „Kultur und Sport“ (thema/kultur-und-sport/) nach den Entscheidungen des Auftraggebers vom 27.11.2026;
+freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py) nur über
 - die Beratung im Ausschuss Kunst und Kultur (§ 15 der Zuständigkeitsordnung) oder im Sportausschuss (§ 21), beide
@@ -11,9 +11,9 @@ Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py
 - Folgevorlagen über superordinated und subordinated (dossier.verfahren).
 Nie über das abgeleitete Thema, die Federführung, relatedPaper oder Volltexte; Zeitraum ab Beginn der laufenden
 Wahlperiode, auch für Folgevorlagen. Die Wortlisten sind am Datenpaket vom 26.11.2026 durchgesehen und geschärft (die
-Treffer jeder Regel gelesen) und mit erfundenen Titeln geprüft (tests/test_thema_kultur.py), aber noch nicht im
-Gespräch mit dem Prüfbogen bestätigt. Farben und Symbol wie die Kulturseite in daimpad/ratsatlas-bonn (nur
-Gestaltung)."""
+Treffer jeder Regel gelesen), mit erfundenen Titeln geprüft (tests/test_thema_kultur.py) und am 27.11.2026 mit dem
+Prüfbogen an echten Vorlagen (tools/themen_pruefbogen.py; Ergebnis in pruefung_text, Regeln unverändert). Farben und
+Symbol wie die Kulturseite in daimpad/ratsatlas-bonn (nur Gestaltung)."""
 import re
 
 from ..dossier import TOR, Auswahl, Regel, Thema
@@ -165,8 +165,9 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Kultur und Sport in Bezirksvertretungen, Ausschuss Kunst und Kultur, Sportausschuss, "
                "Hauptausschuss und Rat",
     feed_text="zu Kultur und Sport",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 16 passend; in der Gegenprobe fehlte keine von 4); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Berufungen und Bestellungen von "
             "Personen, Besetzungen von Beiräten und Jurys, Sitzungsorganisation, Benennungen und Ehrungen), Zeitraum, "
             "Folgevorlagen, Wörter im Titel je Strang (Museen, Archive und Denkmäler vor Bühnen, Musik, Film und "

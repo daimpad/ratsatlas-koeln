@@ -1,6 +1,5 @@
-"""Themenseite „Beteiligung, Integration und Internationales“ (thema/beteiligung-integration-und-internationales/),
-Entwurf nach den Entscheidungen des Auftraggebers vom 27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, also nur
-Prüfbogen (themenseiten.entwuerfe).
+"""Themenseite „Beteiligung, Integration und Internationales“ (thema/beteiligung-integration-und-internationales/)
+nach den Entscheidungen des Auftraggebers vom 27.11.2026; freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py) nur über
 - die Beratung im Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden (§ 10 der Zuständigkeitsordnung) oder im
@@ -18,7 +17,8 @@ Wahlperiode, auch für Folgevorlagen. Eingaben stammen oft von natürlichen Pers
 zeigt sie ohne Titel (dossier.stichprobe). Die Engine kennt keine Regel über die Vorlagenart, und die Kölner
 Vorlagenarten nennen Eingaben nicht; Eingaben erkennt die Seite deshalb am Titel. Die Wortlisten sind am Datenpaket vom
 26.11.2026 durchgesehen und geschärft (die Treffer jeder Regel gelesen, Titel von Eingaben nur zur Durchsicht) und mit
-erfundenen Titeln geprüft (tests/test_thema_beteiligung.py), aber noch nicht im Gespräch mit dem Prüfbogen bestätigt.
+erfundenen Titeln geprüft (tests/test_thema_beteiligung.py) und am 27.11.2026 mit dem Prüfbogen an echten Vorlagen
+(tools/themen_pruefbogen.py; Ergebnis in pruefung_text, Regeln unverändert).
 Farben und Symbol neu im Stil der Themenseiten von daimpad/ratsatlas-bonn."""
 import re
 
@@ -172,8 +172,10 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Beteiligung, Integration und Internationales in Bezirksvertretungen, Fachausschüssen, "
                "Hauptausschuss und Rat",
     feed_text="zu Beteiligung, Integration und Internationales",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 9 passend, 1 teilweise, 6 ohne angezeigten Titel nicht beurteilbar; in der "
+                  "Gegenprobe fehlte keine von 3 beurteilbaren); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen und Bestellungen von Personen, "
             "Besetzungen, Sitzungsorganisation, Benennungen und Ehrungen), Zeitraum, Folgevorlagen, Wörter im Titel je "
             "Strang (Eingaben nach § 24 GO NRW vor Bürgerbeteiligung, dann Gleichstellung, Integration und "

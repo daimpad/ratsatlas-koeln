@@ -1,5 +1,6 @@
-"""Themenseite „Schule und Bildung“ (thema/schule-und-bildung/), Entwurf (Entscheidungen 27.11.2026): noch nicht
-freigegeben (nicht in config.THEMENSEITEN_FREIGEGEBEN), noch ohne Prüfbogen im Gespräch (pruefung_text leer).
+"""Themenseite „Schule und Bildung“ (thema/schule-und-bildung/) nach den Entscheidungen vom 27.11.2026; Prüfbogen an
+echten Vorlagen im Gespräch am 27.11.2026 (tools/themen_pruefbogen.py; Ergebnis in pruefung_text, Regeln unverändert),
+freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei Verkehr (pipeline/themenseiten/verkehr.py, dossier.zuordnen) nur über
 - die Beratung im Ausschuss Schule und Weiterbildung (Gremium-Tor: Eintrag in gremien.json mit Gruppe „ausschuss“ und
@@ -197,8 +198,10 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Schule und Bildung in Bezirksvertretungen, Ausschuss Schule und Weiterbildung, "
                "Hauptausschuss und Rat",
     feed_text="zu Schule und Bildung",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 14 passend, 1 teilweise, 1 ohne angezeigten Titel nicht beurteilbar; in der "
+                  "Gegenprobe fehlte keine von 4); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen und Bestellungen von Personen, "
             "Sitzungsorganisation, Benennungen und Namensgebungen, Maßnahmen des Verkehrs an Schulen wie Schulstraßen, "
             "Schulwege, Zebrastreifen, Tempo und Parken, Bäume und Grünflächen an Schulen), Zeitraum, Folgevorlagen, "

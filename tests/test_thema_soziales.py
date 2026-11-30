@@ -1,4 +1,4 @@
-"""Themenseite „Soziales, Wohnen und Gesundheit“ (Entwurf, Entscheidungen 27.11.2026): Zuordnung über den Ausschuss
+"""Themenseite „Soziales, Wohnen und Gesundheit“ (Entscheidungen 27.11.2026, freigegeben): Zuordnung über den Ausschuss
 Soziales, Gesundheit, Seniorinnen und Senioren (§ 20), Wörter im Titel und Folgevorlagen; Wohnen nur über Wörter (der
 Ausschuss für Bauen und Wohnen, § 9, öffnet kein Tor); Namen von Ausschüssen im Titel sind keine Wörter; Ausschluss von
 Personalien und Verkehr; Kölner Straßennamen ohne Treffer. Alle Titel, Drucksachen und Gremien sind erfunden."""
@@ -154,11 +154,17 @@ def test_koelner_strassennamen_allein_ohne_strang():
     assert {n for n in namen if T.ausschluss.search(n)} <= {"Schulstraße"}
 
 
-def test_entwurf_und_beschreibung():
-    assert "soziales" not in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.ALLE
-    assert not themenseiten.geprueft(T) and T.pruefung_text == "" and T.pruefung_datum == ""
+def test_freigabe_und_beschreibung():
+    assert T in themenseiten.ALLE
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
     if not config.themen_pruefung():
-        assert T in themenseiten.entwuerfe()
+        assert "soziales" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 15 passend, 1 nicht beurteilbar; in der Gegenprobe fehlte keine von 3 beurteilbaren); die Regeln "
+        "blieben unverändert.")
     assert T.tor_hoechstens == 3 and T.einklappen_ab == 15 and T.nach_bezirk == {"weitere"}
     assert [r.strang for r in T.regeln if r.gremium_tor] == ["weitere"]
     da = set(ebenen.QUELLEN) | set(kontext.PUNKTE)

@@ -1,4 +1,4 @@
-"""Themenseite „Kultur und Sport“ (pipeline/themenseiten/kultur.py, Entwurf nach den Entscheidungen vom 27.11.2026):
+"""Themenseite „Kultur und Sport“ (pipeline/themenseiten/kultur.py, nach den Entscheidungen vom 27.11.2026, freigegeben):
 Treffer und Gegenproben je Regel, Gremium-Tor über zwei Fachausschüsse (§ 15, § 21) mit der Grenze von drei Ausschüssen,
 Ausschluss und Personalien, Folgevorlagen, Zeitraum, Kölner Straßennamen, Daten und Seite. Nur erfundene Titel
 (Probestraße, Probestadt); die Gremien in gremien_koeln() sind erfundene Einträge mit den Kölner Paragrafen.
@@ -236,12 +236,17 @@ def test_koelner_strassennamen_allein_ohne_strang():
 
 # --- Beschreibung, Daten und Seite --------------------------------------------------------------------------------------
 
-def test_entwurf_ohne_freigabe_und_pruefung():
-    """Entwurf: registriert, nicht freigegeben, ohne Ergebnis eines Prüfbogens; Kartenlinks nur auf vorhandene Ebenen,
-    nie auf ?thema=."""
+def test_freigabe_mit_pruefung():
+    """Registriert, freigegeben und geprüft (27.11.2026); Kartenlinks nur auf vorhandene Ebenen, nie auf ?thema=."""
     assert T in themenseiten.ALLE and themenseiten.JE_SCHLUESSEL["kultur"] is T
-    assert "kultur" not in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.entwuerfe()
-    assert T.pruefung_text == "" and T.pruefung_datum == "" and not themenseiten.geprueft(T)
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "kultur" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 16 passend; in der Gegenprobe fehlte keine von 4); die Regeln blieben unverändert.")
     assert [s for a, s, _ in T.karten_links if a == "ebene"] == ["denkmaeler"] and "denkmaeler" in ebenen.QUELLEN
     assert dossier.tor_auswahl(T) == (kultur.KULTURAUSSCHUSS, kultur.SPORTAUSSCHUSS)
     assert sum(T.stichprobe_je_strang.values()) + T.stichprobe_folge + T.stichprobe_ohne == 20

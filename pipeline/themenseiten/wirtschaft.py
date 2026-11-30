@@ -1,5 +1,5 @@
-"""Themenseite „Wirtschaft und Finanzen“ (thema/wirtschaft-und-finanzen/), Entwurf nach den Entscheidungen des
-Auftraggebers vom 27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, also nur Prüfbogen (themenseiten.entwuerfe).
+"""Themenseite „Wirtschaft und Finanzen“ (thema/wirtschaft-und-finanzen/) nach den Entscheidungen des Auftraggebers vom
+27.11.2026 (Fachausschuss, Prüfbogen, Regeln); freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py) nur über
 - die Beratung im Ausschuss für Wirtschaft und Digitalisierung (§ 23 der Zuständigkeitsordnung, Gruppe „ausschuss“ in
@@ -11,15 +11,18 @@ Zuordnung wie bei „Verkehr und Mobilität“ (pipeline/themenseiten/verkehr.py
 - Folgevorlagen über superordinated und subordinated (dossier.verfahren).
 Nie über das abgeleitete Thema, die Federführung, relatedPaper oder Volltexte; Zeitraum ab Beginn der laufenden
 Wahlperiode, auch für Folgevorlagen. Die Wortlisten sind am Datenpaket vom 26.11.2026 durchgesehen und geschärft (die
-Treffer jeder Regel gelesen) und mit erfundenen Titeln geprüft (tests/test_thema_wirtschaft.py), aber noch nicht im
-Gespräch mit dem Prüfbogen bestätigt. Farben und Symbol wie die Wirtschaftsseite in daimpad/ratsatlas-bonn (nur
-Gestaltung)."""
+Treffer jeder Regel gelesen), mit erfundenen Titeln geprüft (tests/test_thema_wirtschaft.py) und am 27.11.2026 mit dem
+Prüfbogen an echten Vorlagen (tools/themen_pruefbogen.py; Ergebnis in pruefung_text); danach sperren Wörter zum Verkehr
+das Gremium-Tor (TOR_AUSSCHLUSS, Entscheidung A). Farben und Symbol wie die Wirtschaftsseite in daimpad/ratsatlas-bonn
+(nur Gestaltung)."""
 import re
 
 from ..dossier import TOR, Auswahl, Regel, Thema
 from ..topics import THEMES
 from .kultur import AUSSCHLUSS
-from .verkehr import BV, HAUPT, RAT, TOR_AUSSCHLUSS
+from . import verkehr
+from .bauen import VERKEHR_WOERTER
+from .verkehr import BV, HAUPT, RAT
 
 # Ausschluss vor allen Regeln wie bei Kultur und Sport (kultur.AUSSCHLUSS: Personalien und Sitzungsorganisation nach
 # verkehr.PERSONALIEN, also auch Wahlen, Entsendungen und Bestellungen in Aufsichtsräte und Gesellschafterversammlungen,
@@ -91,6 +94,17 @@ WEITERE = re.compile(r"(?<![\w-])(?<!Ausschuss für )(?<!Ausschusses für )(?<!A
                      r"[Ww]irtschaft(?!sweg|lichkeit)|(?<![\w-])Finanzen|Finanzlage|Finanzsituation|Kämmerei|Cash ?Pool",
                      re.I)
 
+# Gremium-Tor nie: Haushalt und Wirtschaftspläne, Geschäftsordnung, Bestellung (verkehr.TOR_AUSSCHLUSS; Haushalt und
+# Wirtschaftspläne stehen ohnehin über Wörter im Strang „haushalt“) und, seit dem Prüfbogen vom 27.11.2026
+# (Entscheidung A), Wörter zum Verkehr: die Wörter der Stränge von Verkehr und Mobilität (bauen.VERKEHR_WOERTER, also
+# auch Ladesäulen, Ladeinfrastruktur, Ladezonen und Parken), dazu Verkehr in jeder Zusammensetzung (Adventsverkehr; nicht
+# Zahlungs-, Geschäfts-, Kapital-, Waren-, Daten-, Rechts- und Schriftverkehr), Baustellen und Ladebordsteine. Mit einem
+# Wort zur Wirtschaft im Titel bleiben solche Vorlagen über die Wortregeln hier
+TOR_VERKEHR = re.compile(r"(?<!zahlungs)(?<!geschäfts)(?<!kapital)(?<!waren)(?<!daten)(?<!rechts)(?<!schrift)verkehr|"
+                         r"Baustelle|Ladebordstein|(?<![\w-])Lade(?:punkt|möglichkeit|zone|säule|station)|"
+                         r"(?<![\w-])Laden\s+von\s+(?:E-|Elektro)", re.I)
+TOR_AUSSCHLUSS = re.compile(f"(?i:{verkehr.TOR_AUSSCHLUSS.pattern})|{VERKEHR_WOERTER}|(?i:{TOR_VERKEHR.pattern})")
+
 WIRTSCHAFTSAUSSCHUSS = Auswahl(gruppe="ausschuss", paragraf=23)   # Ausschuss für Wirtschaft und Digitalisierung, § 23
 FINANZ = Auswahl(gruppe="ausschuss", paragraf=11)                 # Finanzausschuss, § 11: nur Sitzungen, kein Tor
 
@@ -136,8 +150,9 @@ THEMA = Thema(
          "Der Titel nennt Wirtschaft (nicht Wirtschaftswege, Wirtschaftlichkeit und nicht nur den Namen des "
          "Ausschusses), Finanzen, Finanzlage, Kämmerei oder Cash Pool, aber keines der Wörter der anderen Stränge; dazu "
          "Vorlagen mit Beratung im Ausschuss für Wirtschaft und Digitalisierung ohne passendes Wort, wenn höchstens "
-         "drei Ausschüsse sie beraten und der Titel keine Geschäftsordnung und keine Bestellung nennt (die Beratung im "
-         "Finanzausschuss allein genügt nie); nach Stadtbezirk"),
+         "drei Ausschüsse sie beraten und der Titel keine Geschäftsordnung, keine Bestellung und kein Wort zum Verkehr "
+         "nennt (etwa Verkehr, Baustellen, Parken, Ladesäulen oder Ladebordsteine; die Beratung im Finanzausschuss "
+         "allein genügt nie); nach Stadtbezirk"),
     ],
     regeln=[
         Regel("haushalt", titel=HAUSHALT),
@@ -176,14 +191,18 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Wirtschaft und Finanzen in Bezirksvertretungen, Ausschuss für Wirtschaft und "
                "Digitalisierung, Hauptausschuss und Rat",
     feed_text="zu Wirtschaft und Finanzen",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+                  "bestätigt: 12 passend, 3 teilweise, 1 unpassend; in der Gegenprobe fehlte keine von 4), danach "
+                  "wurden die Regeln ergänzt.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Entsendungen und Bestellungen von "
             "Personen, auch in Aufsichtsräte, Sitzungsorganisation, Benennungen und Ehrungen), Zeitraum, "
             "Folgevorlagen, Wörter im Titel je Strang (Haushalt vor Steuern und Gebühren, dann städtische Unternehmen, "
             "Digitalisierung, Wirtschaftsförderung, zuletzt Wirtschaft und Finanzen allgemein), zuletzt die Beratung im "
             "Ausschuss für Wirtschaft und Digitalisierung allein, aber nur, wenn höchstens drei Ausschüsse die Vorlage "
-            "beraten. Die Beratung im Finanzausschuss ist kein Beleg.",
+            "beraten und der Titel kein Wort zum Verkehr nennt. Die Beratung im Finanzausschuss ist kein Beleg. Nach "
+            "der Stichprobe vom 27.11.2026 ergänzt: Wörter zum Verkehr (Verkehr, Baustellen, Parken, Ladesäulen, "
+            "Ladebordsteine und die Wörter der Seite „Verkehr und Mobilität“) sperren die Beratung im Ausschuss allein.",
     nicht_gezeigt=[
         "<strong>Beträge und Haushaltsdaten:</strong> Zahlen des Haushalts, Steuersätze und Gebühren stehen in den "
         "Dokumenten der Vorlagen, nicht in den Daten des Ratsinformationssystems; die Seite nennt keine Beträge.",

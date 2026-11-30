@@ -1,5 +1,6 @@
-"""Themenseite „Soziales, Wohnen und Gesundheit“ (thema/soziales-wohnen-und-gesundheit/), Entwurf (Entscheidungen
-27.11.2026): noch nicht freigegeben (nicht in config.THEMENSEITEN_FREIGEGEBEN), noch ohne Prüfbogen im Gespräch.
+"""Themenseite „Soziales, Wohnen und Gesundheit“ (thema/soziales-wohnen-und-gesundheit/) nach den Entscheidungen vom
+27.11.2026; Prüfbogen an echten Vorlagen im Gespräch am 27.11.2026 (tools/themen_pruefbogen.py; Ergebnis in
+pruefung_text, Regeln unverändert), freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Zuordnung wie bei Verkehr (dossier.zuordnen) nur über die Beratung im Ausschuss Soziales, Gesundheit, Seniorinnen und
 Senioren (Gremium-Tor: Gruppe „ausschuss“ und § 20 der Zuständigkeitsordnung, Kennung zur Laufzeit; nur bei Vorlagen,
@@ -161,8 +162,10 @@ THEMA = Thema(
     bild_titel="Zeitleiste: Soziales, Wohnen und Gesundheit in Bezirksvertretungen, Ausschuss Soziales, Gesundheit, "
                "Seniorinnen und Senioren, Hauptausschuss und Rat",
     feed_text="zu Soziales, Wohnen und Gesundheit",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 15 passend, 1 nicht beurteilbar; in der Gegenprobe fehlte keine von 3 "
+                  "beurteilbaren); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Benennungen und Bestellungen von "
             "Personen, Sitzungsorganisation, Maßnahmen des Verkehrs wie Parken, Querungen und Haltestellen), Zeitraum, "
             "Folgevorlagen, Wörter im Titel je Strang (Unterbringung, dann Armut und Grundsicherung, dann Wohnen, "

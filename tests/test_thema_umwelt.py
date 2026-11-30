@@ -1,8 +1,8 @@
-"""Entwurf der Themenseite „Umwelt, Grün und Klima“ (pipeline/themenseiten/umwelt.py, Entscheidungen vom 27.11.2026):
+"""Themenseite „Umwelt, Grün und Klima“ (pipeline/themenseiten/umwelt.py, Entscheidungen vom 27.11.2026):
 Gremium-Tor über den Ausschuss Klima, Umwelt und Grün (§ 14, Kennung zur Laufzeit), höchstens drei Ausschüsse,
 Ausschluss vor allen Regeln, Wortregeln mit Treffern und Gegenproben (Namen von Ausschuss, Fraktion und Ratsgruppe),
-Kölner Straßennamen ohne Treffer, Entwurf ohne Freigabe. Alle Vorlagen, Drucksachen, Gremien und Orte sind erfunden;
-keine Anfragen nach außen."""
+Kölner Straßennamen ohne Treffer, Gegenprobe mit „Park“ nur als Grünanlage, Freigabe mit Prüfvermerk. Alle Vorlagen,
+Drucksachen, Gremien und Orte sind erfunden; keine Anfragen nach außen."""
 import json
 import re
 
@@ -173,12 +173,19 @@ def test_koelner_strassennamen_allein_ohne_strang():
     assert not treffer, sorted(treffer)
 
 
-# --- Beschreibung, Entwurf ------------------------------------------------------------------------------------------------
+# --- Beschreibung, Freigabe -----------------------------------------------------------------------------------------------
 
-def test_entwurf_ohne_freigabe():
+def test_freigabe_mit_pruefung():
     assert T in themenseiten.ALLE and themenseiten.JE_SCHLUESSEL["umwelt"] is T
-    assert "umwelt" not in config.THEMENSEITEN_FREIGEGEBEN or config.themen_pruefung()
-    assert T.pruefung_text == "" and T.pruefung_datum == "" and not themenseiten.geprueft(T)
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "umwelt" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 13 passend, 3 ohne angezeigten Titel nicht beurteilbar; in der Gegenprobe fehlte keine von 4), "
+        "danach wurde die Gegenprobe geschärft.")
 
 
 def test_beschreibung():
@@ -193,6 +200,22 @@ def test_beschreibung():
     assert T.kandidat.search("Grünfläche am Probeweg") and not T.kandidat.search("Antrag der Grünen")
     for text in [T.lead, T.seo_text, T.hinweis, T.methode, *T.nicht_gezeigt, *(r for _, _, r in T.straenge)]:
         assert not re.search(r"(?i)bald|demnächst|in Kürze|folgt|geplant ist", text), text
+
+
+@pytest.mark.parametrize("titel", ["Parken in der Probestraße", "Neuer Parkplatz am Probeweg", "Parkhaus Probestadt",
+                                   "Parkraumkonzept Probeviertel", "Bewohnerparken in Probestadt",
+                                   "Park and Ride am Probeweg", "Park & Ride Probestadt", "Parkgebühren im Probeviertel",
+                                   "Gewerbepark Probestadt", "Sportpark am Probeweg", "Fahrradparken am Probeplatz"])
+def test_gegenprobe_ohne_parken(titel):
+    """Prüfbogen vom 27.11.2026: Das Muster der Gegenprobe (kandidat) trifft „Park“ nur als Grünanlage, nicht Parken,
+    Parkplätze, Parkhäuser oder Park and Ride (vorher zog die Gegenprobe fast nur Verkehrsvorlagen)."""
+    assert not T.kandidat.search(titel)
+
+
+@pytest.mark.parametrize("titel", ["Pflege im Probepark", "Spielgeräte im Park am Probeweg", "Parks in Probestadt",
+                                   "Neue Parkanlage am Probeweg", "Stadtpark Probestadt", "Rheinpark: Pflegekonzept"])
+def test_gegenprobe_mit_gruenanlage(titel):
+    assert T.kandidat.search(titel)
 
 
 def test_karten_links_nur_auf_vorhandene_ebenen():

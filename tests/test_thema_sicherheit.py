@@ -1,8 +1,8 @@
-"""Entwurf der Themenseite „Sicherheit und Ordnung“ (pipeline/themenseiten/sicherheit.py, Entscheidungen vom
-27.11.2026): kein Gremium-Tor (Thema.fachausschuss None), nur Wörter im Titel und Folgevorlagen; Ausschluss vor allen
-Regeln, Wortregeln mit Treffern und Gegenproben (Sicherheit im Straßenverkehr bleibt Verkehr), Kölner Straßennamen ohne
-Treffer, Seite ohne Abschnitt „Wer berät mit“, Entwurf ohne Freigabe. Alle Vorlagen, Drucksachen, Gremien und Orte sind
-erfunden; keine Anfragen nach außen."""
+"""Themenseite „Sicherheit und Ordnung“ (pipeline/themenseiten/sicherheit.py, Entscheidungen vom 27.11.2026): kein
+Gremium-Tor (Thema.fachausschuss None), nur Wörter im Titel und Folgevorlagen; Ausschluss vor allen Regeln, Wortregeln
+mit Treffern und Gegenproben (Sicherheit im Straßenverkehr bleibt Verkehr), Kölner Straßennamen ohne Treffer, Seite ohne
+Abschnitt „Wer berät mit“, Freigabe mit Prüfvermerk. Alle Vorlagen, Drucksachen, Gremien und Orte sind erfunden; keine
+Anfragen nach außen."""
 import json
 import re
 
@@ -174,12 +174,19 @@ def test_daten_und_seite_ohne_tor(tmp_path):
     assert prozessbild.hoehe(T) == prozessbild.hoehe(themenseiten.JE_SCHLUESSEL["verkehr"]) - prozessbild.BAHN
 
 
-# --- Beschreibung, Entwurf ------------------------------------------------------------------------------------------------
+# --- Beschreibung, Freigabe -----------------------------------------------------------------------------------------------
 
-def test_entwurf_ohne_freigabe():
+def test_freigabe_mit_pruefung():
     assert T in themenseiten.ALLE and themenseiten.JE_SCHLUESSEL["sicherheit"] is T
-    assert "sicherheit" not in config.THEMENSEITEN_FREIGEGEBEN or config.themen_pruefung()
-    assert T.pruefung_text == "" and T.pruefung_datum == "" and not themenseiten.geprueft(T)
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "sicherheit" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 15 passend, 1 ohne angezeigten Titel nicht beurteilbar; in der Gegenprobe fehlte keine von 4); "
+        "die Regeln blieben unverändert.")
 
 
 def test_beschreibung():

@@ -1,5 +1,5 @@
-"""Themenseite „Sicherheit und Ordnung“ (thema/sicherheit-und-ordnung/), Entwurf (Entscheidungen des Auftraggebers vom
-27.11.2026; nicht in config.THEMENSEITEN_FREIGEGEBEN, pruefung_text und pruefung_datum leer).
+"""Themenseite „Sicherheit und Ordnung“ (thema/sicherheit-und-ordnung/) nach den Entscheidungen des Auftraggebers vom
+27.11.2026; freigegeben am 27.11.2026 (config.THEMENSEITEN_FREIGEGEBEN).
 
 Ohne Gremium-Tor (Thema.fachausschuss None, Entscheidung 27.11.2026): Kein Kölner Ausschuss trägt Sicherheit oder
 Ordnung im Namen, und keiner öffnet für dieses Thema ein Tor. Zuordnung nur über
@@ -7,9 +7,9 @@ Ordnung im Namen, und keiner öffnet für dieses Thema ein Tor. Zuordnung nur ü
 - Folgevorlagen über die veröffentlichten Beziehungen superordinated und subordinated (dossier.verfahren).
 Keine Beratung in einem Gremium ist ein Beleg. Verkehrssicherheit, Schulwegsicherheit und andere Sicherheit im
 Straßenverkehr bleiben bei „Verkehr und Mobilität“; IT-Sicherheit, Versorgungs- und Planungssicherheit gehören nicht
-hierher. Geprüft mit erfundenen Titeln (tests/test_thema_sicherheit.py) und am Datenpaket vom 26.11.2026 nachgezählt;
-der Prüfbogen im Gespräch steht aus. Farben und Symbol nach der Seite „Sicherheit“ in daimpad/ratsatlas-bonn (nur
-Gestaltung)."""
+hierher. Geprüft mit erfundenen Titeln (tests/test_thema_sicherheit.py), am Datenpaket vom 26.11.2026 nachgezählt und
+am 27.11.2026 mit dem Prüfbogen an echten Vorlagen (tools/themen_pruefbogen.py; Ergebnis in pruefung_text, Regeln
+unverändert). Farben und Symbol nach der Seite „Sicherheit“ in daimpad/ratsatlas-bonn (nur Gestaltung)."""
 import re
 
 from ..dossier import Regel, Thema
@@ -121,8 +121,10 @@ THEMA = Thema(
             "Grund; keine Zitate",
     bild_titel="Zeitleiste: Sicherheit und Ordnung in Bezirksvertretungen, Ausschüssen, Hauptausschuss und Rat",
     feed_text="zu Sicherheit und Ordnung",
-    pruefung_text="",
-    pruefung_datum="",
+    pruefung_text="Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von "
+                  "Hand bestätigt: 15 passend, 1 ohne angezeigten Titel nicht beurteilbar; in der Gegenprobe fehlte "
+                  "keine von 4); die Regeln blieben unverändert.",
+    pruefung_datum="2026-11-27",
     methode="Feste Regeln in dieser Reihenfolge: Ausschluss (Personalien wie Wahlen, Bestellungen und Berufungen von "
             "Personen, Sitzungsorganisation, Benennungen), Zeitraum, Folgevorlagen, Wörter im Titel je Strang. Die "
             "Beratung in einem Gremium ist kein Beleg: Das Thema hat keinen Fachausschuss.",

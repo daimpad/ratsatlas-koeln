@@ -1,5 +1,5 @@
-"""Themenseite „Beteiligung, Integration und Internationales“ (pipeline/themenseiten/beteiligung.py, Entwurf nach den
-Entscheidungen vom 27.11.2026): Strang „Anregungen und Beschwerden“ für Eingaben nach § 24 GO NRW (Titel ohne
+"""Themenseite „Beteiligung, Integration und Internationales“ (pipeline/themenseiten/beteiligung.py, nach den
+Entscheidungen vom 27.11.2026, freigegeben): Strang „Anregungen und Beschwerden“ für Eingaben nach § 24 GO NRW (Titel ohne
 Hausnummer, nie ein Punkt, im Prüfbogen ohne Titel), Treffer und Gegenproben je Regel, Gremium-Tor über § 10 und § 12
 mit der Grenze von drei Ausschüssen, kein Tor über den Integrationsrat und § 8, Ausschluss und Personalien, Kölner
 Straßennamen, Daten und Seite. Nur erfundene Titel; Gremien aus tests/test_thema_kultur.py (gremien_koeln)."""
@@ -162,9 +162,16 @@ def test_koelner_strassennamen_allein_ohne_strang():
     assert treffer == set()
 
 
-def test_entwurf_und_beschreibung():
-    assert T in themenseiten.entwuerfe() and "beteiligung" not in config.THEMENSEITEN_FREIGEGEBEN
-    assert T.pruefung_text == "" and T.pruefung_datum == ""
+def test_freigabe_und_beschreibung():
+    # Freigabe am 27.11.2026 nach dem Prüfbogen im Gespräch (Prüfvermerk wie entschieden)
+    if not config.themen_pruefung():
+        assert "beteiligung" in config.THEMENSEITEN_FREIGEGEBEN and T in themenseiten.freigegeben()
+        assert T not in themenseiten.entwuerfe()
+    assert themenseiten.geprueft(T) and T.pruefung_datum == "2026-11-27"
+    assert T.pruefung_text == (
+        "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
+        "bestätigt: 9 passend, 1 teilweise, 6 ohne angezeigten Titel nicht beurteilbar; in der Gegenprobe fehlte "
+        "keine von 3 beurteilbaren); die Regeln blieben unverändert.")
     assert [a for a, _, _ in T.karten_links] == ["gremium"]
     assert sum(T.stichprobe_je_strang.values()) + T.stichprobe_folge + T.stichprobe_ohne == 20
     nicht = " ".join(T.nicht_gezeigt)

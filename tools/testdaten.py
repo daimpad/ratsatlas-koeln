@@ -9,8 +9,11 @@ aus den Kölner Geodaten in data/geo, damit die Verortung realistisch geprüft w
 Mobilitätsausschuss (§ 17 der Zuständigkeitsordnung) und den Hauptausschuss (§ 7), erfundene Vorlagen zum Verkehr mit
 Fallen, Folgen über Bezirksvertretung, Ausschuss und Rat, Eingaben nach § 24 GO NRW, zwei Ketten mit sub- und
 superordinatedPaper, eine Beratung in einem aufgelösten Gremium und Sitzungen relativ zum heutigen Tag (je eine mit
-„entfällt“ und „verschoben“ im Namen). Ohne die Option bleiben die Testdaten unverändert; mit ihr ändern sie sich mit
-dem Tag (Sitzungen relativ zu heute).
+„entfällt“ und „verschoben“ im Namen). Für die übrigen neun Themen (freigegeben am 27.11.2026) dazu die Tor-Ausschüsse
+§ 9, § 22, § 14, § 19, § 13, § 20, § 15, § 21, § 23 und § 12 mit Namen laut Zuständigkeitsordnung (§ 10 gibt es schon:
+Ausschuss für Bürgerbeteiligung), je zwei Sitzungen und je Thema einige erfundene Vorlagen mit Wörtern der Stränge und
+eine nur über das Tor (THEMEN_WEITERE), ohne Wörter zum Verkehr. Ohne die Option bleiben die Testdaten unverändert; mit
+ihr ändern sie sich mit dem Tag (Sitzungen relativ zu heute).
 """
 import argparse
 import json
@@ -172,6 +175,20 @@ THEMEN_SITZUNGEN = {
     "bv_a1": (BV_A, -45, ""), "bv_a2": (BV_A, 5, ""), "bv_b1": (BV_B, -40, ""), "bv_b2": (BV_B, 12, ""),
     "bab_a": ("bab", -35, ""), "alt_a": ("alt1", -70, ""),
 }
+# Tor-Ausschüsse der übrigen neun Themen (Entscheidung 27.11.2026 (1)): (Kennung, Name laut Zuständigkeitsordnung), § 10
+# (Kennung „bab“) steht schon in den übrigen Testdaten; je eine Sitzung vor und eine nach heute (Schlüssel <kennung>_a,
+# <kennung>_b), an THEMEN_SITZUNGEN angehängt, damit die Sitzungen und Vorlagen zum Verkehr gleich bleiben
+THEMEN_AUSSCHUESSE = [("bau", "Ausschuss für Bauen und Wohnen"),
+                      ("stea", "Ausschuss für Stadtentwicklung und regionale Zusammenarbeit"),
+                      ("kug", "Ausschuss Klima, Umwelt und Grün"), ("schu", "Ausschuss Schule und Weiterbildung"),
+                      ("jha", "Jugendhilfeausschuss - Ausschuss für Kinder, Jugend und Familie"),
+                      ("soz", "Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren"),
+                      ("kuk", "Ausschuss Kunst und Kultur"), ("spo", "Sportausschuss"),
+                      ("wid", "Ausschuss für Wirtschaft und Digitalisierung"),
+                      ("gls", "Ausschuss für die Gleichstellung von Frauen und Männern")]
+for _n, (_k, _) in enumerate(THEMEN_AUSSCHUESSE):
+    THEMEN_SITZUNGEN[f"{_k}_a"] = (_k, -50 + 2 * _n, "")
+    THEMEN_SITZUNGEN[f"{_k}_b"] = (_k, 9 + 2 * _n, "")
 VERWALTUNG, MITTEILUNG = "Beschlussvorlage", "Mitteilung"
 ANTRAG, ANFRAGE = "Antrag nach § 3 der Geschäftsordnung des Rates", "Anfrage nach § 4 der Geschäftsordnung des Rates"
 EINGABE = "Anregungen und Beschwerden"
@@ -214,6 +231,58 @@ THEMEN_VORLAGEN = [
     ("Antrag betreffend Lieferzonen in {t}", ANTRAG, ["bv_b1", "mob_b"], "k2"),
     ("Änderung zum Antrag", "Änderungsantrag", ["mob_c", "ha_b"], "k2"),
 ]
+# Vorlagen der übrigen neun Themen (an THEMEN_VORLAGEN angehängt; ohne Wörter zum Verkehr, damit die Seite „Verkehr und
+# Mobilität“ gleich bleibt): je Thema Wörter mehrerer Stränge, eine Vorlage nur über das Tor (Grund „Beratung im …“)
+# und Beratungen in Rat oder Hauptausschuss (Punkte im Bild)
+THEMEN_WEITERE = [
+    # Bauen und Stadtentwicklung (§ 9, § 22)
+    ("Bebauungsplan Probefeld in {t}: Aufstellungsbeschluss", VERWALTUNG, ["bv_a1", "stea_a", "rat_a"], None),
+    ("Geförderter Wohnungsbau im Stadtbezirk {b}", ANTRAG, ["bau_a", "rat_b"], None),
+    ("Neubau des Bürgerhauses in {t}: Baubeschluss", VERWALTUNG, ["bau_a", "ha_a"], None),
+    ("Integriertes Stadtentwicklungskonzept {t}", VERWALTUNG, ["stea_b"], None),
+    ("Bericht zum Probeareal in {t}", MITTEILUNG, ["bau_b"], None),
+    # Umwelt, Grün und Klima (§ 14)
+    ("Klimaschutzprogramm für {t}", VERWALTUNG, ["bv_b1", "kug_a", "rat_a"], None),
+    ("Starkregenvorsorge im Stadtbezirk {b}", ANTRAG, ["kug_b"], None),
+    ("Neue Grünanlage in {t}", VERWALTUNG, ["bv_a1", "kug_a"], None),
+    ("Artenschutz für Insekten in {t}", ANFRAGE, ["kug_a"], None),
+    ("Jahresbericht der Fachstelle für den Ausschuss", MITTEILUNG, ["kug_b"], None),
+    # Schule und Bildung (§ 19)
+    ("Schulentwicklungsplanung für den Stadtbezirk {b}", VERWALTUNG, ["schu_a", "rat_a"], None),
+    ("Offener Ganztag an der Probeschule in {t}", ANTRAG, ["schu_a", "rat_b"], None),
+    ("Programm der Volkshochschule {t}", MITTEILUNG, ["schu_b"], None),
+    ("Sachstand für den Ausschuss Schule und Weiterbildung", MITTEILUNG, ["schu_b"], None),
+    # Kinder, Jugend und Familie (§ 13)
+    ("Kindertagesbetreuung in {t}: neue Betreuungsplätze", VERWALTUNG, ["bv_b1", "jha_a", "rat_a"], None),
+    ("Jugendzentrum in {t}", ANTRAG, ["jha_a"], None),
+    ("Frühe Hilfen im Stadtbezirk {b}", MITTEILUNG, ["jha_b"], None),
+    ("Sachstand der Verwaltung zur Fachplanung", MITTEILUNG, ["jha_b"], None),
+    # Soziales, Wohnen und Gesundheit (§ 20)
+    ("Unterbringung von Geflüchteten in {t}", VERWALTUNG, ["soz_a", "ha_a", "rat_a"], None),
+    ("Gesundheitsversorgung im Stadtbezirk {b}", ANTRAG, ["soz_a", "rat_b"], None),
+    ("Seniorennetzwerk in {t}", MITTEILUNG, ["soz_b"], None),
+    ("Bericht der Verwaltung zur Fachplanung im Bezirk", MITTEILUNG, ["soz_b"], None),
+    # Kultur und Sport (§ 15, § 21)
+    ("Ausstellung im Probemuseum: Förderung", VERWALTUNG, ["kuk_a", "rat_a"], None),
+    ("Freie Szene: Atelierförderung in {t}", ANTRAG, ["kuk_b"], None),
+    ("Sanierung der Sporthalle in {t}", VERWALTUNG, ["spo_a", "rat_b"], None),
+    ("Stadtteilbibliothek {t}", MITTEILUNG, ["kuk_a"], None),
+    ("Sachstand für den Sportausschuss", MITTEILUNG, ["spo_b"], None),
+    # Wirtschaft und Finanzen (§ 23)
+    ("Hebesätze der Grundsteuer", VERWALTUNG, ["wid_a", "rat_a"], None),
+    ("Wirtschaftsförderung für das Handwerk in {t}", ANTRAG, ["wid_a", "rat_b"], None),
+    ("Glasfaserausbau im Stadtbezirk {b}", MITTEILUNG, ["wid_b"], None),
+    ("Sachstandsbericht für den Ausschuss", MITTEILUNG, ["wid_b"], None),
+    # Sicherheit und Ordnung (ohne Tor)
+    ("Brandschutzbedarfsplan der Feuerwehr", VERWALTUNG, ["ha_a", "rat_a"], None),
+    ("Ordnungsdienst in {t}", ANTRAG, ["bv_a1", "rat_b"], None),
+    ("Kriminalprävention im Stadtbezirk {b}", ANFRAGE, ["bv_b2"], None),
+    # Beteiligung, Integration und Internationales (§ 10, § 12)
+    ("Bürgerbeteiligung zur Fachplanung in {t}", VERWALTUNG, ["bab_a", "rat_a"], None),
+    ("Gleichstellungsplan der Stadtverwaltung", VERWALTUNG, ["gls_a", "rat_b"], None),
+    ("Städtepartnerschaft mit einer Probestadt", ANTRAG, ["rat_b"], None),
+    ("Sachstand für den Ausschuss für Gleichstellung", MITTEILUNG, ["gls_b"], None),
+]
 
 
 def themen(rt, orgs, meetings, papers, strassen, teile):
@@ -223,6 +292,7 @@ def themen(rt, orgs, meetings, papers, strassen, teile):
     ausschuss = "Fachausschüsse und weitere Gremien"
     orgs += [{"id": f"{B}/organizations/mob", "name": "Mobilitätsausschuss", "classification": ausschuss},
              {"id": f"{B}/organizations/ha", "name": "Hauptausschuss", "classification": ausschuss}]
+    orgs += [{"id": f"{B}/organizations/{k}", "name": name, "classification": ausschuss} for k, name in THEMEN_AUSSCHUESSE]
     je_org = {o["id"].rsplit("/", 1)[1]: o for o in orgs}
     hier = date.today()
     sitzungen = {}
@@ -235,7 +305,7 @@ def themen(rt, orgs, meetings, papers, strassen, teile):
                                         "web": "https://example.invalid/sitzung",
                                         "modified": f"{hier.isoformat()}T08:00:00+01:00", "_tag": tag}
     erste, ketten = len(papers) + 1, {}
-    for j, (titel, art, folge, kette) in enumerate(THEMEN_VORLAGEN):
+    for j, (titel, art, folge, kette) in enumerate(THEMEN_VORLAGEN + THEMEN_WEITERE):
         i = erste + j
         teil = rt.choice(teile)
         name = "[Testdaten] " + titel.format(s=rt.choice(strassen), t=teil["ortsteil_bez"], b=teil["bezirk_bez"])
