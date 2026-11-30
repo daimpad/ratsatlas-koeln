@@ -3,32 +3,11 @@
 <id>tag:ratsatlas-koeln,2026:feed/ohne-2020</id>
 <title>Ratsatlas Köln – stadtweit / ohne Ortsbezug 2020</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: stadtweit / ohne Ortsbezug 2020</subtitle>
-<updated>2025-12-31T00:00:00Z</updated>
+<updated>2021-05-06T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ohne-2020.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/95795#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0777/2020 Verbesserung und Ergänzung der rechtsrheinischen Stadtbahnanbindung</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#AN/0777/2020"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/95788#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0771/2020 Für einen beschleunigten ÖPNV-Ausbau Doppelplanungen beenden und Ost-West-Achse oberirdisch ausbauen!</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#AN/0771/2020"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/94450#beratung-2025-12-31-Bauausschuss</id>
-<title>Bauausschuss: „für das Digitale Berichtswesen“ – AN/0384/2020 Konzept für die Höhenentwicklung zukünftiger Bauvorhaben für den Bereich der „Inneren Stadt“</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#AN/0384/2020"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/90432#beratung-2021-05-06-Rat</id>
 <title>Rat: „geändert beschlossen“ – 3217/2019 Stellplatzsatzung für Köln</title>
@@ -704,6 +683,27 @@
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/98249#beratung-2021-02-01-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
 <title>Bezirksvertretung 9 (Mülheim): „zurückgestellt“ – 3506/2020 Grüne Infrastruktur - Bürgerschaftliches Engagement in extremen Trockenphasen</title>
+<updated>2021-02-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#3506/2020"/>
+<summary>Kenntnisnahme (Mitteilung) am 2021-02-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/98249#beratung-2021-02-01-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „zurückgestellt“ – 3506/2020 Grüne Infrastruktur - Bürgerschaftliches Engagement in extremen Trockenphasen</title>
+<updated>2021-02-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#3506/2020"/>
+<summary>Kenntnisnahme (Mitteilung) am 2021-02-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/98249#beratung-2021-02-01-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „Kenntnis genommen“ – 3506/2020 Grüne Infrastruktur - Bürgerschaftliches Engagement in extremen Trockenphasen</title>
+<updated>2021-02-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#3506/2020"/>
+<summary>Kenntnisnahme (Mitteilung) am 2021-02-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/98249#beratung-2021-02-01-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „zurückgestellt“ – 3506/2020 Grüne Infrastruktur - Bürgerschaftliches Engagement in extremen Trockenphasen</title>
 <updated>2021-02-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#3506/2020"/>
 <summary>Kenntnisnahme (Mitteilung) am 2021-02-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>

@@ -3,74 +3,11 @@
 <id>tag:ratsatlas-koeln,2026:feed/ohne-2021</id>
 <title>Ratsatlas Köln – stadtweit / ohne Ortsbezug 2021</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: stadtweit / ohne Ortsbezug 2021</subtitle>
-<updated>2026-12-31T00:00:00Z</updated>
+<updated>2023-01-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ohne-2021.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105530#beratung-2026-12-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
-<title>Ausschuss Klima, Umwelt und Grün: „für das Digitale Berichtswesen“ – AN/2624/2021 Strukturen und Ressourcen für eine integrierte Klimafolgenanpassung in der Stadt Köln</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/2624/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/101381#beratung-2026-12-31-Liegenschaftsausschuss</id>
-<title>Liegenschaftsausschuss: „für das Digitale Berichtswesen“ – AN/1020/2021 KHD-Gelände</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/1020/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/101143#beratung-2026-12-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
-<title>Ausschuss Klima, Umwelt und Grün: „für das Digitale Berichtswesen“ – AN/0942/2021 Erstellung eines Zero Waste-Konzepts</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/0942/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/101123#beratung-2026-12-31-Liegenschaftsausschuss</id>
-<title>Liegenschaftsausschuss: „für das Digitale Berichtswesen“ – AN/0929/2021 Planungssicherheit für die Händlerinnen und Händler am Großmarkt schaffen und das Frischezentrum in Marsdorf zügig entwickeln</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/0929/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/100124#beratung-2026-12-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
-<title>Ausschuss Klima, Umwelt und Grün: „für das Digitale Berichtswesen“ – AN/0535/2021 Masterplan Grün Köln</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/0535/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105542#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/2635/2021 Masterplan Parken</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/2635/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/104734#beratung-2025-12-31-Bauausschuss</id>
-<title>Bauausschuss: „für das Digitale Berichtswesen“ – AN/2282/2021 Prüfung einer qualitativen Bauberatung</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/2282/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/104713#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/2271/2021 Sondernutzungserlaubnis für E-Scooter einführen</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/2271/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/100183#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0566/2021 Ein neu definiertes Grundnetz für den Motorisierten Individualverkehr</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/0566/2021"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/104571#beratung-2023-01-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
 <title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „Sache ist erledigt“ – AN/2200/2021 Antragsstau bei den Ausländerämtern in Köln: Werden nun endlich Stellen zugesetzt?</title>
@@ -707,5 +644,68 @@
 <updated>2022-01-31T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#AN/1427/2021"/>
 <summary>Kenntnisnahme (Mitteilung) am 2022-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105802#beratung-2022-01-27-Sportausschuss</id>
+<title>Sportausschuss: „Kenntnis genommen“ – 4419/2021 Sportentwicklungsplanung - Kölle aktiv</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#4419/2021"/>
+<summary>Kenntnisnahme (Mitteilung) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105769#beratung-2022-01-27-Sportausschuss</id>
+<title>Sportausschuss: „Kenntnis genommen“ – 4387/2021 Sportentwicklungsplanung - Sportbox</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#4387/2021"/>
+<summary>Kenntnisnahme (Mitteilung) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105567#beratung-2022-01-27-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „endgültig abgelehnt“ – 4241/2021 280. Satzung über die Festlegungen gemäß § 8 der Satzung der Stadt Köln vom 28. Februar 2005 über die Erhebung von Beiträgen nach § 8 Absatz 1 Satz 2 KAG NRW für straßenbauliche Maßnahmen</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#4241/2021"/>
+<summary>Anhörung (BV) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105266#beratung-2022-01-27-Sportausschuss</id>
+<title>Sportausschuss: „Kenntnis genommen“ – 4101/2021 Geplante Sportprojekte mit den Kölner Partnerstädten 2022</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#4101/2021"/>
+<summary>Entscheidung am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/104342#beratung-2022-01-27-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3550/2021 Kurzer Sachstandsbericht zur Maßnahmenumsetzung der aktuellen Spielplatzbedarfsplanung und Ausblick auf die Fortschreibung in 2022</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#3550/2021"/>
+<summary>Kenntnisnahme (Mitteilung) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/104289#beratung-2022-01-27-Stadtentwicklungsausschuss</id>
+<title>Stadtentwicklungsausschuss: „ungeändert empfohlen“ – 3512/2021 Abschluss der Machbarkeitsuntersuchung für ein regionales Wasserbussystem auf dem Rhein</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#3512/2021"/>
+<summary>Vorberatung (Fachausschuss) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/103864#beratung-2022-01-27-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – 3260/2021 Änderung der Hauptsatzung, hier: Anregung der Stadtarbeitsgemeinschaft Seniorenpolitik zu Sachverständigen für seniorenpolitische Fragen in den Bezirksvertretungen</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#3260/2021"/>
+<summary>Anhörung (BV) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/102922#beratung-2022-01-27-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „zurückgestellt“ – 2715/2021 Bürgereingabe gem. § 24 GO, betr.: Rad- und Fußgängerüberwege Innerer Grüngürtel (Az.: [Hausnummer ausgelassen]-[Hausnummer ausgelassen]-[Hausnummer ausgelassen]/[Hausnummer ausgelassen])</title>
+<updated>2022-01-27T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#2715/2021"/>
+<summary>Anhörung (BV) am 2022-01-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/105781#beratung-2022-01-25-Ausschuss%20Kunst%20und%20Kultur</id>
+<title>Ausschuss Kunst und Kultur: „zurückgestellt“ – 4399/2021 Beantwortung einer schriftlichen Anfrage zum Kunstwerk "ruhender Verkehr" von Wolf Vostell</title>
+<updated>2022-01-25T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2021#4399/2021"/>
+<summary>Kenntnisnahme (Mitteilung) am 2022-01-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

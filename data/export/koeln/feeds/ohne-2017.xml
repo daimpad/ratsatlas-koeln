@@ -3,25 +3,11 @@
 <id>tag:ratsatlas-koeln,2026:feed/ohne-2017</id>
 <title>Ratsatlas Köln – stadtweit / ohne Ortsbezug 2017</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: stadtweit / ohne Ortsbezug 2017</subtitle>
-<updated>2025-12-31T00:00:00Z</updated>
+<updated>2023-01-30T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ohne-2017.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/71705#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/1589/2017 Stärkung und Ausweitung des KVB-Busnetzes</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017#AN/1589/2017"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/69854#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/1008/2017 Förderung der E-Mobilität im ÖPNV</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017#AN/1008/2017"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/72481#beratung-2023-01-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
 <title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „Sache ist erledigt“ – AN/1854/2017 Gruppenbezogene Menschenfeindlichkeit in Köln – Politisch motivierte Kriminalität - rechts (PMK-rechts)</title>
@@ -707,5 +693,19 @@
 <updated>2018-01-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017#2763/2017"/>
 <summary>Kenntnisnahme (Mitteilung) am 2018-01-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/70771#beratung-2018-01-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „Kenntnis genommen“ – 2763/2017 Zielbild 2020</title>
+<updated>2018-01-25T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017#2763/2017"/>
+<summary>Kenntnisnahme (Mitteilung) am 2018-01-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/72715#beratung-2018-01-23-Ausschuss%20Kunst%20und%20Kultur</id>
+<title>Ausschuss Kunst und Kultur: „ungeändert beschlossen“ – 4035/2017 Nachbesetzung im Beirat Filmkultur</title>
+<updated>2018-01-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2017#4035/2017"/>
+<summary>Entscheidung am 2018-01-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

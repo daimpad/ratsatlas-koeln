@@ -3,32 +3,11 @@
 <id>tag:ratsatlas-koeln,2026:feed/ohne-2019</id>
 <title>Ratsatlas Köln – stadtweit / ohne Ortsbezug 2019</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: stadtweit / ohne Ortsbezug 2019</subtitle>
-<updated>2025-12-31T00:00:00Z</updated>
+<updated>2021-08-23T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ohne-2019.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/88257#beratung-2025-12-31-Bauausschuss</id>
-<title>Bauausschuss: „für das Digitale Berichtswesen“ – AN/0977/2019 Köln baut mit Holz: Holzbau in der Stadt vorantreiben</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#AN/0977/2019"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/86493#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0414/2019 Nachhaltige Urbane Mobilitätsplanung</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#AN/0414/2019"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/84550#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0171/2019 Gesamtnetzbetrachtung</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#AN/0171/2019"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/89446#beratung-2021-08-23-Naturschutzbeirat%20bei%20der%20Unteren%20Naturschutzbeh%C3%B6rde</id>
 <title>Naturschutzbeirat bei der Unteren Naturschutzbehörde: „zur weiteren Bearbeitung in die Verwaltung überwiesen“ – AN/1047/2019 Schriftliche Anfrage von Frau Dr. Euler-Bertram zu Baumfällungen am Gut Mielenforst</title>
@@ -706,6 +685,27 @@
 <title>Verkehrsausschuss: „Sache ist erledigt“ – 4368/2019 Sperrung der B9</title>
 <updated>2020-01-21T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#4368/2019"/>
+<summary>Kenntnisnahme (Mitteilung) am 2020-01-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/92062#beratung-2020-01-21-Ausschuss%20f%C3%BCr%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Anregungen und Beschwerden: „Kenntnis genommen“ – 4337/2019 Eingabe nach § 24 GO NRW - Ende der Haustürbelieferung von Telefonbüchern</title>
+<updated>2020-01-21T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#4337/2019"/>
+<summary>Kenntnisnahme (Mitteilung) am 2020-01-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/92060#beratung-2020-01-21-Verkehrsausschuss</id>
+<title>Verkehrsausschuss: „Kenntnis genommen“ – 4335/2019 Planfeststellungsbeschluss für die ICE Neubaustrecke Köln-Rhein/Main - Planfeststellungsabschnitt 11</title>
+<updated>2020-01-21T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#4335/2019"/>
+<summary>Kenntnisnahme (Mitteilung) am 2020-01-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/92059#beratung-2020-01-21-Ausschuss%20f%C3%BCr%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Anregungen und Beschwerden: „Kenntnis genommen“ – 4334/2019 Eingabe nach § 24 GO NRW - Schrittweise Umstellung von Niederflur auf Hochflur im Rahmen der Arbeiten zur Ost-West-Achse</title>
+<updated>2020-01-21T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2019#4334/2019"/>
 <summary>Kenntnisnahme (Mitteilung) am 2020-01-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

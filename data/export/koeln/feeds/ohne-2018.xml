@@ -3,67 +3,11 @@
 <id>tag:ratsatlas-koeln,2026:feed/ohne-2018</id>
 <title>Ratsatlas Köln – stadtweit / ohne Ortsbezug 2018</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: stadtweit / ohne Ortsbezug 2018</subtitle>
-<updated>2025-12-31T00:00:00Z</updated>
+<updated>2019-10-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ohne-2018.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/81088#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/1593/2018 Masterplan Quartiersgaragen</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1593/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/78840#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/1177/2018 Mehr Park and ride Plätze für Köln</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1177/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/76970#beratung-2025-12-31-Bauausschuss</id>
-<title>Bauausschuss: „für das Digitale Berichtswesen“ – AN/1047/2018 Neubau eines Bezirksrathauses Innenstadt</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1047/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/76965#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/1042/2018 Ausweitung des KVB-Leihrad-Systems</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1042/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/75338#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0824/2018 Energetische Erneuerungsmaßnahmen bei der Straßenbeleuchtung und Unterführungen</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/0824/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/74924#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0697/2018 Weitere Varianten für die Ost-West-Achse</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/0697/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/74682#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0619/2018 Kosten-Nutzen-Analyse zur Ost-West-Achse öffentlich machen</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/0619/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/74610#beratung-2025-12-31-Verkehrsausschuss</id>
-<title>Verkehrsausschuss: „für das Digitale Berichtswesen“ – AN/0591/2018 Bürgerbefragung Ost-West-Achse</title>
-<updated>2025-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/0591/2018"/>
-<summary>Vorberatung (Fachausschuss) am 2025-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/79135#beratung-2019-10-10-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
 <title>Ausschuss Klima, Umwelt und Grün: „Sache ist erledigt“ – AN/1310/2018 Verwendung von Papierhandtüchern bei der Stadt Köln– Wurden Alternativen unter ökologischen und wirtschaftlichen Aspekten untersucht?</title>
@@ -707,5 +651,61 @@
 <updated>2019-01-31T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1785/2018"/>
 <summary>Antrag / Anfrage am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/81060#beratung-2019-01-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „ungeändert empfohlen“ – 3701/2018 Vertrag über die Erbringung technischer Dienste für die Stadt Köln</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#3701/2018"/>
+<summary>Vorberatung (Fachausschuss) am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/81016#beratung-2019-01-31-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – 3677/2018 Ladeinfrastruktur im öffentlichen Straßenraum der Stadt Köln (LIS-Köln): Standortkonzept</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#3677/2018"/>
+<summary>Anhörung (BV) am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/79197#beratung-2019-01-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „Kenntnis genommen“ – 3084/2018 Plastikmüll auf dem Christopher Street Day in Köln</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#3084/2018"/>
+<summary>Kenntnisnahme (Mitteilung) am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/79155#beratung-2019-01-31-Sportausschuss</id>
+<title>Sportausschuss: „Kenntnis genommen“ – 3064/2018 Ermäßigungen für Menschen mit Behinderung und ihre Begleitpersonen in städtischen Sportstätten, Kultur- und Bildungseinrichtungen</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#3064/2018"/>
+<summary>Kenntnisnahme (Mitteilung) am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/79135#beratung-2019-01-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „zurückgestellt“ – AN/1310/2018 Verwendung von Papierhandtüchern bei der Stadt Köln– Wurden Alternativen unter ökologischen und wirtschaftlichen Aspekten untersucht?</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1310/2018"/>
+<summary>Antrag / Anfrage am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/78781#beratung-2019-01-31-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „Sache ist erledigt“ – AN/1156/2018 Wie kann das Plastikmüll-Problem auf dem Christopher Street Day in Köln gelöst werden?</title>
+<updated>2019-01-31T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1156/2018"/>
+<summary>Antrag / Anfrage am 2019-01-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/82827#beratung-2019-01-29-Verkehrsausschuss</id>
+<title>Verkehrsausschuss: „endgültig abgelehnt“ – AN/1847/2018 Osterferien 2019 – fahrscheinlos! - Änderungsantrag zu Top 3.1.8 "Fahrscheinloser Tag auch 2019"</title>
+<updated>2019-01-29T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#AN/1847/2018"/>
+<summary>Antrag / Anfrage am 2019-01-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/82804#beratung-2019-01-29-Verkehrsausschuss</id>
+<title>Verkehrsausschuss: „zur weiteren Bearbeitung in die Verwaltung überwiesen“ – 4178/2018 Tunnel realisierbar? Fragen zur Ost-West-Achse</title>
+<updated>2019-01-29T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2018#4178/2018"/>
+<summary>Kenntnisnahme (Mitteilung) am 2019-01-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

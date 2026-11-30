@@ -3,31 +3,24 @@
 <id>tag:ratsatlas-koeln,2026:feed/bezirk-nippes</id>
 <title>Ratsatlas Köln – Stadtbezirk Nippes, ohne genaueren Ort</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Stadtbezirk Nippes, ohne genaueren Ort</subtitle>
-<updated>2026-12-31T00:00:00Z</updated>
+<updated>2026-11-25T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/bezirk-nippes.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/115610#beratung-2026-12-31-Liegenschaftsausschuss</id>
-<title>Liegenschaftsausschuss: „für das Digitale Berichtswesen“ – 1784/2023 Anregung der Bezirksvertretung Nippes, Umzug des Großmarkts beschleunigen und das Frischezentrum in Betrieb nehmen</title>
-<updated>2026-12-31T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1784/2023"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-31; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135986#vorlage</id>
 <title>Neue Vorlage 3399/2026: Vergabe bezirksorientierter Mittel an Frau Luisa Schwab</title>
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3399/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135848#vorlage</id>
 <title>Neue Vorlage AN/1855/2026: Erweiterung des Schulhofes der Mathilde-von-Mevissen-Grundschule</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1855/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134901#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
@@ -41,84 +34,84 @@
 <title>Neue Vorlage 3359/2026: Vergabe bezirksorientierter Mittel an Zug um Zug e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3359/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135912#vorlage</id>
 <title>Neue Vorlage 3357/2026: Vergabe bezirksorientierter Mittel an Wilhelm - Der Verein e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3357/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135911#vorlage</id>
 <title>Neue Vorlage 3356/2026: Vergabe bezirksorientierter Mittel an Frau Stephanie Watin</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3356/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135910#vorlage</id>
 <title>Neue Vorlage 3355/2026: Vergabe bezirksorientierter Mittel an den Gesellschaftskreis St. Quirinus (2)</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3355/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135909#vorlage</id>
 <title>Neue Vorlage 3354/2026: Vergabe bezirksorientierter Mittel an den Gesellschaftskreis St. Quirinus (1)</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3354/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135904#vorlage</id>
 <title>Neue Vorlage 3349/2026: Vergabe bezirksorientierter Mittel an KLuG - Köln leben &amp; gestalten e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3349/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135903#vorlage</id>
 <title>Neue Vorlage 3348/2026: Vergabe bezirksorientierter Mittel an Frauen gegen Erwerbslosigkeit e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3348/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135902#vorlage</id>
 <title>Neue Vorlage 3347/2026: Vergabe bezirksorientierter Mittel an Foyer Futur e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3347/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135901#vorlage</id>
 <title>Neue Vorlage 3346/2026: Vergabe bezirksorientierter Mittel an Herrn Andreas Otte</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3346/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135870#vorlage</id>
 <title>Neue Vorlage AN/1872/2026: Erhalt des Hitzetelefons der Stadt Köln</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1872/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135847#vorlage</id>
 <title>Neue Vorlage AN/1854/2026: Sachstand Tempo-30 Zonen im Stadtbezirk Nippes</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1854/2026"/>
-<summary>Anfrage nach § 4 BV5 (Die Linke) · federführend: unbekannt · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV5 (Die Linke) · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135532#vorlage</id>
 <title>Neue Vorlage 3095/2026: Gewaltverbrechen an obdachlosen Menschen im Bezirk</title>
 <updated>2026-11-05T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3095/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135514#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
@@ -230,63 +223,63 @@
 <title>Neue Vorlage AN/1766/2026: Fortschreibung der Schulentwicklungsplanung Köln 2026</title>
 <updated>2026-11-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1766/2026"/>
-<summary>Gem. Änderungsantrag BV5 · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Gem. Änderungsantrag BV5 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135412#vorlage</id>
 <title>Neue Vorlage 3020/2026: Beantwortung des Antrags AN/1414/2026 „Sicherung der Teilhabe durch barrierefreien Wohnraum – Strategien zur Bewältigung des demografischen Wandels im Stadtbezirk Nippes“  von Bündnis 90/DIE GRÜNEN aus der Bezirksvertretung Nippes vom 13.09.2026</title>
 <updated>2026-11-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3020/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135461#vorlage</id>
 <title>Neue Vorlage 3052/2026: Vergabe bezirksorientierter Mittel an den Teamturbo e.V.</title>
 <updated>2026-11-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3052/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135322#vorlage</id>
 <title>Neue Vorlage AN/1699/2026: Antrag für eine Höhenschranke</title>
 <updated>2026-10-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1699/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134824#vorlage</id>
 <title>Neue Vorlage AN/1526/2026: Gewaltverbrechen an obdachlosen Menschen im Bezirk</title>
 <updated>2026-10-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1526/2026"/>
-<summary>Anfrage nach § 4 BV5 (Die Linke) · federführend: unbekannt · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV5 (Die Linke) · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135247#vorlage</id>
 <title>Neue Vorlage 2933/2026: Vergabe bezirksorientierter Mittel an Frau Elisabeth Woitzik</title>
 <updated>2026-10-21T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2933/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133970#vorlage</id>
 <title>Neue Vorlage 2104/2026: Sitzungstermine der BV Nippes im Jahre 2027</title>
 <updated>2026-10-21T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2104/2026"/>
-<summary>Mitteilung BV · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Mitteilung BV · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134921#vorlage</id>
 <title>Neue Vorlage 2699/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Die Grünen aus der Sitzung der BV Nippes vom 24.09.2026 (AN/1416/2026) betreffend Hitzetelefon der Stadt Köln Nutzung im Stadtbezirk Nippes</title>
 <updated>2026-10-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2699/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134901#vorlage</id>
 <title>Neue Vorlage 2691/2026: Anregung der Bezirksvertretung Nippes: Erweiterung des Fahrplans der KVB-Linie 142 auf Sonntagsverkehr</title>
 <updated>2026-10-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2691/2026"/>
-<summary>Beschlussvorlage Ausschuss · federführend: unbekannt · Stand: beraten, ohne Entscheidung</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134890#beratung-2026-10-01-Sportausschuss</id>
@@ -300,7 +293,7 @@
 <title>Neue Vorlage AN/1559/2026: Sportstättenbelegung und Verbesserung vorhandener Sportflächen im Stadtbezirk Nippes</title>
 <updated>2026-09-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1559/2026"/>
-<summary>SPD Anfrage nach § 4 · federführend: unbekannt · Stand: in Beratung</summary>
+<summary>SPD Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134857#beratung-2026-09-24-Bezirksvertretung%205%20%28Nippes%29</id>
@@ -510,182 +503,182 @@
 <title>Neue Vorlage 2669/2026: Einwohnerfragen zu Sackgassen</title>
 <updated>2026-09-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2669/2026"/>
-<summary>Beantwortung e. Einwohneranfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134842#vorlage</id>
 <title>Neue Vorlage AN/1537/2026: Beschluss einer zeitlich begrenzten Anpassung von städtischen Vorgaben zur Baukostenreduzierung im Wohnungsbau</title>
 <updated>2026-09-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1537/2026"/>
-<summary>Änderungsantrag BV5 (Die Linke) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Änderungsantrag BV5 (Die Linke) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134825#vorlage</id>
 <title>Neue Vorlage AN/1527/2026: Festlegung bezirksbezogene Haushaltsmittel</title>
 <updated>2026-09-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1527/2026"/>
-<summary>Anfrage nach § 4 BV5 (Die Linke) · federführend: unbekannt · Stand: in Beratung</summary>
+<summary>Anfrage nach § 4 BV5 (Die Linke) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134818#vorlage</id>
 <title>Neue Vorlage AN/1524/2026: Verfahren bei der Ausweisung neuer Park- und Halteverbote</title>
 <updated>2026-09-22T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1524/2026"/>
-<summary>Anfrage nach § 4 BV5 (SPD) · federführend: unbekannt · Stand: in Beratung</summary>
+<summary>Anfrage nach § 4 BV5 (SPD) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134760#vorlage</id>
 <title>Neue Vorlage 2615/2026: Vergabe bezirksorientierter Mittel an die Kölner Spielewerkstatt e.V.</title>
 <updated>2026-09-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2615/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134759#vorlage</id>
 <title>Neue Vorlage 2614/2026: Vergabe bezirksorientierter Mittel an Herrn Oliver Bedorf</title>
 <updated>2026-09-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2614/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134676#vorlage</id>
 <title>Neue Vorlage 2572/2026: Beratung des Entwurfs des Haushalts 2027/2028 und Festsetzung der bezirksorientierten Mittel für das Haushaltsjahr 2027/2028</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2572/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134637#vorlage</id>
 <title>Neue Vorlage AN/1424/2026: Antrag auf Sicherung der Stadtverschönerungs-/Klimamittel im Haushaltsplan 2027/2028</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1424/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134634#vorlage</id>
 <title>Neue Vorlage AN/1421/2026: Antrag zum Haushaltsplanentwurf 2027/2028 der Stadt Köln – soziale Vereine und Initiativen im Stadtbezirk Nippes</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1421/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134632#vorlage</id>
 <title>Neue Vorlage AN/1419/2026: Zustand und Vitalität des Straßenbaumbestands im Bezirk Nippes</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1419/2026"/>
-<summary>Anfrage nach § 4 BV5 (Grüne) · federführend: unbekannt · Stand: in Beratung</summary>
+<summary>Anfrage nach § 4 BV5 (Grüne) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134628#vorlage</id>
 <title>Neue Vorlage AN/1416/2026: Hitzetelefon der Stadt Köln, Nutzung durch Bürger*innen aus dem Stadtbezirk Nippes</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1416/2026"/>
-<summary>Anfrage nach § 4 BV5 (Grüne) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Anfrage nach § 4 BV5 (Grüne) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134626#vorlage</id>
 <title>Neue Vorlage AN/1414/2026: Sicherung der Teilhabe durch barrierefreien Wohnraum – Strategien zur Bewältigung des demografischen Wandels im Stadtbezirk Nippes</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1414/2026"/>
-<summary>Anfrage nach § 4 BV5 (Grüne) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Anfrage nach § 4 BV5 (Grüne) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134625#vorlage</id>
 <title>Neue Vorlage AN/1413/2026: Regelmäßige Berichterstattung der Bezirksjugendpflege an die BV</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1413/2026"/>
-<summary>Antrag nach § 3 BV5 (SPD) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Antrag nach § 3 BV5 (SPD) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134624#vorlage</id>
 <title>Neue Vorlage AN/1412/2026: Umlaufgitter im Stadtbezirk nutzerfreundlich erneuern</title>
 <updated>2026-09-14T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1412/2026"/>
-<summary>Antrag nach § 3 BV5 (SPD) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Antrag nach § 3 BV5 (SPD) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134564#vorlage</id>
 <title>Neue Vorlage AN/1386/2026: Erweiterung des Fahrplans der KVB- Linie 142 auf Sonntagsverkehr</title>
 <updated>2026-09-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1386/2026"/>
-<summary>Antrag nach § 3 BV5 (CDU) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Antrag nach § 3 BV5 (CDU) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134561#vorlage</id>
 <title>Neue Vorlage 2529/2026: Vergabe bezirksorientierter Mittel an Frau Lisa Maas</title>
 <updated>2026-09-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2529/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134560#vorlage</id>
 <title>Neue Vorlage 2528/2026: Vergabe bezirksorientierter Mittel an den Bundesverband Information und Beratung für NS-Verfolgte e.V.</title>
 <updated>2026-09-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2528/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134559#vorlage</id>
 <title>Neue Vorlage 2527/2026: Vergabe bezirksorientierter Mittel an den Experimentalchor Alte Stimmen e.V.</title>
 <updated>2026-09-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2527/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134558#vorlage</id>
 <title>Neue Vorlage 2526/2026: Vergabe bezirksorientierter Mittel an den Querwaldein e.V.</title>
 <updated>2026-09-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2526/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/128297#vorlage</id>
 <title>Neue Vorlage 2059/2025: Ausreichendes Personal in der Bezirksjugendpflege</title>
 <updated>2026-08-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2059/2025"/>
-<summary>Stellungnahme zu einem Antrag (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Stellungnahme zu einem Antrag (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133947#vorlage</id>
 <title>Neue Vorlage 2082/2026: Entwurf der Fortschreibung des Straßenreinigungsverzeichnisses</title>
 <updated>2026-08-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#2082/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131750#vorlage</id>
 <title>Neue Vorlage 0705/2026: Beantwortung der Anfrage AN/0441/2026 der Fraktion Bündnis 90/Die Grünen bezüglich Hitzeschutzmaßnahmen an Schulen und Kitas</title>
 <updated>2026-08-11T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#0705/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133844#vorlage</id>
 <title>Neue Vorlage 1991/2026: Beantwortung der Anfrage AN/0948/2026 der CDU-Fraktion zur Schließung des Frauenhauses Haus Rosalie Rendu</title>
 <updated>2026-07-29T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1991/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133002#vorlage</id>
 <title>Neue Vorlage 1550/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Bündnis 90/ die Grünen zur Sitzung der BV Nippes am 29.01.2026 (AN/0113/2026) betreffend "Fahrradabstellanlagen im Stadtbezirk Nippes"</title>
 <updated>2026-07-28T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1550/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132944#vorlage</id>
 <title>Neue Vorlage 1506/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Bündnis 90/Die Grünen zur Sitzung am 21.10.2024 (AN/1410/2024) betreffend "Nutzung von Fahrradboxen im Stadtbezirk Nippes"</title>
 <updated>2026-07-28T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1506/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · federführend: unbekannt · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133722#vorlage</id>
 <title>Neue Vorlage AN/1164/2026: Hitzeschutz in städtischen Kindertagesstätten sicherstellen</title>
 <updated>2026-06-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1164/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · federführend: unbekannt · Stand: entschieden</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133722#beratung-2026-06-25-Bezirksvertretung%205%20%28Nippes%29</id>
@@ -706,6 +699,13 @@
 <title>Bezirksvertretung 5 (Nippes): „geändert beschlossen“ – 1917/2026 Vergabe bezirksorientierter Mittel an die North Brigade - 2</title>
 <updated>2026-06-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1917/2026"/>
+<summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133567#beratung-2026-06-25-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – 1851/2026 Vergabe bezirksorientierter Mittel an den Humba e.V.</title>
+<updated>2026-06-25T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#1851/2026"/>
 <summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
