@@ -442,10 +442,38 @@ REFERENZ_PUNKT = re.compile(r"^(?:AN/)?\d{1,4}/\d{4}$")
 # Prüfung r20n). „Einwohnerbefragung“ ist hier keine Eingabe (Verwaltung), über chat.EINWOHNER_TITEL („einwohner“ im
 # Titel) aber Ausgangspunkt der Titelmaske und damit ohne Hauskoordinate (Grund „maske“; Abwägung offen, TECHNIK.md).
 # „§ 24“ auch ohne Leerzeichen und direkt vor Buchstaben („§24GO“, „§ 24GO NRW“; vorher verlangte \b eine Wortgrenze
-# hinter der 24), nicht vor einer weiteren Ziffer („§ 240“; Prüfung r20a)
+# hinter der 24), nicht vor einer weiteren Ziffer („§ 240“; Prüfung r20a).
+# „Anregung“ zählt seit der Entscheidung 30.11.2026 (1) nicht, wenn unmittelbar ein Gremium als Absender folgt
+# (GREMIEN_ANREGUNG, in eingabe() vor dem Abgleich aus dem Vergleichstext entfernt): Mit echten Daten traf „Anregung“
+# allein 129 Vorlagen, meist Beschluss- und Mitteilungsvorlagen und politische Anträge zu Anregungen der
+# Bezirksvertretungen, Arbeitsgemeinschaften, des Integrationsrats oder der Seniorenvertretung; das sind Anregungen von
+# Gremien, keine Eingaben von Einwohnerinnen und Einwohnern (Nebenbefund der Prüfung vom 27.11.2026 (2)). Jedes andere
+# Merkmal in Titel oder Vorlagenart (§ 24, Beschwerde, Eingabe, Petition, Bürger- oder Einwohnerantrag und -frage,
+# „Anregung“ an anderer Stelle ohne Gremium) macht die Vorlage weiter zur Eingabe; übrige „Anregung“-Fälle
+# („Anregungen zum Bebauungsplan“, „Anregung an den Rat“) bleiben vorsichtig Eingaben.
 EINGABE = re.compile(r"(?i)§\s*24(?!\d)|anregung|beschwerde|eingabe|petition"
                      r"|bürger\W*(?:_?innen\W*)?(?:an)?(?:trag|frage)"
                      r"|einwohner\W*(?:_?innen\W*)?(?:an)?(?:trag|frage)")
+# „Anregung(en) der/des“ und ein Gremium als Absender, im Vergleichstext (kleingeschrieben, Leerraum zusammengefasst,
+# ohne weiche Trennzeichen): „Anregung“ als eigenes Wort (nicht „Bürgeranregung“, „Bürger-Anregung“), das Gremium als
+# ganzes Wort („BV 3“, „BV1“; nicht „Ratsmitglied“). Bezirksvertretung, BV, Bezirks- und Stadtarbeitsgemeinschaft,
+# Integrationsrat, Seniorenvertretung, Jugendforum, Behindertenbeirat, Ausschuss, Rat (Entscheidung 30.11.2026 (1)).
+GREMIEN_ANREGUNG = re.compile(
+    r"(?<![\w*:/·-])anregung(?:en)? de[rs] "
+    r"(?:bezirksvertretung(?:en)?|bv|bezirksarbeitsgemeinschaft(?:en)?|stadtarbeitsgemeinschaft(?:en)?"
+    r"|integrationsrat(?:e?s)?|seniorenvertretung(?:en)?|jugendforums?|behindertenbeirat(?:e?s)?"
+    r"|ausschu(?:ss|ß)(?:es)?|rat(?:e?s)?)(?![^\W\d_])")
+# Personenbezug direkt vor „Anregung“ („Bürger Anregung der BV“, „Einwohner*innen Anregung …“): dann bleibt es Eingabe
+_PERSONEN_VOR_ANREGUNG = re.compile(r"(?:bürger|einwohner|anwohner)\W*(?:_?innen\W*)?$")
+
+
+def _ohne_gremien_anregung(text):
+    """Vergleichstext ohne „Anregung(en) der/des <Gremium>“ (GREMIEN_ANREGUNG; durch ein Leerzeichen ersetzt, damit
+    keine neuen Wörter zusammenwachsen), außer direkt hinter „Bürger“, „Einwohner“ oder „Anwohner“."""
+    return GREMIEN_ANREGUNG.sub(lambda m: m.group(0) if _PERSONEN_VOR_ANREGUNG.search(text, 0, m.start()) else " ",
+                                text)
+
+
 # Hauskoordinate nur bei erkennbarer Vorlagenart (Entscheidung 10.11.2026): leer, nur Leerraum, null, nicht als Text
 # geliefert oder ohne Treffer hier → keine Hauskoordinate, höchstens die Straße (wie bei Eingaben). Erkannt werden
 # Verwaltungsvorlagen und politische Anträge und Anfragen, Groß- und Kleinschreibung egal, auch als Wortteil
@@ -504,9 +532,14 @@ def eingabe(art, titel):
     Vergleichstexte (_vergleichstexte; eine Vorlagenart in anderer Form gilt als Text, null als leer). Eine Regel für
     die Hauskoordinate (punkt_ausschluss, Grund „eingabe“) und die Titelmaske samt Volltextkette
     (chat.aus_einwohnerschaft), damit eine Eingabe in anderer Schreibung („Buergerantrag“, „Antrag nach Paragraf 24 GO
-    NRW“, weiches Trennzeichen) weder die Hauskoordinate bekommt noch ihre Hausnummer im Titel zeigt (Prüfung r20)."""
+    NRW“, weiches Trennzeichen) weder die Hauskoordinate bekommt noch ihre Hausnummer im Titel zeigt (Prüfung r20).
+    Seit der Entscheidung 30.11.2026 (1) fällt „Anregung(en) der/des <Gremium>“ (GREMIEN_ANREGUNG) vor dem Abgleich
+    weg: eine Anregung der Bezirksvertretung, einer Arbeitsgemeinschaft, des Integrationsrats usw. ist keine Eingabe
+    von Einwohnerinnen und Einwohnern. Bleibt in Titel oder Art ein anderes Merkmal (§ 24, Beschwerde, Eingabe,
+    Petition, Bürger- oder Einwohnerantrag und -frage, „Anregung“ ohne Gremium), ist es weiter eine Eingabe. Dieselbe
+    Regel gilt überall, wo eingabe() genutzt wird (Hauskoordinate, Titelmaske, Themenseiten in dossier.py)."""
     art = art if isinstance(art, str) else "" if art is None else str(art)
-    return any(EINGABE.search(t) for t in _vergleichstexte(art) + _vergleichstexte(titel))
+    return any(EINGABE.search(_ohne_gremien_anregung(t)) for t in _vergleichstexte(art) + _vergleichstexte(titel))
 
 
 def art_von_personen(art):
