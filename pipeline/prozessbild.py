@@ -69,7 +69,7 @@ class Achse:
 
 
 def hoehe(t):
-    return OBEN + len(t.bahnen) * BAHN + UNTEN
+    return OBEN + len(dossier.bahnen(t)) * BAHN + UNTEN
 
 
 def _kurz(iso):
@@ -87,7 +87,7 @@ def _icon(name, size=18, farbe=LILA):
 
 
 def _zeile(t, b):
-    return OBEN + [k for k, _ in t.bahnen].index(b) * BAHN
+    return OBEN + [k for k, _ in dossier.bahnen(t)].index(b) * BAHN
 
 
 def _ziel(href, titel, inneres, kennung=""):
@@ -235,7 +235,7 @@ def svg(t, d, root=None):
     Bahnnamen und Legende (beide als HTML neben bzw. unter dem Bild)."""
     heute, a = d["heute"], Achse(d)
     _x = a.x
-    h_bahnen, h = len(t.bahnen) * BAHN, hoehe(t)
+    h_bahnen, h = len(dossier.bahnen(t)) * BAHN, hoehe(t)
     # mit Links ohne role="img" (Standardrolle graphics-document): Kinder eines Bildes wären für Screenreader
     # nicht erreichbar
     rolle = 'role="img" ' if root is None else ""
@@ -246,7 +246,7 @@ def svg(t, d, root=None):
            f'<desc id="pb-text">{escape(_beschreibung(t, d))}</desc>',
            f'<defs><symbol id="pb-hand" viewBox="0 0 24 24">{ICON["hand"]}</symbol></defs>']
     # Bahnen (Namen in der Spalte daneben, bahnen_spalte)
-    for i, (key, _) in enumerate(t.bahnen):
+    for i, (key, _) in enumerate(dossier.bahnen(t)):
         out.append(f'<rect x="0" y="{_zeile(t, key)}" width="{W}" height="{BAHN}" '
                    f'fill="{"#f7f5ff" if i % 2 == 0 else "#ffffff"}"/>')
     # Monate
@@ -274,8 +274,9 @@ def svg(t, d, root=None):
 
 def bahnen_spalte(t):
     """Namen der Bahnen als HTML neben dem verschiebbaren Rahmen (bleiben beim Verschieben stehen); für Screenreader
-    ausgeblendet, die Textfassung nennt die Gremien je Punkt."""
-    namen = "".join(f'<span class="pb-bahn">{escape(label)}</span>' for _, label in t.bahnen)
+    ausgeblendet, die Textfassung nennt die Gremien je Punkt. Bahnen nach dossier.bahnen (Bahn der Fachausschüsse
+    beschriftet nach ihrer Zahl, ohne Fachausschuss ohne sie)."""
+    namen = "".join(f'<span class="pb-bahn">{escape(label)}</span>' for _, label in dossier.bahnen(t))
     return f'<div class="pb-bahnen" aria-hidden="true">{namen}</div>'
 
 

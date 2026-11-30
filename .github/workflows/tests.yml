@@ -50,7 +50,8 @@ jobs:
     # Lokal (24.11.2026, offline, Chromium vorinstalliert, 4 Kerne) brauchte die Folge 436 s, in der Nachprüfung unter
     # Last 509 s, davon gremien.js 245 s; 30 Minuten sind die Untergrenze, das 3,5-Fache von 509 s, mit Reserve für die
     # Installation von Chromium samt Systempaketen und langsamere Läufer. Der zweite Bau mit den Themenseiten kam am
-    # 25.11.2026 hinzu (lokal 22 s, themen.js 46 bis 53 s; der ganze Job lokal 764 s, parallel zu pytest)
+    # 25.11.2026 hinzu (lokal 22 s, themen.js 46 bis 53 s; der ganze Job lokal 764 s, parallel zu pytest); mit allen
+    # zehn Themen (27.11.2026) lokal zweiter Bau 24 s, themen.js 48 s, der ganze Job 787 s (ohne Installation)
     timeout-minutes: 30
     defaults:
       run:
@@ -196,9 +197,10 @@ jobs:
         run: python -m pytest -q tests/test_praezision.py -k test_pruefbogen_im_browser
       # Themenseiten (Entscheidung 24.11.2026 (3)): zweiter Bau mit Testdaten in einen eigenen Ordner, nach allen Prüfungen
       # des ersten Baus (dieser und die WCAG-Prüfung oben laufen ohne Themenseiten, Prüfschalter „aus“).
-      # tools/testdaten.py --themen ergänzt Gremien, Vorlagen und Sitzungen zum Thema; der Prüfschalter
-      # RATSATLAS_THEMEN_PRUEFUNG=verkehr schaltet das Thema für diesen Bau ein, gleich, was im Repository steht, und wirkt
-      # nur mit Testdaten (STAND.json „testdaten“, pipeline/config.py). Wie oben ohne Netz.
+      # tools/testdaten.py --themen ergänzt Gremien (die Tor-Ausschüsse aller Themen), Vorlagen und Sitzungen; der
+      # Prüfschalter RATSATLAS_THEMEN_PRUEFUNG mit allen zehn Themen (Freigabe vom 27.11.2026) schaltet sie für diesen Bau
+      # ein, gleich, was im Repository steht, und wirkt nur mit Testdaten (STAND.json „testdaten“, pipeline/config.py).
+      # Wie oben ohne Netz.
       - name: Seite mit Themenseiten bauen (Testdaten)
         id: themen_bau
         if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
@@ -208,7 +210,7 @@ jobs:
           ALL_PROXY: http://127.0.0.1:9
           NO_PROXY: 127.0.0.1,localhost
           RATSATLAS_SPERRE: ${{ runner.temp }}/sperre
-          RATSATLAS_THEMEN_PRUEFUNG: verkehr
+          RATSATLAS_THEMEN_PRUEFUNG: verkehr,bauen,umwelt,bildung,kinder,soziales,kultur,wirtschaft,sicherheit,beteiligung
         run: |
           mkdir -p "$RATSATLAS_SPERRE"
           python tools/testdaten.py --themen
@@ -240,8 +242,9 @@ jobs:
           done
           echo "::error::Die Themenseite unter 127.0.0.1:8791 antwortet nicht"
           exit 1
-      # Übersicht und Themenseite in 1440 × 900, 1024 × 768, iPhone 13 und 320 × 256: axe in jedem Zustand, Bedienung mit
-      # Tastatur und Zeiger, stehende Bahnnamen, Legende außerhalb des Bildes, Tabellen mit Spaltennamen auf dem Telefon
+      # Übersicht (zehn Kacheln) und „Verkehr und Mobilität“ in 1440 × 900, 1024 × 768, iPhone 13 und 320 × 256: axe in
+      # jedem Zustand, Bedienung mit Tastatur und Zeiger, stehende Bahnnamen, Legende außerhalb des Bildes, Tabellen mit
+      # Spaltennamen auf dem Telefon; die übrigen neun Themenseiten in 1440 × 900 (Laden, axe, Skriptfehler)
       - name: Themenseiten im Browser
         if: ${{ !cancelled() && steps.themen_seite.outcome == 'success' }}
         env:

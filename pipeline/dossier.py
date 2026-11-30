@@ -3,7 +3,8 @@ Die Beschreibung je Thema (Regeln, Bahnen, Texte) steht in pipeline/themenseiten
 
 Herkunft: daimpad/ratsatlas-bonn @730d593 (pipeline/dossier.py), Gerüst der Seite und der Übersicht thema/ wie dort.
 Kölner Anpassungen (Entscheidung 24.11.2026 (3), Antworten zum Plan vom 25.11.2026; inventur/themenseiten_port.tsv):
-- Zuordnung nur über das Gremium (Gremium-Tor: Beratung im Fachausschuss des Themas, Kennung zur Laufzeit aus
+- Zuordnung nur über das Gremium (Gremium-Tor: Beratung in einem Fachausschuss des Themas, Thema.fachausschuss: einer,
+  mehrere oder keiner, Entscheidung 27.11.2026; Kennung zur Laufzeit aus
   gremien.json über Gruppe und Paragraf der Zuständigkeitsordnung; mit Thema.tor_hoechstens nur bei Vorlagen, die
   höchstens so viele Gremien aus Thema.tor_gremien beraten, Entscheidung 25.11.2026 (2)), Wörter im Titel und
   Folgevorlagen über die
@@ -34,6 +35,10 @@ from . import actors, akkordeon, begriffsseite, config, geocode, mitwirken, proc
 from .publish import EXPORT_PFAD
 
 FACH = "fach"   # Bahn für alle Gremien ohne eigene Bahn (auch aufgelöste ohne Kennung); muss in jedem Thema stehen
+# Bahn der Tor-Ausschüsse (Thema.fachausschuss), wenn ein Thema sie in Thema.bahnen nennt: beschriftet nach ihrer Zahl,
+# ohne Tor-Ausschuss fehlt sie (bahnen). Ein Thema kann den Tor-Ausschuss stattdessen über Thema.bahn_regeln auf eine
+# eigene Bahn legen (Verkehr: „mobil“)
+TOR = "tor"
 STADTBEZIRK_GRUPPEN = ("mehrere Stadtbezirke", "ohne Ortsbezug")
 
 
@@ -58,8 +63,8 @@ class Regel:
     """Eine Regel der Zuordnung; die erste passende gilt (Reihenfolge der Liste).
     - titel: Wort im Titel (re.Pattern); ohne titel gilt die Regel nur mit gremium_tor (nur über das Gremium)
     - bedingung: ein zweites Wort, das der Titel zusätzlich nennen muss
-    - gremium_tor: nur für Vorlagen mit Beratung im Fachausschuss des Themas (Thema.fachausschuss; abgesagte Sitzungen
-      zählen nicht), nur, wenn der Titel Thema.tor_ausschluss nicht trifft, und nur, wenn höchstens Thema.tor_hoechstens
+    - gremium_tor: nur für Vorlagen mit Beratung in einem Fachausschuss des Themas (Thema.fachausschuss; abgesagte
+      Sitzungen zählen nicht), nur, wenn der Titel Thema.tor_ausschluss nicht trifft, und nur, wenn höchstens Thema.tor_hoechstens
       Gremien aus Thema.tor_gremien die Vorlage beraten (breit_beraten; beides mit und ohne titel)"""
     strang: str
     titel: re.Pattern = None
@@ -78,7 +83,8 @@ class Thema:
     straenge: list            # (Schlüssel, Titel, Regel in Worten), in der Reihenfolge der Seite
     regeln: list              # Regel, in der Reihenfolge der Prüfung
     punkt_straenge: tuple
-    bahnen: list              # (Schlüssel, Beschriftung) von oben nach unten; FACH muss dabei sein
+    bahnen: list              # (Schlüssel, Beschriftung) von oben nach unten; FACH muss dabei sein; TOR (Beschriftung
+                              # leer: nach der Zahl der Fachausschüsse) fehlt ohne Fachausschuss (bahnen)
     bahn_regeln: tuple        # (Bahn, Auswahl): erste passende gilt, sonst FACH
     sitzungs_gremien: tuple   # Auswahl je Gruppe von Gremien für „Nächste Sitzungen“, Zeitleiste und Kalender
     punkt_gremien: tuple      # Punkte im Bild nur mit Beratung in diesen Gremien (Auswahl)
@@ -89,7 +95,10 @@ class Thema:
     hinweis: str
     pruefung_text: str        # Ergebnis des Prüfbogens; Pflicht für die Freigabe (themenseiten.freigegeben)
     nicht_gezeigt: list       # HTML
-    fachausschuss: Auswahl = None   # Gremium-Tor, „Wer berät mit“ und Kachel; ohne eindeutigen Eintrag kein Tor
+    # Fachausschüsse des Gremium-Tors, für „Wer berät mit“, Kachel, Bahn TOR und Links (Entscheidung 27.11.2026): eine
+    # Auswahl, ein Tupel von Auswahlen (Beratung in einem davon öffnet das Tor) oder None (kein Tor, nur Titelwörter und
+    # Folgevorlagen); jeder ohne eindeutigen Eintrag in gremien.json fällt aus (Befund in check.dossiers)
+    fachausschuss: object = None
     tor_ausschluss: re.Pattern = None   # Titel, die über eine Regel mit Gremium-Tor nie zugeordnet werden
     # Regeln mit Gremium-Tor nur, wenn höchstens tor_hoechstens verschiedene Gremien aus tor_gremien (Auswahl in
     # gremien.json) die Vorlage beraten (breit_beraten); None: ohne Grenze
@@ -117,12 +126,23 @@ class Thema:
 @dataclass(frozen=True)
 class Lauf:
     """Angaben eines Laufs, die nicht in der Beschreibung stehen: Beginn des Zeitraums (seit, Beginn der laufenden
-    Wahlperiode), Kennung und Name des Fachausschusses aus gremien.json (ohne eindeutigen Eintrag None: kein Tor) und
-    die Kennungen der Gremien aus Thema.tor_gremien (`gezaehlt`, für Thema.tor_hoechstens; leer: keines zählt)."""
+    Wahlperiode), Kennung und Name der Fachausschüsse aus gremien.json (`tore`: ((Kennung, Name), …) in der Reihenfolge
+    von Thema.fachausschuss, nur eindeutige Einträge; leer: kein Tor; `tor` und `tor_name` nennen den ersten, ohne `tore`
+    gilt er allein) und die Kennungen der Gremien aus Thema.tor_gremien (`gezaehlt`, für Thema.tor_hoechstens; leer:
+    keines zählt)."""
     seit: str
     tor: str = None
     tor_name: str = None
     gezaehlt: frozenset = frozenset()
+    tore: tuple = ()
+
+    def __post_init__(self):
+        if not self.tore and self.tor:
+            object.__setattr__(self, "tore", ((self.tor, self.tor_name),))
+
+    @property
+    def tor_keys(self):
+        return frozenset(k for k, _ in self.tore)
 
 
 def gremien_auswahl(gremien_daten, auswahl):
@@ -130,11 +150,47 @@ def gremien_auswahl(gremien_daten, auswahl):
     return [e for e in (gremien_daten or {}).get("gremien") or () if auswahl.passt(e)]
 
 
+def tor_auswahl(t):
+    """Auswahlen der Fachausschüsse des Gremium-Tors (Thema.fachausschuss) als Tupel: aus einer Auswahl eines mit
+    einem Eintrag, aus einem Tupel dieses, aus None ein leeres (kein Tor)."""
+    f = t.fachausschuss
+    if f is None:
+        return ()
+    return (f,) if isinstance(f, Auswahl) else tuple(f)
+
+
+def tor_eintraege(t, gremien_daten):
+    """Je Auswahl aus tor_auswahl der Eintrag in gremien.json, wenn genau einer passt, sonst None (dieser Ausschuss
+    öffnet kein Tor; check meldet das als Befund, die Seite fällt nicht still auf Wörter im Titel zurück)."""
+    out = []
+    for a in tor_auswahl(t):
+        treffer = gremien_auswahl(gremien_daten, a)
+        out.append(treffer[0] if len(treffer) == 1 else None)
+    return out
+
+
+def tor_ausschuesse(t, gremien_daten):
+    """Eindeutige Einträge der Fachausschüsse in gremien.json (tor_eintraege ohne None), jede Kennung einmal, in der
+    Reihenfolge von Thema.fachausschuss: Gremium-Tor, „Wer berät mit“, Kachel und Links."""
+    out, da = [], set()
+    for e in tor_eintraege(t, gremien_daten):
+        if e and e["key"] not in da:
+            da.add(e["key"])
+            out.append(e)
+    return out
+
+
+def tor_nicht_eindeutig(t, gremien_daten):
+    """Zahl der Fachausschüsse des Themas ohne eindeutigen Eintrag in gremien.json (Befund in check.dossiers; ohne
+    Fachausschuss 0)."""
+    return sum(e is None for e in tor_eintraege(t, gremien_daten))
+
+
 def fachausschuss(t, gremien_daten):
-    """Eintrag des Fachausschusses in gremien.json, wenn genau einer passt; sonst None (kein Gremium-Tor; check meldet
-    das als Befund, die Seite fällt nicht still auf Wörter im Titel zurück)."""
-    treffer = gremien_auswahl(gremien_daten, t.fachausschuss) if t.fachausschuss else []
-    return treffer[0] if len(treffer) == 1 else None
+    """Eintrag des ersten Fachausschusses (Thema.fachausschuss) in gremien.json, wenn genau einer passt; sonst None
+    (tor_eintraege). Bei einem Fachausschuss ist das der Eintrag des Gremium-Tors."""
+    e = tor_eintraege(t, gremien_daten)
+    return e[0] if e else None
 
 
 def wahlperiode_beginn(terms, heute):
@@ -147,12 +203,12 @@ def wahlperiode_beginn(terms, heute):
 
 
 def lauf(t, gremien_daten, terms=()):
-    """Lauf eines Themas: seit aus den Wahlperioden zum Datenstand von gremien.json, Fachausschuss und die Gremien aus
-    t.tor_gremien aus gremien.json (Kennungen zur Laufzeit, wie beim Fachausschuss)."""
-    e = fachausschuss(t, gremien_daten)
+    """Lauf eines Themas: seit aus den Wahlperioden zum Datenstand von gremien.json, Fachausschüsse (tor_ausschuesse)
+    und die Gremien aus t.tor_gremien aus gremien.json (Kennungen zur Laufzeit, wie bei den Fachausschüssen)."""
+    tore = tuple((e["key"], e["name"]) for e in tor_ausschuesse(t, gremien_daten))
     gezaehlt = frozenset(x["key"] for x in gremien_auswahl(gremien_daten, t.tor_gremien)) if t.tor_gremien else frozenset()
     return Lauf(seit=wahlperiode_beginn(terms, gremien_daten["meta"]["datenstand"]),
-                tor=e and e["key"], tor_name=e and e["name"], gezaehlt=gezaehlt)
+                tor=tore[0][0] if tore else None, tor_name=tore[0][1] if tore else None, gezaehlt=gezaehlt, tore=tore)
 
 
 def _wort(m):
@@ -174,8 +230,8 @@ def beraten_in(p, keys):
 
 def breit_beraten(t, p, lauf_):
     """Beraten mehr als t.tor_hoechstens verschiedene Gremien aus t.tor_gremien die Vorlage (Kennungen lauf_.gezaehlt in
-    der Beratungsfolge, process[].gremium_key, einschließlich des Fachausschusses und auch in abgesagten Sitzungen)?
-    Dann öffnet die Beratung im Fachausschuss allein keine Zuordnung (Querschnittsvorlagen; Entscheidung 25.11.2026
+    der Beratungsfolge, process[].gremium_key, einschließlich der Fachausschüsse und auch in abgesagten Sitzungen)?
+    Dann öffnet die Beratung in einem Fachausschuss allein keine Zuordnung (Querschnittsvorlagen; Entscheidung 25.11.2026
     (2)). Ohne t.tor_hoechstens nie."""
     if t.tor_hoechstens is None:
         return False
@@ -194,8 +250,11 @@ def _eigen(t, p, lauf_):
     name = p.get("name") or ""
     if not _im_zeitraum(t, p, lauf_):
         return None
-    tor = beraten_in(p, {lauf_.tor} if lauf_.tor else set())
-    vor = f"Beratung im {lauf_.tor_name}" if tor else None
+    # Gremium-Tor: Beratung in einem der Fachausschüsse (lauf_.tore); der Grund nennt jeden, in dem die Vorlage beraten
+    # ist („Beratung im A und im B“)
+    namen = [n for k, n in lauf_.tore if beraten_in(p, {k})]
+    tor = bool(namen)
+    vor = "Beratung im " + " und im ".join(namen) if tor else None
     tor_aus = bool(t.tor_ausschluss and t.tor_ausschluss.search(name)) or (tor and breit_beraten(t, p, lauf_))
     for r in t.regeln:
         if r.gremium_tor and (not tor or tor_aus):
@@ -335,18 +394,37 @@ def _eintrag(p, home, today):
     }
 
 
+def bahnen(t):
+    """Bahnen der Zeitleiste (Schlüssel, Beschriftung) aus t.bahnen; die Bahn TOR nur mit Fachausschuss
+    (tor_auswahl), ohne eigene Beschriftung „Fachausschuss“ oder bei mehreren „Fachausschüsse“; ohne Fachausschuss fehlt
+    sie, ohne Platzhalter."""
+    n = len(tor_auswahl(t))
+    out = []
+    for k, text in t.bahnen:
+        if k == TOR:
+            if not n:
+                continue
+            text = text or ("Fach\u00adausschuss" if n == 1 else "Fach\u00adausschüsse")
+        out.append((k, text))
+    return out
+
+
 def bahn(t, kennung=None, name=None, gremien_je=None):
-    """Bahn eines Gremiums: über die Kennung aus gremien.json (Gruppe, Paragraf) die erste passende Regel in
-    t.bahn_regeln, sonst FACH; ohne Kennung (aufgelöstes Gremium, Gremium nicht in gremien.json) die Bahn der
-    Bezirksvertretungen, wenn der Name mit „Bezirksvertretung“ beginnt, sonst FACH. Immer eine Bahn aus t.bahnen."""
+    """Bahn eines Gremiums: über die Kennung aus gremien.json (Gruppe, Paragraf) die Bahn TOR für einen Fachausschuss
+    (tor_auswahl), wenn das Thema sie hat, sonst die erste passende Regel in t.bahn_regeln, sonst FACH; ohne Kennung
+    (aufgelöstes Gremium, Gremium nicht in gremien.json) die Bahn der Bezirksvertretungen, wenn der Name mit
+    „Bezirksvertretung“ beginnt, sonst FACH. Immer eine Bahn aus bahnen(t)."""
+    da = {k for k, _ in bahnen(t)}
     e = (gremien_je or {}).get(kennung) if kennung else None
-    if e:
+    if e and TOR in da and any(a.passt(e) for a in tor_auswahl(t)):
+        b = TOR
+    elif e:
         b = next((b for b, a in t.bahn_regeln if a.passt(e)), FACH)
     elif (name or "").startswith("Bezirksvertretung"):
         b = next((b for b, a in t.bahn_regeln if a.gruppe == "bezirksvertretung"), FACH)
     else:
         b = FACH
-    return b if b in {k for k, _ in t.bahnen} else FACH
+    return b if b in da else FACH
 
 
 VERWALTUNG_PUNKT = re.compile(r"beschlussvorlage|dringlichkeitsentscheidung", re.I)
@@ -447,19 +525,28 @@ def sitzungen(t, gremien_daten, gremien_je, ohne=frozenset()):
 
 
 def wer_beraet_mit(t, gremien_daten, ohne=frozenset()):
-    """Kasten „Wer berät mit“: Fachausschuss aus gremien.json ohne Personen (Felder aus gremien.FELDER, dazu Zeitraum
-    und Zuständigkeitsordnung aus meta); None ohne eindeutigen Eintrag. Nächste und folgende Sitzung nicht, wenn sie nur
-    für das Digitale Berichtswesen ist (`ohne`, berichtssitzungen)."""
-    e = fachausschuss(t, gremien_daten)
-    if not e:
-        return None
+    """Kasten „Wer berät mit“: Fachausschüsse aus gremien.json ohne Personen (tor_ausschuesse; je Ausschuss Felder aus
+    gremien.FELDER, dazu Zeitraum und Zuständigkeitsordnung aus meta). Bei einem Ausschuss sein Eintrag, bei mehreren
+    eine Liste solcher Einträge in der Reihenfolge von Thema.fachausschuss (wer_liste), ohne eindeutigen Eintrag oder
+    ohne Fachausschuss None (kein Abschnitt). Nächste und folgende Sitzung nicht, wenn sie nur für das Digitale
+    Berichtswesen ist (`ohne`, berichtssitzungen)."""
     meta = gremien_daten["meta"]
     zusto = meta.get("zustaendigkeitsordnung") or {}
-    return {**{k: e[k] for k in ("key", "name", "paragraf", "web", "sitzungen_12m", "vorlagen_12m", "naechste_sitzung",
-                                 "folgende_sitzung") if k in e
-               and not (k in ("naechste_sitzung", "folgende_sitzung") and isinstance(e[k], dict)
-                        and e[k].get("source_object") in ohne)},
-            "zeitraum": meta.get("zeitraum"), "satzung": {k: zusto.get(k) for k in ("titel", "url")}}
+    alle = [{**{k: e[k] for k in ("key", "name", "paragraf", "web", "sitzungen_12m", "vorlagen_12m", "naechste_sitzung",
+                                  "folgende_sitzung") if k in e
+                and not (k in ("naechste_sitzung", "folgende_sitzung") and isinstance(e[k], dict)
+                         and e[k].get("source_object") in ohne)},
+             "zeitraum": meta.get("zeitraum"), "satzung": {k: zusto.get(k) for k in ("titel", "url")}}
+            for e in tor_ausschuesse(t, gremien_daten)]
+    if not alle:
+        return None
+    return alle[0] if len(alle) == 1 else alle
+
+
+def wer_liste(d):
+    """Einträge von „Wer berät mit“ der Daten einer Themenseite als Liste (wer_beraet_mit: einer, mehrere, keiner)."""
+    a = d.get("wer_beraet_mit")
+    return [] if not a else [a] if isinstance(a, dict) else list(a)
 
 
 WEITERE_GREMIEN = (("bezirksvertretung", None, "die Bezirksvertretungen"), ("ausschuss", 7, "der Hauptausschuss"),
@@ -467,13 +554,15 @@ WEITERE_GREMIEN = (("bezirksvertretung", None, "die Bezirksvertretungen"), ("aus
 
 
 def weitere_gremien(papiere, gremien_je, tor):
-    """Welche Gremien Vorlagen des Themas außer dem Fachausschuss beraten (aus den Stationen mit Kennung): Texte aus
-    WEITERE_GREMIEN in dieser Reihenfolge, nur die vorkommenden."""
+    """Welche Gremien Vorlagen des Themas außer den Fachausschüssen beraten (aus den Stationen mit Kennung): Texte aus
+    WEITERE_GREMIEN in dieser Reihenfolge, nur die vorkommenden. `tor`: Kennung eines Fachausschusses oder Kennungen
+    mehrerer (Lauf.tor_keys)."""
+    tore = {tor} if isinstance(tor, str) else set(tor or ())
     da = set()
     for p in papiere:
         for s in p.get("process") or ():
             e = gremien_je.get(s.get("gremium_key"))
-            if e and e["key"] != tor:
+            if e and e["key"] not in tore:
                 da.add((e.get("gruppe"), e.get("paragraf") if e.get("gruppe") == "ausschuss" else None))
     return [text for g, nr, text in WEITERE_GREMIEN if (g, nr) in da]
 
@@ -519,7 +608,7 @@ def daten(t, cache, home, gremien_daten, meta, terms=(), zugeordnet_in=None, mee
                       else "titel" for rows in straenge.values() for r in rows)
     print(f"Themenseite {t.titel}: {sum(len(v) for v in straenge.values())} Vorlagen (Grund mit Titel "
           f"{gruende['titel']}, mit Gremium {gruende['gremium']}, Folgevorlage {gruende['folge']}), Punkte {len(punkte)}, "
-          f"Sitzungen {len(termine)}; Fachausschuss in gremien.json {'eindeutig' if lf.tor else 'nicht eindeutig: kein Gremium-Tor'}; "
+          f"Sitzungen {len(termine)}; {_tor_log(t, lf)}; "
           f"Beziehungen {zahl['beziehungen']}, ausgelassen wegen mehrdeutiger Drucksache {zahl['mehrdeutig']}, ohne "
           f"Vorlage im Export {zahl['ohne_vorlage']}, Folgevorlagen mit mehreren Wurzeln {zahl['mehrere_wurzeln']}")
     return {
@@ -535,8 +624,18 @@ def daten(t, cache, home, gremien_daten, meta, terms=(), zugeordnet_in=None, mee
         "sitzungen": termine,
         "punkte": punkte,
         **({"wer_beraet_mit": wer} if wer else {}),
-        "weitere_gremien": weitere_gremien(zugeordnet, gremien_je, lf.tor),
+        "weitere_gremien": weitere_gremien(zugeordnet, gremien_je, lf.tor_keys),
     }
+
+
+def _tor_log(t, lf):
+    """Fachausschüsse des Gremium-Tors für das Log von daten."""
+    n = len(tor_auswahl(t))
+    if not n:
+        return "ohne Fachausschuss: kein Gremium-Tor"
+    if n == 1:
+        return f"Fachausschuss in gremien.json {'eindeutig' if lf.tor else 'nicht eindeutig: kein Gremium-Tor'}"
+    return f"Fachausschüsse in gremien.json eindeutig {len(lf.tore)} von {n}"
 
 
 # --- Seite --------------------------------------------------------------------------------------------
@@ -634,21 +733,41 @@ def _sitzungen(t, d):
 
 
 def _wer_beraet_mit(d, root):
-    """Kasten „Wer berät mit“ aus gremien.json: Name, Paragraf mit Link auf die Satzung, Zahlen für 12 Monate, nächste
-    Sitzung, Links in die Gremienansicht und auf die Vorlagen des Gremiums; keine Personen."""
-    a = d.get("wer_beraet_mit")
-    if not a:
+    """Kasten „Wer berät mit“ aus gremien.json: je Fachausschuss Name, Paragraf mit Link auf die Satzung, Zahlen für 12
+    Monate, nächste Sitzung, Links in die Gremienansicht und auf die Vorlagen des Gremiums; keine Personen. Ohne
+    Fachausschuss kein Abschnitt (wer_liste)."""
+    alle = wer_liste(d)
+    if not alle:
         return ""
+    if len(alle) > 1:
+        return _wer_beraet_mit_mehrere(d, root, alle)
+    a = alle[0]
     name, key = escape(a["name"]), quote(a["key"], safe="")
+    zeilen = [f"<li>Fachausschuss für dieses Thema laut {_paragraf(a)} <small>(abgeleitet, über den Namen des Ausschusses)"
+              "</small></li>", *_wer_zeilen(d, a)]
+    return f"""    <h2 id="fachausschuss" tabindex="-1">Wer berät mit: {name}</h2>
+    <ul>
+      {chr(10).join("      " + z if i else z for i, z in enumerate(zeilen))}
+    </ul>
+{_weitere_satz(d)}    <p><a href="{root}?wer=gremien&amp;kennung={key}">{name} unter „Gremien und Ämter“</a> · <a href="{root}?gremium_filter={key}">Vorlagen dieses Gremiums auf der Karte</a> · <a href="{root}?wer=gremien">Alle Gremien</a></p>
+{akkordeon.mehr("Quelle", "<p>Gremien aus dem Ratsinformationssystem der Stadt Köln (OParl-API) wie unter „Gremien und Ämter“, ohne Besetzung und ohne Namen von Personen; der Paragraf ist über den Namen des Ausschusses der Zuständigkeitsordnung zugeordnet. " + escape(config.NAMENSNENNUNG) + ".</p>")}"""
+
+
+def _paragraf(a):
+    """„§ n der Zuständigkeitsordnung“, mit Link auf die Satzung, wenn gremien.json sie nennt."""
     satzung = a.get("satzung") or {}
     para = f'§ {escape(str(a["paragraf"]))} der Zuständigkeitsordnung'
     if satzung.get("url"):
         para = (f'<a href="{escape(satzung["url"])}" target="_blank" rel="noopener">{para}'
                 f'<span class="visually-hidden"> (PDF, neuer Tab)</span></a>')
+    return para
+
+
+def _wer_zeilen(d, a):
+    """Zeilen eines Fachausschusses in „Wer berät mit“ nach dem Paragrafen: Zahlen für 12 Monate, nächste Sitzung."""
     zr = a.get("zeitraum") or {}
     zeitraum = (f"In den 12 Monaten bis {_date(zr['bis'])}" if zr.get("bis") else "In 12 Monaten")
-    zeilen = [f"<li>Fachausschuss für dieses Thema laut {para} <small>(abgeleitet, über den Namen des Ausschusses)</small></li>",
-              f"<li>{zeitraum}: {_anzahl(a.get('sitzungen_12m') or 0, 'Sitzung', 'Sitzungen')}, "
+    zeilen = [f"<li>{zeitraum}: {_anzahl(a.get('sitzungen_12m') or 0, 'Sitzung', 'Sitzungen')}, "
               f"{_anzahl(a.get('vorlagen_12m') or 0, 'Vorlage', 'Vorlagen')} beraten <small>(abgesagte Sitzungen zählen "
               "nicht)</small></li>"]
     liste = _liste_nicht_aktuell(d)
@@ -657,17 +776,39 @@ def _wer_beraet_mit(d, root):
         zeilen.append(f"<li>{escape(liste)}</li>")
     elif naechste:
         zeilen.append("<li>Nächste Sitzung: " + "; danach ".join(_wann(m) + _zusatz(m) for m in naechste) + "</li>")
+    return zeilen
+
+
+def _aufzaehlung(teile):
+    return teile[0] if len(teile) == 1 else ", ".join(teile[:-1]) + " und " + teile[-1]
+
+
+def _weitere_satz(d):
     weitere = d.get("weitere_gremien") or []
-    satz = ""
-    if weitere:
-        aufz = weitere[0] if len(weitere) == 1 else ", ".join(weitere[:-1]) + " und " + weitere[-1]
-        satz = f"    <p>Vorlagen dieses Themas beraten außerdem {aufz} (aus der Beratungsfolge).</p>\n"
-    return f"""    <h2 id="fachausschuss" tabindex="-1">Wer berät mit: {name}</h2>
+    if not weitere:
+        return ""
+    return f"    <p>Vorlagen dieses Themas beraten außerdem {_aufzaehlung(weitere)} (aus der Beratungsfolge).</p>\n"
+
+
+def _wer_beraet_mit_mehrere(d, root, alle):
+    """„Wer berät mit“ mit mehreren Fachausschüssen (Entscheidung 27.11.2026): je Ausschuss eine Überschrift (h3), seine
+    Zeilen und seine Links (Name des Gremiums für Screenreader im Link auf die Vorlagen); danach der Satz zu den weiteren
+    Gremien und ein Link auf alle Gremien."""
+    teile = []
+    for a in alle:
+        name, key = escape(a["name"]), quote(a["key"], safe="")
+        zeilen = [f"<li>Einer von {len(alle)} Fachausschüssen für dieses Thema laut {_paragraf(a)} <small>(abgeleitet, "
+                  "über den Namen des Ausschusses)</small></li>", *_wer_zeilen(d, a)]
+        teile.append(f"""    <h3>{name}</h3>
     <ul>
       {chr(10).join("      " + z if i else z for i, z in enumerate(zeilen))}
     </ul>
-{satz}    <p><a href="{root}?wer=gremien&amp;kennung={key}">{name} unter „Gremien und Ämter“</a> · <a href="{root}?gremium_filter={key}">Vorlagen dieses Gremiums auf der Karte</a> · <a href="{root}?wer=gremien">Alle Gremien</a></p>
-{akkordeon.mehr("Quelle", "<p>Gremien aus dem Ratsinformationssystem der Stadt Köln (OParl-API) wie unter „Gremien und Ämter“, ohne Besetzung und ohne Namen von Personen; der Paragraf ist über den Namen des Ausschusses der Zuständigkeitsordnung zugeordnet. " + escape(config.NAMENSNENNUNG) + ".</p>")}"""
+    <p><a href="{root}?wer=gremien&amp;kennung={key}">{name} unter „Gremien und Ämter“</a> · <a href="{root}?gremium_filter={key}">Vorlagen dieses Gremiums auf der Karte<span class="visually-hidden"> ({name})</span></a></p>
+""")
+    return f"""    <h2 id="fachausschuss" tabindex="-1">Wer berät mit: Fachausschüsse</h2>
+    <p>Dieses Thema hat {len(alle)} Fachausschüsse (abgeleitet über die Paragrafen der Zuständigkeitsordnung); die Beratung in einem von ihnen genügt für die Zuordnung über das Gremium.</p>
+{"".join(teile)}{_weitere_satz(d)}    <p><a href="{root}?wer=gremien">Alle Gremien</a></p>
+{akkordeon.mehr("Quelle", "<p>Gremien aus dem Ratsinformationssystem der Stadt Köln (OParl-API) wie unter „Gremien und Ämter“, ohne Besetzung und ohne Namen von Personen; die Paragrafen sind über die Namen der Ausschüsse der Zuständigkeitsordnung zugeordnet. " + escape(config.NAMENSNENNUNG) + ".</p>")}"""
 
 
 def _quellen(t, root):
@@ -716,8 +857,9 @@ def body(t, d, root, karten=()):
     texte += [b.get("result") for p in d.get("punkte") or [] for b in p.get("beratungen") or []]
     begriffe = begriffsseite.akkordeon(texte, root)
     ink, von, bis = t.farben  # Kopf wie die Kachel der Übersicht thema/ (Symbol und Farbverlauf)
-    zuordnung = ("<p>Jede Vorlage steht in höchstens einem Strang. Die Zuordnung folgt festen Regeln: Beratung im "
-                 "Fachausschuss, Wörter im Titel und Folgevorlagen über die Beziehungen zwischen Vorlagen; der Grund steht "
+    zuordnung = ("<p>Jede Vorlage steht in höchstens einem Strang. Die Zuordnung folgt festen Regeln: "
+                 + _tor_worte(len(tor_auswahl(t)), "Beratung im Fachausschuss, ", "Beratung in einem der Fachausschüsse, ")
+                 + "Wörter im Titel und Folgevorlagen über die Beziehungen zwischen Vorlagen; der Grund steht "
                  "je Vorlage dabei. Nicht verwendet werden die abgeleiteten Themen der Karte und die Federführung."
                  + (f" {escape(t.pruefung_text)}" if t.pruefung_text else "")
                  + " Der Stand ist aus der Beratungsfolge abgeleitet, Ergebnisse stehen wörtlich wie in der Quelle.</p>")
@@ -734,11 +876,16 @@ def body(t, d, root, karten=()):
 {begriffe}{akkordeon.mehr("Was diese Seite nicht zeigt", f"<ul>{nicht}</ul>")}{akkordeon.mehr("Quellen und Methode", _quellen(t, root))}"""
 
 
+def _tor_worte(n, eins, mehr, keiner=""):
+    """Text für ein Thema mit einem Fachausschuss (`eins`), mehreren (`mehr`) oder keinem (`keiner`)."""
+    return eins if n == 1 else mehr if n else keiner
+
+
 def karten_links(t, d, site, root):
     """Links zur Karte (Antwort 3 A zum Plan, 25.11.2026): Ebenen nur, wenn sie im gebauten Ordner `site` vorliegen
     (ebenen.json mit dem Schlüssel; Punkte aus den Kontextdaten mit kontext.json und flaechen/punkte_<schlüssel>.json,
-    beides nur mit Freigabe „kontext“), die Vorlagen des Fachausschusses nur mit Kennung. Kein Link auf den Filter
-    der abgeleiteten Themen (?thema=)."""
+    beides nur mit Freigabe „kontext“), die Vorlagen jedes Fachausschusses mit Kennung (wer_liste; bei mehreren je
+    Ausschuss ein Link, Text „<Text>: <Name>“). Kein Link auf den Filter der abgeleiteten Themen (?thema=)."""
     base = site / "data" / "export" / config.STADT
 
     def lesen(pfad):
@@ -755,8 +902,10 @@ def karten_links(t, d, site, root):
         if art == "ebene" and (schluessel in ebenen or (isinstance(kx, dict) and kx.get("ortsteile")
                                                         and (base / "flaechen" / f"punkte_{schluessel}.json").exists())):
             out.append((f"{root}?ebenen={quote(schluessel)}", text))
-        elif art == "gremium" and d.get("wer_beraet_mit"):
-            out.append((f"{root}?gremium_filter={quote(d['wer_beraet_mit']['key'], safe='')}", text))
+        elif art == "gremium":
+            alle = wer_liste(d)
+            out += [(f"{root}?gremium_filter={quote(a['key'], safe='')}", text if len(alle) == 1 else f"{text}: {a['name']}")
+                    for a in alle]
     return out
 
 
@@ -797,17 +946,23 @@ def _svg(inhalt, klasse):
 
 
 def _kachel(t, d):
-    """Kachel der Übersicht: Symbol und Farbverlauf, Zahl der Vorlagen, Stränge mit Zahl, nächste Sitzung des
-    Fachausschusses laut gremien.json (ohne Frist)."""
+    """Kachel der Übersicht: Symbol und Farbverlauf, Zahl der Vorlagen, Stränge mit Zahl, nächste Sitzung der
+    Fachausschüsse laut gremien.json (ohne Frist; bei mehreren die früheste, bei gleichem Tag die des ersten; ohne
+    Fachausschuss keine Zeile)."""
     n = sum(len(s["vorlagen"]) for s in d["straenge"])
     ink, von, bis = t.farben
     straenge = "".join(f'<li>{escape(s["titel"])} <span class="kachel-n">{len(s["vorlagen"])}</span></li>'
                        for s in d["straenge"])
-    a = d.get("wer_beraet_mit")
+    alle = wer_liste(d)
     heute = d.get("heute") or ""
-    sitzung = a and next((m for m in (a.get("naechste_sitzung"), a.get("folgende_sitzung"))
-                          if isinstance(m, dict) and (m.get("date") or "") >= heute), None)
-    if d["meta"].get("sitzungsliste_nicht_aktuell") or not a:
+    kommend = []
+    for i, x in enumerate(alle):
+        m = next((m for m in (x.get("naechste_sitzung"), x.get("folgende_sitzung"))
+                  if isinstance(m, dict) and (m.get("date") or "") >= heute), None)
+        if m:
+            kommend.append((m["date"], i, x, m))
+    _, _, a, sitzung = min(kommend, key=lambda k: k[:2]) if kommend else (None, None, None, None)
+    if d["meta"].get("sitzungsliste_nicht_aktuell") or not alle:
         termin = ""
     elif sitzung:
         tag = WOCHENTAG[date.fromisoformat(sitzung["date"]).weekday()]
@@ -815,8 +970,10 @@ def _kachel(t, d):
                   f'{escape(a["name"])}, <time datetime="{sitzung["date"]}">{tag} {_date(sitzung["date"])}</time>'
                   f'</span></p>\n')
     else:
+        gremien = (f'des Gremiums {escape(alle[0]["name"])}' if len(alle) == 1 else
+                   "der Gremien " + _aufzaehlung([escape(x["name"]) for x in alle]))
         termin = (f'          <p class="kachel-sitzung kachel-leise">{_svg(HAND, "kachel-hand")}<span>Keine kommende '
-                  f'Sitzung des Gremiums {escape(a["name"])} eingetragen</span></p>\n')
+                  f'Sitzung {gremien} eingetragen</span></p>\n')
     return (f'      <li class="kachel" style="--k-ink:{ink};--k-von:{von};--k-bis:{bis}">\n'
             f'        <div class="kachel-kopf">{_svg(t.symbol, "kachel-symbol")}</div>\n'
             f'        <div class="kachel-inhalt">\n'
@@ -832,7 +989,7 @@ def _kachel(t, d):
 def uebersicht(themen, site, site_url, page):
     """Übersicht thema/ über die geschriebenen Themenseiten als Kacheln (Symbol, Farbe, Zahlen, Stränge, nächste
     Sitzung); gibt den Pfad für die Sitemap zurück, ohne Themenseiten keinen. Läuft nach write (prüft die Seiten)."""
-    kacheln, refs, stand, titel, geprueft = [], set(), "", [], True
+    kacheln, refs, stand, titel, geprueft, tore = [], set(), "", [], True, set()
     for t in themen:
         src = _dossier_pfad(site, t)
         if not (site / t.pfad / "index.html").exists() or not src.exists():
@@ -841,6 +998,7 @@ def uebersicht(themen, site, site_url, page):
         kacheln.append(_kachel(t, d))
         geprueft = geprueft and bool(t.pruefung_text.strip() and t.pruefung_datum.strip())
         titel.append(t.titel)
+        tore.add(min(len(tor_auswahl(t)), 2))
         refs |= {r["reference"] for s in d["straenge"] for r in s["vorlagen"]}
         stand = max(stand, d.get("heute") or "")
     if not kacheln:
@@ -854,7 +1012,7 @@ def uebersicht(themen, site, site_url, page):
       <li><strong>{len(kacheln)}</strong> {"Thema" if eins else "Themen"}</li>
       <li>Stand <strong>{_date(stand)}</strong></li>
     </ul>
-{akkordeon.mehr("Wie die Vorlagen zugeordnet sind", "<p>Die Zuordnung ist abgeleitet: feste Regeln (Beratung im Fachausschuss, Wörter im Titel, Folgevorlagen), je Vorlage mit Grund" + (", an einer Stichprobe von Hand geprüft" if geprueft else "") + ". Maßgeblich sind die Originale im Ratsinformationssystem.</p>")}    </div>
+{akkordeon.mehr("Wie die Vorlagen zugeordnet sind", "<p>Die Zuordnung ist abgeleitet: feste Regeln (" + ("Beratung im Fachausschuss, " if tore == {1} else "" if tore == {0} else "Beratung in einem Fachausschuss des Themas, ") + "Wörter im Titel, Folgevorlagen), je Vorlage mit Grund" + (", an einer Stichprobe von Hand geprüft" if geprueft else "") + ". Maßgeblich sind die Originale im Ratsinformationssystem.</p>")}    </div>
     <ul class="kacheln">
 {chr(10).join(kacheln)}
     </ul>
@@ -906,12 +1064,12 @@ SPALTEN_PRUEFBOGEN = ["nr", "monat", "vorlagenart", "titel", "beratende_gremien"
 def stichprobe(t, papiere, gremien_daten, ziel, terms=(), seed=2026, maske_=None):
     """Prüfbogen: geschichtete Ziehung zugeordneter Vorlagen je Strang (davon im Strang des Gremium-Tors einige nur über
     das Gremium), einige Folgevorlagen und eine Gegenprobe nicht zugeordneter Vorlagen mit t.kandidat im Titel oder mit
-    Beratung im Fachausschuss. `papiere`: {Schlüssel: Vorgang}, jede Vorlage einmal (Gebietsdateien des Exports);
+    Beratung in einem der Fachausschüsse (Lauf.tore). `papiere`: {Schlüssel: Vorgang}, jede Vorlage einmal (Gebietsdateien des Exports);
     `ziel`: Ordner außerhalb jedes Git-Checkouts (nicht in diesem Repository, nicht in einem anderen Checkout oder
     Worktree, also nie in data/export). Schreibt prüfbogen_<key>.tsv (laufende
     Nummer statt Drucksache, Titel nach `maske_` und mit <DS> statt Drucksachen; Eingaben und Einwohnerfragen ohne
     Titel), schluessel_<key>.tsv (Nummer → Drucksache und Link, nur zum Nachschlagen) und zahlen_<key>.tsv (je Strang
-    und Grund, ohne Einzelangaben). Titel mit Personenbezug (PERSONENBEZUG) werden vor der Ziehung aussortiert und nur
+    und Grund, Zahl der Fachausschüsse und davon eindeutig in gremien.json, ohne Einzelangaben). Titel mit Personenbezug (PERSONENBEZUG) werden vor der Ziehung aussortiert und nur
     gezählt. Fehlt ein Strang, gehen seine Plätze an die übrigen, ohne die Gesamtzahl zu überschreiten."""
     ziel = in_keinem_checkout(ziel)
     lf = lauf(t, gremien_daten, terms)
@@ -927,7 +1085,7 @@ def stichprobe(t, papiere, gremien_daten, ziel, terms=(), seed=2026, maske_=None
         if hit:
             zug[hit[0]].append((p, hit))
         elif (p.get("date") or "") >= lf.seit and not (t.ausschluss and t.ausschluss.search(p.get("name") or "")) and (
-                (t.kandidat and t.kandidat.search(p.get("name") or "")) or beraten_in(p, {lf.tor} if lf.tor else set())):
+                (t.kandidat and t.kandidat.search(p.get("name") or "")) or beraten_in(p, lf.tor_keys)):
             ohne.append((p, None))
     rnd = random.Random(seed)
     istfolge = lambda x: x[1][1].startswith("Folgevorlage")
@@ -977,6 +1135,8 @@ def stichprobe(t, papiere, gremien_daten, ziel, terms=(), seed=2026, maske_=None
                   "Gremium und Titel" if hit[1].startswith("Beratung") else "Titel")] += 1
     zahl[("gegenprobe", "Kandidaten ohne Zuordnung")] = len(ohne)
     zahl[("aussortiert", "Titel mit Personenbezug")] = aussortiert
+    zahl[("tor", "Fachausschüsse des Gremium-Tors")] = len(tor_auswahl(t))
+    zahl[("tor", "davon eindeutig in gremien.json")] = len(tor_auswahl(t)) - tor_nicht_eindeutig(t, gremien_daten)
     ziel.mkdir(parents=True, exist_ok=True)
     for name, kopf, zeilen in ((f"pruefbogen_{t.key}.tsv", SPALTEN_PRUEFBOGEN, bogen),
                                (f"schluessel_{t.key}.tsv", ["nr", "drucksache", "link"], schluessel),
