@@ -414,12 +414,15 @@ def test_zuordnung_mit_der_tabelle():
             assert aemter.fuer_export(aemter.zuordnen(**angabe, datum=datum)) == {
                 "status": aemter.NACH_PRUEFUNG, "methode": next(iter(angabe)), "stand": "2026-11-01",
                 "geprueft": "2026-11-13"}, (angabe, datum)
+    # Untereinheit im Plan („612“), im Export seit G12 (Variante A, 30.11.2026 (2)) nur bis zur Dienststelle
+    assert aemter.zuordnen(kennung="VI/612", datum=tag)["eintrag"]["ebene"] == "untereinheit"
     aus = aemter.fuer_export(aemter.zuordnen(kennung="VI/612", datum=tag))
+    assert aus["status"] == aemter.NUR_DIENSTSTELLE and "uebergeordnet" not in aus
     assert aus["dezernat_label"] == "Dezernat VI – Stadtentwicklung, Wirtschaft, Planen und Bauen"
-    assert aus["uebergeordnet"]["label"] == "61 Stadtplanungsamt"
-    assert aus["label"] == "612 Städtebauliche Planung und Bebauungsplanung für die Stadtbezirke 3, 4, 6"
-    assert aus["fundstelle"] == ("Geschäfts- und Dezernatsverteilungsplan der Stadt Köln, Stand 01.11.2026, Seite 1, "
-                                 "Spalte Dezernat VI, Eintrag 30")
+    assert (aus["label"], aus["kennung"], aus["ebene"]) == ("61 Stadtplanungsamt", "VI/61", "dienststelle")
+    assert aus["fundstelle"].startswith("Geschäfts- und Dezernatsverteilungsplan der Stadt Köln, Stand 01.11.2026, "
+                                        "Seite 1, Spalte Dezernat VI, Eintrag ")
+    assert aus == aemter.fuer_export(aemter.zuordnen(kennung="VI/61/1", datum=tag)) | {"methode": "kennung"}
     assert aus["stand"] == "2026-11-01" and aus["geprueft"] == "2026-11-13"
     assert aemter.fuer_export(aemter.zuordnen(name="Verwaltung", datum=tag)) == {
         "status": aemter.MEHRDEUTIG, "methode": "name", "stand": "2026-11-01", "geprueft": "2026-11-13"}
@@ -500,8 +503,9 @@ def test_export_federfuehrung_mit_aemtertabelle(testdaten, capsys):
 
 
 def test_seite_zeigt_zuordnung_abgeleitet_mit_fundstelle():
-    """site/app.js (aemterZeile): bei einer Zuordnung Dezernat, übergeordnete Dienststelle und Eintrag mit „abgeleitet,
-    über <Fundstelle>“, Text maskiert; ohne eindeutige Zuordnung nichts."""
+    """site/app.js (aemterZeile): bei einer Zuordnung Dezernat und Eintrag mit „abgeleitet, über <Fundstelle>“, Text
+    maskiert; ohne eindeutige Zuordnung nichts. Seit G12 (Variante A, 30.11.2026 (2)) ist eine Untereinheit im Export
+    ihre Dienststelle, ohne übergeordnete Dienststelle."""
     node = shutil.which("node")
     if not node:
         pytest.skip("node fehlt")
@@ -517,9 +521,9 @@ def test_seite_zeigt_zuordnung_abgeleitet_mit_fundstelle():
     assert r.returncode == 0, r.stderr
     aus = json.loads(r.stdout)
     assert aus[0] == ('<span class="aemter-zeile">Dezernat VI – Stadtentwicklung, Wirtschaft, Planen und Bauen · 61 '
-                      'Stadtplanungsamt · 612 Städtebauliche Planung und Bebauungsplanung für die Stadtbezirke 3, 4, 6'
-                      '</span> <span class="derived">abgeleitet, über Geschäfts- und Dezernatsverteilungsplan der Stadt '
-                      'Köln, Stand 01.11.2026, Seite 1, Spalte Dezernat VI, Eintrag 30</span>')
+                      'Stadtplanungsamt</span> <span class="derived">abgeleitet, über Geschäfts- und '
+                      f'Dezernatsverteilungsplan der Stadt Köln, Stand 01.11.2026, {a["fundstelle"].split(", ", 2)[2]}'
+                      '</span>')
     assert "II/2 &lt;b&gt;" in aus[1] and "Dezernat II – Finanzen und Gleichstellung" in aus[1]
     assert aus[2] == aus[3] == ""
 

@@ -6,7 +6,8 @@ import zipfile
 from pathlib import Path
 
 from . import config, maske
-from .export import ABSAGE_TEXT, _meetings, _paper_detail, _write_tsv, sitzungstage
+from .export import ABSAGE_TEXT, _meetings, _paper_detail, _write_tsv, sitzungstage, verschobene_tage
+from .publish import ZUSATZ_VERSCHOBEN
 from .net import get_json
 
 # Feld im Export → Feld im OParl-Objekt
@@ -70,7 +71,9 @@ def verify_time(n=20, seed=2026):
     der Grund (export.ABSAGE_TEXT), Ergebnis „abweichend“. Vorher stand dort „keine Sitzung“ (ebenfalls „abweichend“)
     nur, wenn alle Sitzungen des Gremiums an dem Tag OParl `cancelled` trugen; eine Sitzung mit Absage nur im Namen
     zählte, dort stand das Datum (Ergebnis „ok“). Eine Vorlage mit einer Beratung an einem solchen Tag zählt jetzt nicht
-    mehr zu den Vorlagen ohne Abweichung."""
+    mehr zu den Vorlagen ohne Abweichung. Sind alle nicht abgesagten Sitzungen des Gremiums an dem Tag laut Namen
+    verschoben (export.verschobene_tage), steht hinter dem Datum der Zusatz publish.ZUSATZ_VERSCHOBEN; verglichen wird
+    ohne ihn, das Ergebnis bleibt „ok“ (Entscheidung 21.11.2026 (3), #47 (1), seit dem 30.11.2026 (2))."""
     db = sqlite3.connect(config.DB)
     db.row_factory = sqlite3.Row
     ids = [r[0] for r in db.execute(
@@ -78,7 +81,8 @@ def verify_time(n=20, seed=2026):
         "JOIN consultation c ON c.paper_id = pl.paper_id "
         "WHERE l.ortsteil = ? AND c.meeting_id IS NOT NULL ORDER BY 1", (config.PILOT_ORTSTEIL,))]
     ids = random.Random(seed).sample(ids, min(n, len(ids)))
-    tage = sitzungstage(_meetings(db))
+    meetings = _meetings(db)
+    tage, verschoben = sitzungstage(meetings), verschobene_tage(meetings)
     rows, ok_papers = [], 0
     for pid in ids:
         p = _paper_detail(db, pid)
@@ -94,12 +98,14 @@ def verify_time(n=20, seed=2026):
             if st.get("date"):
                 k = (st["label"], st["date"])
                 checks.append((f"sitzung {st['label']}", st["date"],
-                               "keine Sitzung" if k not in tage else ABSAGE_TEXT[tage[k]] if tage[k] else st["date"]))
+                               "keine Sitzung" if k not in tage else ABSAGE_TEXT[tage[k]] if tage[k] else st["date"],
+                               ZUSATZ_VERSCHOBEN if k in tage and not tage[k] and k in verschoben else ""))
         all_ok = True
-        for field, mine, theirs in checks:
+        for field, mine, theirs, *zusatz in checks:
             same = str(mine or "") == str(theirs or "")
             all_ok &= same
-            rows.append([p["reference"], field, mine, theirs, "ok" if same else "abweichend"])
+            wert = f"{theirs}{zusatz[0]}" if zusatz and zusatz[0] else theirs
+            rows.append([p["reference"], field, mine, wert, "ok" if same else "abweichend"])
         ok_papers += all_ok
     db.close()
     _write_tsv(config.EXPORT / "verifikation_zeit.tsv",

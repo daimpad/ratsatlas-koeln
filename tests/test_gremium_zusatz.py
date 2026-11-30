@@ -219,7 +219,9 @@ def test_kette_gremium_ohne_zusatz(oparl, capsys):
         # Absage im Namen: Zusatz und STATUS:CANCELLED in termine.ics (Entscheidung 21.11.2026 (1) (c) (9))
         zusatz = " (laut Sitzungsnamen abgesagt)" if k in ABSAGE_IM_NAMEN else ""
         assert publish.ics_sitzungsname(ics[k]["DESCRIPTION"]) == name, k
-        assert ics[k]["SUMMARY"] == ERWARTET[k] + zusatz, k
+        # „verschoben“ im Namen: Zusatz seit dem 30.11.2026 (2), #47 (1), STATUS bleibt CONFIRMED
+        verschoben = " (laut Sitzungsnamen verschoben)" if zeit[k].get("hinweis") == "verschoben" else ""
+        assert ics[k]["SUMMARY"] == ERWARTET[k] + (zusatz or verschoben), k
         assert ics[k]["STATUS"] == ("CANCELLED" if zusatz else "CONFIRMED") and not zeit[k]["cancelled"], k
     # „Aktuell“ ohne die Sitzungen, deren Name eine Absage nennt (export.hinweis_sitzung, Entscheidung 20.11.2026 (7)
     # (b): „z1“, „z3“, „z4“, „z6“); vorher standen dort die ersten sechs

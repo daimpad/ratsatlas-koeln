@@ -29,7 +29,9 @@ Verglichen wird
   als mehrdeutig, ohne Zuordnung. Bestätigt der Name hinter einer dreiteiligen Kennung die Untereinheit in der
   Schreibweise des Plans („IX/37/1 Grundsätzliche Angelegenheiten der FF“), gilt sie als eindeutig.
 Nur eindeutige Treffer zählen (ZUGEORDNET); alles andere bleibt wie zuvor und trägt nur den Status (Export
-`responsibility[].aemtertabelle`, `audit_federfuehrung.tsv`).
+`responsibility[].aemtertabelle`, `audit_federfuehrung.tsv`). Im Export angeglichen an aemter.json (fuer_export, G12
+Variante A seit dem 30.11.2026): Untereinheiten nur bis zur Dienststelle, Einträge mit „●“ ohne Dezernat, Kennung und
+Ebene, kein `uebergeordnet`.
 
 Schnittstelle für den Schritt „Dokumente“ (PDF-Köpfe, pipeline/dokumente.py, abgeschaltet bis zur Freigabe): Er legt
 die erkannte Kennung je Vorlage in `paper_responsibility.kennung` ab; `export` ordnet sie über `zuordnen(kennung=…,
@@ -301,9 +303,17 @@ def fundstelle(eintrag):
 
 
 def fuer_export(ergebnis, pfad=None):
-    """Angaben einer Zuordnung für den Export (`responsibility[].aemtertabelle`): bei einem Treffer Kennung, Dezernat
-    (mit Bereich), Dienststelle, Name, Ebene, übergeordnete Dienststelle, Fundstelle und Adresse des Plans; sonst nur
-    Status, Methode und – falls ein Plan in Frage kam – sein Stand und der Tag seiner letzten Prüfung."""
+    """Angaben einer Zuordnung für den Export (`responsibility[].aemtertabelle`, `audit_federfuehrung.tsv`), angeglichen
+    an aemter.json (Entscheidung 21.11.2026 (3) (G12), Variante A laut Entscheidung 30.11.2026 (2)): bei einem Treffer
+    Kennung, Dezernat (mit Bereich), Dienststelle, Name, Ebene, Fundstelle und Adresse des Plans; sonst nur Status,
+    Methode und – falls ein Plan in Frage kam – sein Stand und der Tag seiner letzten Prüfung.
+    - Treffer auf eine Untereinheit (aemter.json führt keine): zugeordnet ist ihre Dienststelle, Status
+      NUR_DIENSTSTELLE wie bei einer Kennung, die genauer ist als der Plan (dienststelle_der_untereinheit).
+    - Treffer auf einen Eintrag mit „●“ (OHNE_ZUORDNUNG): nur die Felder von `ohne_zuordnung` in aemter.json
+      (FELDER_OHNE_ZUORDNUNG: Nummer, Name, `label`, Markierung, Fundstelle), ohne Dezernat, Kennung und Ebene.
+    - `uebergeordnet` entfällt immer (auch bei vierstelligen Nummern mit „•“; aus den ersten beiden Ziffern abgeleitet).
+    Bis zum 30.11.2026 standen Untereinheiten, Dezernat und Ebene der Einträge mit „●“ und `uebergeordnet` im Export.
+    Tabelle.zuordnen bleibt unverändert (Treffer im Plan); erst hier wird angeglichen."""
     aus = {"status": ergebnis["status"], "methode": ergebnis["methode"]}
     if ergebnis["stand"]:
         aus["stand"] = ergebnis["stand"]
@@ -312,15 +322,29 @@ def fuer_export(ergebnis, pfad=None):
     if ergebnis["status"] not in ZUGEORDNET or z is None:
         return aus
     t = tabelle(pfad)
+    if z["ebene"] == "untereinheit":
+        z = dienststelle_der_untereinheit(z, pfad)
+        aus["status"] = NUR_DIENSTSTELLE
+    if z["markierung"] == OHNE_ZUORDNUNG:
+        aus.update({"nummer": z["dienststelle"], "name": z["name"], "label": label(z), "markierung": z["markierung"],
+                    "fundstelle": fundstelle(z)})
+        return aus
     dez = t.dezernat(z["gueltig_ab"], z["dezernat"])
-    plan = next(p for p in t.plaene if p.stand == z["gueltig_ab"])
-    ober = plan.nummern.get(z["uebergeordnet"]) if z["uebergeordnet"] else None
     aus.update({"kennung": z["kennung"], "dezernat": z["dezernat"], "dezernat_name": dez["name"],
                 "dienststelle": z["dienststelle"], "name": z["name"], "ebene": z["ebene"], "label": label(z),
                 "dezernat_label": label(dez), "fundstelle": fundstelle(z), "quelle": z["quelle"]})
-    if ober:
-        aus["uebergeordnet"] = {"dienststelle": ober["dienststelle"], "name": ober["name"], "label": label(ober)}
     return aus
+
+
+def dienststelle_der_untereinheit(z, pfad=None):
+    """Dienststelle (Zeile der Tabelle) einer Untereinheit: ihre übergeordnete Nummer im selben Plan, die Ebene
+    „dienststelle“ haben muss (Stand 01.11.2026: bei allen 222 Untereinheiten so); sonst Abbruch statt stiller Fehler."""
+    plan = next(p for p in tabelle(pfad).plaene if p.stand == z["gueltig_ab"])
+    ds = plan.nummern.get(z["uebergeordnet"])
+    if ds is None or ds["ebene"] != "dienststelle":
+        raise ValueError(f"Plan {plan.stand}: Untereinheit {z['dienststelle']} ohne Dienststelle "
+                         f"({z['uebergeordnet']!r})")
+    return ds
 
 
 def zuordnung_federfuehrung(r, datum, pfad=None):

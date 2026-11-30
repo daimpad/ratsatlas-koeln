@@ -711,9 +711,9 @@ def test_feed_nach_vorlage_nicht_nach_drucksache(tmp_path, monkeypatch):
 
 
 def test_themenfeed_ohne_unbekannte_federfuehrung(tmp_path, monkeypatch):
-    """Entscheidung 25.11.2026 (6): Im Themenfeed entfällt „federführend: …“, wo die Federführung unbekannt ist (in den
-    Kölner Daten bei jeder Vorlage); eine bekannte steht da. Die übrigen Feeds (publish.events ohne Schalter) nennen
-    „federführend: unbekannt“ unverändert, bis ein eigener Pull Request sie anpasst."""
+    """Entscheidung 25.11.2026 (2) (6): Im Themenfeed entfällt „federführend: …“, wo die Federführung unbekannt ist (in
+    den Kölner Daten bei jeder Vorlage); eine bekannte steht da. Seit dem 30.11.2026 (2) (Aufgabe #79) gilt das für alle
+    Feeds (publish.events ohne Schalter; Tests in tests/test_pipeline_30_11.py)."""
     from pipeline import publish
     monkeypatch.setattr(config, "THEMENSEITEN_FREIGEGEBEN", ("verkehr",))
     monkeypatch.setitem(config.ZUSATZTHEMEN, "themenseiten", True)
@@ -727,8 +727,7 @@ def test_themenfeed_ohne_unbekannte_federfuehrung(tmp_path, monkeypatch):
     feed = (tmp_path / "dossiers" / "verkehr.xml").read_text(encoding="utf-8")
     assert "<summary>Beschlussvorlage · Stand: in Beratung</summary>" in feed
     assert "unbekannt" not in feed and "federführend: [Testdaten] Amt für Probeverkehr" in feed
-    assert publish.events(ohne)[0]["summary"] == "Beschlussvorlage · federführend: unbekannt · Stand: in Beratung"
-    assert publish.events(ohne, federfuehrung_unbekannt=False)[0]["summary"] == "Beschlussvorlage · Stand: in Beratung"
+    assert publish.events(ohne)[0]["summary"] == "Beschlussvorlage · Stand: in Beratung"
 
 
 def test_was_diese_seite_nicht_zeigt():
