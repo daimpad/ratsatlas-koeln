@@ -50,7 +50,8 @@ jobs:
     # Lokal (24.11.2026, offline, Chromium vorinstalliert, 4 Kerne) brauchte die Folge 436 s, in der Nachprüfung unter
     # Last 509 s, davon gremien.js 245 s; 30 Minuten sind die Untergrenze, das 3,5-Fache von 509 s, mit Reserve für die
     # Installation von Chromium samt Systempaketen und langsamere Läufer. Der zweite Bau mit den Themenseiten kam am
-    # 25.11.2026 hinzu (lokal 22 s, themen.js 46 bis 53 s; der ganze Job lokal 764 s, parallel zu pytest)
+    # 25.11.2026 hinzu (lokal 22 s, themen.js 46 bis 53 s; der ganze Job lokal 764 s, parallel zu pytest); mit allen
+    # zehn Themen (27.11.2026) lokal zweiter Bau 24 s, themen.js 48 s, der ganze Job 787 s (ohne Installation)
     timeout-minutes: 30
     defaults:
       run:
