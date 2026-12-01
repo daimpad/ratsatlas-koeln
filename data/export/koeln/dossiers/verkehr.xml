@@ -3,11 +3,81 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/verkehr</id>
 <title>Ratsatlas Köln – Verkehr und Mobilität</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Verkehr und Mobilität (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/verkehr.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/verkehr-und-mobilitaet/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136125#vorlage</id>
+<title>Neue Vorlage AN/1993/2026: Ergänzungsantrag der CDU-Fraktion zu 8.2. "Verbesserung der Verkehrssicherheit an der Kreuzung Frankfurter Straße und Poststraße</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:gremberghoven#AN/1993/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136103#vorlage</id>
+<title>Neue Vorlage 3459/2026: Beantwortung einer Einwohneranfrage zur Verkehrssituation Hildeboldplatz / Im Klapperhof</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3459/2026"/>
+<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136101#vorlage</id>
+<title>Neue Vorlage AN/1982/2026: Ergänzungsantrag zum Antrag „Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung (AN/1873/2026)“, Ergänzungsantrag B90/Die Grünen</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1982/2026"/>
+<summary>Änderungsantrag BV1 (Grüne) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136081#vorlage</id>
+<title>Neue Vorlage 3443/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung der Bezirksvertretung Porz vom 05.11.2026 (AN/1740/2026) betreffend Parkhaus mit Tiefgarage, Brüsseler Str. Ecke Eupener Str. in 51149 Köln-</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:finkenberg#3443/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136051#vorlage</id>
+<title>Neue Vorlage 3433/2026: Beantwortung einer schriftlichen Anfrage der CDU-Fraktion aus der Sitzung der Bezirksvertretung Innenstadt am 19.07.2026 betreffend "Rechtmäßigkeit der Parkplatzstreichungen in der Kölner Innenstadt" (AN/1430/2026).</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3433/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135964#vorlage</id>
+<title>Neue Vorlage AN/1916/2026: Gemeinsamer Antrag, betr.: Errichtung eines „2-in-1“-Regenbogen-Zebrastreifens im Bezirkszentrum Ehrenfeld – regulärer Fußgängerüberweg mit Regenbogen-Gestaltung auf der Venloer Straße</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1916/2026"/>
+<summary>Gem. Antrag nach § 3 BV4 · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#vorlage</id>
+<title>Neue Vorlage AN/1873/2026: Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung, Antrag B90/Die Grünen</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1873/2026"/>
+<summary>Antrag nach § 3 BV1 (Grüne) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135858#vorlage</id>
+<title>Neue Vorlage 3331/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung des Auschuss für Stadtentwicklung und regionale Zusammenarbeit am 01.10.2026 betr.:"Umsetzung des Mobilitätskonzepts für den Deutzer Hafen und zur Umgestaltung Siegburger Str."</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#3331/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135459#vorlage</id>
+<title>Neue Vorlage 3050/2026: Beantwortung einer mündlichen Anfrage des RM Schwanitz aus der Sitzung am 01.10.2026 betr.Sachstand Außerkraftsetzung der Widmung am Roncalliplatz</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3050/2026"/>
+<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131288#vorlage</id>
+<title>Neue Vorlage 0449/2026: Beantwortung einer schriftlichen Anfrage der CDU-Fraktion betreffend: "Parkplatzsituation Siedlung Chorweiler Nord" (AN/1461/2025)</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-nord#0449/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136085#vorlage</id>
 <title>Neue Vorlage AN/1978/2026: Entfall der Parkplätze auf einer Seite der Hans-Sachs-Straße in Köln-Lindenthal</title>
@@ -72,11 +142,39 @@
 <summary>Mitteilung BV · Stand: offen</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135853#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/1859/2026 Beurteilung des Schienenersatzverkehrs (SEV) – Stadtbahnen 1 und 9</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/1859/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135830#vorlage</id>
 <title>Neue Vorlage 3320/2026: Errichtung einer Querungshilfe auf der Friedrich-Karl-Straße im Abschnitt zw. Amsterdamer Straße und Boltensternstraße im Zusammenhang mit dem Bauvorhaben „Friedrich und Karl“.</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#3320/2026"/>
 <summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135738#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3250/2026 Intensivierung der Schadensbeseitigung im Kölner Straßennetz</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3250/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135727#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/1820/2026 Umsetzung der geplanten Baumpflanzungen nach Maßgabe des Straßenbaumkonzepts</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/1820/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135723#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3240/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Errichtung/Erweiterung der Beleuchtung Hövilandweg, sicherer Fußgängerweg Waldbadviertel, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ostheim#3240/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135714#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -93,6 +191,20 @@
 <summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135465#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3055/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Maßnahmen zur Verkehrsberuhigung in der Marie-Curie-Straße, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3055/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134815#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2646/2026 Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung der Bezirksvertretung am 22.01.2026 (AN/0085/2026) betr. "Auslegung und Bewertung der Verkehrssicherheit von Baumaßnahmen</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#2646/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134366#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – 2424/2026 Baubeschluss für die Instandsetzung des Vingster Rings zwischen Ostheimer Straße und Frankfurter Straße</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -105,6 +217,13 @@
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rath-heumar#2361/2026"/>
 <summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134097#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2213/2026 Beantwortung einer schriftlichen Anfrage der GUT &amp; KLIMA FREUNDE-Fraktion aus der Sitzung des Ausschusses für Stadtenwicklung und regionale Zusammenarbeit vom 23.06.2026 (AN/1130/2026) betreffend Straßenbahn für Neubrück</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2213/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135993#vorlage</id>
@@ -147,13 +266,6 @@
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#AN/1917/2026"/>
 <summary>Anfrage nach § 4 BV4 (SPD) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135964#vorlage</id>
-<title>Neue Vorlage AN/1916/2026: Gemeinsamer Antrag, betr.: Errichtung eines „2-in-1“-Regenbogen-Zebrastreifens im Bezirkszentrum Ehrenfeld – regulärer Fußgängerüberweg mit Regenbogen-Gestaltung auf der Venloer Straße</title>
-<updated>2026-11-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1916/2026"/>
-<summary>Gem. Antrag nach § 3 BV4 · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135963#vorlage</id>
@@ -595,117 +707,5 @@
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:raderthal#1949/2026"/>
 <summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133239#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „ungeändert empfohlen“ – 1713/2026 Planungsbeschluss für den barrierefreien Ausbau der KVB-Haltestelle Neusser Straße/Gürtel einschl. der Buswendeschleife in Höhe des Bezirksrathauses Nippes  Neusser Straße/Gürtel</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#1713/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133227#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „Kenntnis genommen“ – 1701/2026 Aktueller Stand zum E-Scooter-Sharingangebot und geplantes neues Zulassungsverfahren für 2027 der Stadt Köln</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#1701/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132846#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „ungeändert beschlossen“ – 1427/2026 Baubeschluss für die Nachrüstung von taktilen Leitsystemen in den unterirdischen Stadtbahnhaltestellen Heimersdorf, Florastraße, Christophstraße/Mediapark und Rudolfplatz</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1427/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131193#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „ungeändert beschlossen“ – 0391/2026 Beschluss über die Entwurfsplanung sowie Baubeschluss für die Radverbindung Niehler Gürtel zwischen Merheimer Straße und Niehler Kirchweg im GrünZug Nippes</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#0391/2026"/>
-<summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130327#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „abgesetzt für diese Sitzung“ – 3497/2025 Bedarfsfeststellungsbeschluss zur Durchführung einer detail- und variantenreichen Verkehrsuntersuchung auf der Luxemburger Straße, der "Mikrosimulation Luxemburger Straße", und einer Verkehrszählung zur Aktualisierung der Datenbasis</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#3497/2025"/>
-<summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/126884#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „mit Änderungen empfohlen“ – 1217/2025 Baubeschluss für die bauliche Verbreiterung des Radweges ‚Am Leystapel‘, sowie Freigabe von investiven Auszahlungsermächtigungen</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#1217/2025"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135899#vorlage</id>
-<title>Neue Vorlage AN/1891/2026: Änderungsantrag zu TOP 4.5, 1217/2025 – Baubeschluss für die bauliche Verbreiterung des Radweges ‚Am Leystapel‘ (…)</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#AN/1891/2026"/>
-<summary>Gem. Änderungsantrag (Rat) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135890#vorlage</id>
-<title>Neue Vorlage AN/1887/2026: Vorstellung des aktuellen Planungsstands zur Modernisierung des S-Bahnhofs Köln-Longerich in der Bezirksvertretung Nippes</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1887/2026"/>
-<summary>Antrag nach § 3 BV5 (CDU) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135883#vorlage</id>
-<title>Neue Vorlage AN/1883/2026: Auswirkungen der geplanten Neuordnung des S-Bahn-Netzes auf Köln-Longerich und den Stadtbezirk Nippes</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1883/2026"/>
-<summary>Anfrage nach § 4 BV5 (CDU) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135875#vorlage</id>
-<title>Neue Vorlage AN/1877/2026: Sichere provisorische Führung des Fuß- und Radverkehrs an der linksrheinischen Rampe der Mülheimer Brücke</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:riehl#AN/1877/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135872#vorlage</id>
-<title>Neue Vorlage AN/1874/2026: Rechtzeitige Umsetzung der Maßnahmen aus dem Verkehrsgutachten aus dem B-Planverfahren „Südliche Schmiedegasse (neue Gesamtschule Schmiedegasse)“</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:mauenheim#AN/1874/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#vorlage</id>
-<title>Neue Vorlage AN/1873/2026: Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung, Antrag B90/Die Grünen</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1873/2026"/>
-<summary>Antrag nach § 3 BV1 (Grüne) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135869#vorlage</id>
-<title>Neue Vorlage AN/1871/2026: Niehler Damm wird Fahrradstraße bis zur Bremerhavener Straße - Erweiterung des Prüfraums</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1871/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135866#vorlage</id>
-<title>Neue Vorlage AN/1868/2026: Änderungsantrag an AN 1374/2026: E-Scooter sicher und barrierearm als Verkehrsmittel der letzten Meile betreiben</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1868/2026"/>
-<summary>Die Linke. Änderungsantrag nach § 13 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135863#vorlage</id>
-<title>Neue Vorlage AN/1865/2026: Busbahnhof Chorweiler</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1865/2026"/>
-<summary>Antrag nach § 3 BV6 (Grüne) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135854#vorlage</id>
-<title>Neue Vorlage AN/1860/2026: Integriertes Parkraummanagement für Köln-Klettenberg</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:klettenberg#AN/1860/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
 </entry>
 </feed>

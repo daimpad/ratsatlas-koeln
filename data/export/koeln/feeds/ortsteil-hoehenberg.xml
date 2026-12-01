@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-hoehenberg</id>
 <title>Ratsatlas Köln – Höhenberg</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Höhenberg</subtitle>
-<updated>2026-11-26T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-hoehenberg.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136125#vorlage</id>
+<title>Neue Vorlage AN/1993/2026: Ergänzungsantrag der CDU-Fraktion zu 8.2. "Verbesserung der Verkehrssicherheit an der Kreuzung Frankfurter Straße und Poststraße</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg#AN/1993/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135714#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – AN/1818/2026 Markierung eines Gehweges auf dem Günter-Kuxdorf-Weg in Köln-Höhenberg</title>
@@ -700,12 +707,5 @@
 <updated>2025-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg#3094/2025"/>
 <summary>Entscheidung am 2025-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/129720#beratung-2025-11-24-Hauptausschuss</id>
-<title>Hauptausschuss: „Kenntnis genommen“ – 3073/2025 Überwachung des Durchfahrtverbotes über 3,5 Tonnen und Überwachung der Geschwindigkeit auf der BAB A4 - Brückenbauwerk Eifeltor</title>
-<updated>2025-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg#3073/2025"/>
-<summary>Kenntnisnahme (Mitteilung) am 2025-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

@@ -3,11 +3,81 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/kultur</id>
 <title>Ratsatlas Köln – Kultur und Sport</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Kultur und Sport (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/kultur.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/kultur-und-sport/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136127#vorlage</id>
+<title>Neue Vorlage AN/1994/2026: Überplanung des Geländes zwischen Neusser Straße und Bezirkssportanlage Weidenpesch</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1994/2026"/>
+<summary>Änderungsantrag BV5 (SPD) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136019#vorlage</id>
+<title>Neue Vorlage 3416/2026: Auszeichnung der Oper Köln bei den OPER! AWARDS 2027</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3416/2026"/>
+<summary>Mitteilung Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136002#vorlage</id>
+<title>Neue Vorlage 3408/2026: Monatsbericht Sanierung der Bühnen Köln Oktober/November 2026</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3408/2026"/>
+<summary>Mitteilung Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135946#vorlage</id>
+<title>Neue Vorlage 3376/2026: Beantwortung einer mündlichen Anfrage von Frau Helmis-Arend (SPD) aus der Sitzung des Betriebsausschusses Bühnen vom 12.10.2026 betr. Wirtschaftsplan der Bühnen Köln für die Spielzeit 2026/27 (2533/2026)</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3376/2026"/>
+<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135575#vorlage</id>
+<title>Neue Vorlage 3131/2026: Änderung der Betriebssatzung der Stadt Köln für das Wallraf-Richartz-Museum &amp; Fondation Corboud</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3131/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135556#vorlage</id>
+<title>Neue Vorlage 3115/2026: Feststellung des Jahresabschlusses zum 31.12.2022 und des Lageberichtes für das Wirtschaftsjahr 01.01.2022 - 31.12.2022 des Wallraf-Richartz-Museums &amp; Fondation Corboud der Stadt Köln</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3115/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135333#vorlage</id>
+<title>Neue Vorlage 2970/2026: Eigenbetriebsähnliche Einrichtung Veranstaltungszentrum der Stadt Köln - Bewachung Heinrich-Böll-Platz 2027</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2970/2026"/>
+<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135145#vorlage</id>
+<title>Neue Vorlage 2869/2026: Sachstand zum digitalen Ticketing bei den Museen der Stadt Köln</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2869/2026"/>
+<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134935#vorlage</id>
+<title>Neue Vorlage 2712/2026: Eigenbetriebsähnliche Einrichtung Veranstaltungszentrum Stadt Köln - Anpassung der Betriebssatzung</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2712/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134899#vorlage</id>
+<title>Neue Vorlage 2690/2026: Beantwortung einer schriftlichen Anfrage der FDP/KSG-Fraktion in der Sitzung des Sportausschusses am 25.06.2026 betreffend "Sachstand zur Finanzierung der Generalsanierung der Sporthalle Süd in Köln-Zollstock"</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#2690/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136064#vorlage</id>
 <title>Neue Vorlage AN/1965/2026: Kölner Museumsnacht</title>
@@ -121,6 +191,13 @@
 <summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135605#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/1788/2026 Sachstand Sanierungsprojekt „Stadtteilbücherei in Neubrück“</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#AN/1788/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135518#vorlage</id>
 <title>Neue Vorlage 3089/2026: Ergebnisse der europaweiten Markterkundung der Hallen 75-77 in Köln-Kalk</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -135,11 +212,25 @@
 <summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134283#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2372/2026 Sportentwicklungsplanung: Modellprojekt "Innovation durch öffentliche Sportangebote" – Rückblick "Kölle aktiv 2026„</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2372/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134214#vorlage</id>
 <title>Neue Vorlage 2310/2026: Vergabe der Konzeptionsförderung in der Sparte Theater, Haushaltsjahre 2027-2028</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2310/2026"/>
 <summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133453#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/1023/2026 Kalk Tanzt!</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1023/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135953#vorlage</id>
@@ -237,7 +328,7 @@
 <title>Neue Vorlage AN/1788/2026: Sachstand Sanierungsprojekt „Stadtteilbücherei in Neubrück“</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#AN/1788/2026"/>
-<summary>Anfrage nach § 4 BV8 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV8 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135439#vorlage</id>
@@ -307,7 +398,7 @@
 <title>Neue Vorlage AN/1023/2026: Kalk Tanzt!</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1023/2026"/>
-<summary>Anfrage nach § 4 BV8 (AfD) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV8 (AfD) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133056#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -616,96 +707,5 @@
 <updated>2026-11-09T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1783/2026"/>
 <summary>FDP/KSG Anfrage nach § 4 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134609#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „vertagt“ – AN/1407/2026 Erhaltung Kooperationsspielhaus Depot 2 und Carlsgarten: Versprechen halten, politische Beschlüsse umsetzen, rechtsrheinische Kulturstandorte sichern!</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:muelheim#AN/1407/2026"/>
-<summary>Entscheidung am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134283#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 2372/2026 Sportentwicklungsplanung: Modellprojekt "Innovation durch öffentliche Sportangebote" – Rückblick "Kölle aktiv 2026„</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2372/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135447#vorlage</id>
-<title>Neue Vorlage 3039/2026: 1.FC Köln - Eichenkreuz Sportanlage, Sanierung der vorhandenen Sportanlage (Tenne in Kunstrasen, Modernisierung Versickerungsanlage), Verbote Landschaftsplan, Köln Sülz</title>
-<updated>2026-11-06T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:suelz#3039/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135503#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1761/2026 Finanzielle Unterstützung der Nippeser Veedelszöch 2027</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#AN/1761/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135420#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1737/2026 Bürgereingabe nach § 24 GO NRW - Errichtung eines Basketballplatzes in Bilderstöckchen - Az. [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bilderstoeckchen#AN/1737/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135411#beratung-2026-11-05-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – 3019/2026 Einrichtung exklusiver Schwimmzeiten für Frauen im Chorweilerbad</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#3019/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135301#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/1679/2026 Überplanung des Geländes zwischen Neusser Straße und Bezirkssportanlage Weidenpesch</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1679/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135297#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/1675/2026 Planungsstand Bezirkssportanlage Weidenpesch</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1675/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135285#beratung-2026-11-05-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „ungeändert beschlossen“ – AN/1669/2026 Transparenz über Sanierungsmaßnahmen an Sportplätzen im Stadtbezirk Chorweiler schaffen und kurzfristige Lösungen zur Sicherung des Spiel- und Trainingsbetriebs ermöglichen</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#AN/1669/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135283#beratung-2026-11-05-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „geändert beschlossen“ – AN/1667/2026 Instandsetzung des Sportplatzes in Roggendorf/Thenhoven und Sicherstellung der langfristigen Bespielbarkeit des Naturrasenplatzes</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:roggendorf-thenhoven#AN/1667/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135256#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/1660/2026 Flutlichtanlage, ökologische Aufwertung und andere Maßnahmen auf der Bezirkssportanlage Weidenpesch</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1660/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135204#beratung-2026-11-05-Stadtarbeitsgemeinschaft%20Queerpolitik</id>
-<title>Stadtarbeitsgemeinschaft Queerpolitik: „Kenntnis genommen“ – 2908/2026 Bericht der Behindertenbeauftragten der Stadt Köln 04/2026</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2908/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135153#beratung-2026-11-05-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „geändert beschlossen“ – AN/1627/2026 Sanierung und nachhaltige Pflege des Naturrasen-Fußballplatzes in Roggendorf/Thenhoven</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:roggendorf-thenhoven#AN/1627/2026"/>
-<summary>Entscheidung am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

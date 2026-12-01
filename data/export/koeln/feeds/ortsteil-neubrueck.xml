@@ -9,6 +9,27 @@
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135605#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/1788/2026 Sachstand Sanierungsprojekt „Stadtteilbücherei in Neubrück“</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#AN/1788/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135077#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2814/2026 Schulstraßen am Standort Kapitelstraße und Andreas-Hermes-Straße</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2814/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134097#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2213/2026 Beantwortung einer schriftlichen Anfrage der GUT &amp; KLIMA FREUNDE-Fraktion aus der Sitzung des Ausschusses für Stadtenwicklung und regionale Zusammenarbeit vom 23.06.2026 (AN/1130/2026) betreffend Straßenbahn für Neubrück</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2213/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133998#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „vertagt“ – 2129/2026 252. Änderung des Flächennutzungsplanes (FNP) im Stadtbezirk 8, in Köln-Rath/Heumar, -Neubrück, -Brück und -Merheim - Arbeitstitel: Siedlungs- und Freiraumentwicklung am Rather See</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -48,7 +69,7 @@
 <title>Neue Vorlage AN/1788/2026: Sachstand Sanierungsprojekt „Stadtteilbücherei in Neubrück“</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#AN/1788/2026"/>
-<summary>Anfrage nach § 4 BV8 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV8 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133998#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -83,7 +104,7 @@
 <title>Neue Vorlage 2814/2026: Schulstraßen am Standort Kapitelstraße und Andreas-Hermes-Straße</title>
 <updated>2026-10-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2814/2026"/>
-<summary>Mitteilung BV · Stand: offen</summary>
+<summary>Mitteilung BV · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132872#vorlage</id>
@@ -685,27 +706,6 @@
 <title>Neue Vorlage 0559/2024: Projektanträge im Rahmen des sechsten Antragsdurchlaufs des Verfügungsfonds für das Soziale-Stadt-Gebiet „Ostheim und Neubrück“</title>
 <updated>2024-02-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#0559/2024"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/117050#beratung-2023-09-21-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – 2786/2023 Projektanträge im Rahmen des fünften Antragsdurchlaufs des Verfügungsfonds für das Soziale-Stadt-Gebiet „Ostheim und Neubrück“</title>
-<updated>2023-09-21T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2786/2023"/>
-<summary>Entscheidung am 2023-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/116967#beratung-2023-09-21-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2732/2023 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Spielplatz "Kletterpark Ludwig", Köln-Neubrück, Aktenzeichen: [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2023-09-21T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2732/2023"/>
-<summary>Kenntnisnahme (Mitteilung) am 2023-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/117050#vorlage</id>
-<title>Neue Vorlage 2786/2023: Projektanträge im Rahmen des fünften Antragsdurchlaufs des Verfügungsfonds für das Soziale-Stadt-Gebiet „Ostheim und Neubrück“</title>
-<updated>2023-09-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2786/2023"/>
 <summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
 </entry>
 </feed>

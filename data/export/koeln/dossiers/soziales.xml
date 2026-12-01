@@ -3,17 +3,52 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136107#vorlage</id>
+<title>Neue Vorlage AN/1984/2026: Mobiler Drogenkonsumraum in Köln-Mülheim</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:muelheim#AN/1984/2026"/>
+<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136078#vorlage</id>
+<title>Neue Vorlage AN/1976/2026: Hitzeschutz in städtischen Einrichtungen – Klimatisierung vorbereiten und Fördermöglichkeiten konsequent nutzen</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1976/2026"/>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136071#vorlage</id>
+<title>Neue Vorlage AN/1969/2026: Bekämpfung von Sozialleistungsmissbrauch in Köln – Kontrollpraxis und Hand-lungsmöglichkeiten nach dem Vorbild anderer Kommunen</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1969/2026"/>
+<summary>CDU Anfrage nach § 4 · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136068#vorlage</id>
 <title>Neue Vorlage AN/1966/2026: Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
 <summary>Anfrage nach § 4 BV6 (CDU) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136052#vorlage</id>
+<title>Neue Vorlage AN/1955/2026: Alle wollen wohnen: Wohnen ist ein Menschenrecht</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1955/2026"/>
+<summary>Die Linke. Antrag nach § 3 · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 2343/2026 Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136007#vorlage</id>
@@ -63,6 +98,13 @@
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#2895/2026"/>
 <summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135047#beratung-2026-11-26-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
@@ -188,7 +230,7 @@
 <title>Neue Vorlage 2343/2026: Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
 <updated>2026-11-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135803#vorlage</id>
@@ -665,47 +707,5 @@
 <updated>2026-11-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2925/2026"/>
 <summary>Antrag / Anfrage am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135204#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2908/2026 Bericht der Behindertenbeauftragten der Stadt Köln 04/2026</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2908/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135102#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2830/2026 Beantwortung der Anfrage AN/1616/2026 der AfD-Fraktion bezüglich der kommunalen Daseinsvorsorge zur Barrierefreiheit in öffentlichen Gebäuden</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2830/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134501#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2501/2026 Barrierefreiheit sichtbar machen: Stadt Köln und Rausgegangen bringen gemeinsam entwickelte Lösung in die Anwendung</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2501/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134367#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „vertagt“ – 2425/2026 Inklusionsbericht der Stadt Köln 2024/2025</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2425/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134221#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2317/2026 Neue Belegungsvereinbarung für geförderte Wohnungen in Köln ab dem 01. Januar 2027</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2317/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134143#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2248/2026 Ergebnisse des Pilotprojektes Insges*AMT - Inklusive Servicegestaltung im Amt</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2248/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

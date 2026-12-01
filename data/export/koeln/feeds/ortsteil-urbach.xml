@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-urbach</id>
 <title>Ratsatlas Köln – Urbach</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Urbach</subtitle>
-<updated>2026-11-26T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-urbach.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:urbach"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136125#vorlage</id>
+<title>Neue Vorlage AN/1993/2026: Ergänzungsantrag der CDU-Fraktion zu 8.2. "Verbesserung der Verkehrssicherheit an der Kreuzung Frankfurter Straße und Poststraße</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:urbach#AN/1993/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134366#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – 2424/2026 Baubeschluss für die Instandsetzung des Vingster Rings zwischen Ostheimer Straße und Frankfurter Straße</title>
@@ -700,12 +707,5 @@
 <updated>2024-06-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:urbach#AN/0913/2024"/>
 <summary>Antrag / Anfrage am 2024-06-20; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/119197#beratung-2024-06-20-Sportausschuss</id>
-<title>Sportausschuss: „Kenntnis genommen“ – 0059/2024 Beantwortung einer mündlichen Anfrage der SPD-Fraktion aus der Sitzung des Sportausschusses am 28. September 2023 zum Sportunterricht an der katholischen Grundschule Kupfergasse 31 in Porz-Urbach</title>
-<updated>2024-06-20T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:urbach#0059/2024"/>
-<summary>Kenntnisnahme (Mitteilung) am 2024-06-20; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

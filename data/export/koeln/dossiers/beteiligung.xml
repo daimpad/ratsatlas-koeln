@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/beteiligung</id>
 <title>Ratsatlas Köln – Beteiligung, Integration und Internationales</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Beteiligung, Integration und Internationales (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/beteiligung.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/beteiligung-integration-und-internationales/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#vorlage</id>
+<title>Neue Vorlage 3464/2026: Beantwortung einer Einwohneranfrage zur Markierung einer Sperrfläche am Severinswall Ecke Chlodwigplatz</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3464/2026"/>
+<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136103#vorlage</id>
+<title>Neue Vorlage 3459/2026: Beantwortung einer Einwohneranfrage zur Verkehrssituation Hildeboldplatz / Im Klapperhof</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3459/2026"/>
+<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136074#vorlage</id>
 <title>Neue Vorlage AN/1972/2026: Umsetzung der Istanbul-Konvention und der Europäischen Gleichstellungscharta im Stadtbezirk Chorweiler</title>
@@ -30,11 +44,53 @@
 <summary>Beantwortung e. Einwohneranfrage (BV) · Stand: offen</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135991#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „vertagt“ – AN/1927/2026 Anfrage eines Mitglieds der Stadtarbeitsgemeinschaft Queerpolitik betreffend "Städtepartnerschaft Istanbul-Köln und die aktuell massiven queerfeindlichen Maßnahmen (“Meine Familie ist sicher“) der türkischen Regierung (AN/1927/2026)</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1927/2026"/>
+<summary>Antrag / Anfrage am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135949#vorlage</id>
 <title>Neue Vorlage 3378/2026: Orange Days 2026</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3378/2026"/>
 <summary>Mitteilung Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135820#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „Kenntnis genommen“ – 3314/2026 Mitteilung offener Bürgereingaben nach § 24 GO NRW für den Ausschuss</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3314/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135778#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 3283/2026 Bürgereingaben nach §24 GO NRW - Verwahrlosung im öffentlichen Raum durch illegale Graffiti/Schmierereien/Verschmutzungen an Fassaden und Stromkästen, Aktenzeichen [Hausnummer ausgelassen]/2026 und [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3283/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135775#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 3280/2026 Bürgereingaben nach §24 GO NRW - Sensibilisierung für Sauberkeit im öffentlichen Raum, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]; Nachhaltige Verbesserung der Stadtsauberkeit - Konzeptvorschlag: "Pack´s ein - Nix lijje losse!", Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3280/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135416#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „Kenntnis genommen“ – 3021/2026 Beantwortung der Anfrage gem. § 4 der Geschäftsordnung des Rates der Fraktion Freie Demokraten (FDP)/ Kölner Stadt Gesellschaft (KSG) zu den Bearbeitungszeiten bei Arbeitsvisa und Aufenthaltstiteln im Ausländeramt</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3021/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135264#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 2947/2026 Bürgereingabe nach § 24 GO NRW - Antrag auf Erlass eines Verbots von privatem Feuerwerk, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2947/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135185#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
@@ -44,18 +100,39 @@
 <summary>Vorberatung (Fachausschuss) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135148#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „vertagt“ – AN/1624/2026 Bürgerbeteiligungsportal nutzerfreundlicher gestalten und niedrigschwellige Beteiligung ermöglichen</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1624/2026"/>
+<summary>Antrag / Anfrage am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 2343/2026 Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132166#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „Kenntnis genommen“ – 1016/2026 Verpflichtendes Antidiskriminierungstraining in bürgernahen Bereichen</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1016/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135264#vorlage</id>
 <title>Neue Vorlage 2947/2026: Bürgereingabe nach § 24 GO NRW - Antrag auf Erlass eines Verbots von privatem Feuerwerk, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2947/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132166#vorlage</id>
 <title>Neue Vorlage 1016/2026: Verpflichtendes Antidiskriminierungstraining in bürgernahen Bereichen</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1016/2026"/>
-<summary>Mitteilung Ausschuss · Stand: offen</summary>
+<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136004#vorlage</id>
@@ -86,11 +163,25 @@
 <summary>Mitteilung BV · Stand: offen</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135723#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3240/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Errichtung/Erweiterung der Beleuchtung Hövilandweg, sicherer Fußgängerweg Waldbadviertel, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ostheim#3240/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#beratung-2026-11-26-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
 <title>Ausschuss für Chancengerechtigkeit und Integration: „ungeändert empfohlen“ – AN/1812/2026 Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
 <summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135465#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3055/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Maßnahmen zur Verkehrsberuhigung in der Marie-Curie-Straße, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3055/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135275#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -121,6 +212,13 @@
 <summary>Vorberatung (Fachausschuss) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135116#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „vertagt“ – 2842/2026 Anhörung der Bezirksvertretung 8 (Kalk) zu den Ergebnissen der frühzeitigen Öffentlichkeitsbeteiligung und Beschluss über die Vorgaben zur Ausarbeitung des Bebauungsplan-Entwurfs</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -139,7 +237,7 @@
 <title>Neue Vorlage AN/1927/2026: Anfrage eines Mitglieds der Stadtarbeitsgemeinschaft Queerpolitik betreffend "Städtepartnerschaft Istanbul-Köln und die aktuell massiven queerfeindlichen Maßnahmen (“Meine Familie ist sicher“) der türkischen Regierung (AN/1927/2026)</title>
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1927/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+<summary>Anfrage nach § 4 der GeschO des Rates · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135989#vorlage</id>
@@ -244,28 +342,28 @@
 <title>Neue Vorlage 2343/2026: Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
 <updated>2026-11-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135820#vorlage</id>
 <title>Neue Vorlage 3314/2026: Mitteilung offener Bürgereingaben nach § 24 GO NRW für den Ausschuss</title>
 <updated>2026-11-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3314/2026"/>
-<summary>Mitteilung Ausschuss · Stand: offen</summary>
+<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135778#vorlage</id>
 <title>Neue Vorlage 3283/2026: Bürgereingaben nach §24 GO NRW - Verwahrlosung im öffentlichen Raum durch illegale Graffiti/Schmierereien/Verschmutzungen an Fassaden und Stromkästen, Aktenzeichen [Hausnummer ausgelassen]/2026 und [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-11-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3283/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135775#vorlage</id>
 <title>Neue Vorlage 3280/2026: Bürgereingaben nach §24 GO NRW - Sensibilisierung für Sauberkeit im öffentlichen Raum, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]; Nachhaltige Verbesserung der Stadtsauberkeit - Konzeptvorschlag: "Pack´s ein - Nix lijje losse!", Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-11-18T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3280/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135718#vorlage</id>
@@ -293,7 +391,7 @@
 <title>Neue Vorlage AN/1624/2026: Bürgerbeteiligungsportal nutzerfreundlicher gestalten und niedrigschwellige Beteiligung ermöglichen</title>
 <updated>2026-11-18T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1624/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
@@ -552,7 +650,7 @@
 <title>Neue Vorlage 3240/2026: Mitteilung zur Bürgereingabe nach § 24 GO NRW - Errichtung/Erweiterung der Beleuchtung Hövilandweg, sicherer Fußgängerweg Waldbadviertel, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ostheim#3240/2026"/>
-<summary>Mitteilung BV · Stand: offen</summary>
+<summary>Mitteilung BV · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135590#beratung-2026-11-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
@@ -609,103 +707,5 @@
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#3000/2026"/>
 <summary>Entscheidung am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135292#beratung-2026-11-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2964/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Parkplatzsituation Am Tannenhof und Eibenweg, Köln-Rodenkirchen“, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2964/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135124#beratung-2026-11-16-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „Kenntnis genommen“ – 2850/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Begrünung der Subbelrather Straße, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-nord#2850/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134866#beratung-2026-11-16-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – 2671/2026 Einwohneranfrage gem. § 39 Geschäftsordnung, betr.: Ausbleibende Umsetzung des Beschlusses vom 16.05.2022 zur Sicherung bestehender Fahrradfreifläche am Simarplatz</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neuehrenfeld#2671/2026"/>
-<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134494#vorlage</id>
-<title>Neue Vorlage 2498/2026: Bürgereingabe nach § 24 GO - Parksituation im Ortskern Rodenkirchen, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2498/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134494#beratung-2026-11-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „vertagt“ – 2498/2026 Bürgereingabe nach § 24 GO - Parksituation im Ortskern Rodenkirchen, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2498/2026"/>
-<summary>Entscheidung am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134131#beratung-2026-11-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2238/2026 Beantwortung der Einwohneranfrage - Forstbotanischer Garten -  vom 20.07.2026</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#2238/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133980#beratung-2026-11-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „zur weiteren Bearbeitung in die Verwaltung überwiesen“ – 2112/2026 Einwohnerfrage - Finkens Garten</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#2112/2026"/>
-<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135569#vorlage</id>
-<title>Neue Vorlage 3126/2026: Beantwortung der Anfrage der CDU-Fraktion im Rat der Stadt Köln aus der Sitzung des Ausschusses für Chancengerechtigkeit und Integration vom 15.09.2026 betreffend die Mehrsprachigkeit bei Ämtern</title>
-<updated>2026-11-13T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3126/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135673#vorlage</id>
-<title>Neue Vorlage AN/1806/2026: Entwicklung und Nutzung der Ehrenamtskarte und der Jubiläums-Ehrenamtskarte in Köln</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1806/2026"/>
-<summary>SPD Anfrage nach § 4 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135668#vorlage</id>
-<title>Neue Vorlage AN/1804/2026: Kultursensible Senior*innenarbeit</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1804/2026"/>
-<summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135383#vorlage</id>
-<title>Neue Vorlage 3000/2026: Bürgereingabe nach § 24 GO NRW – „Versetzung der Sitzbank an der Kreuzung Weißer Straße/Hammerschmidtstraße“, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#3000/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134823#vorlage</id>
-<title>Neue Vorlage 2651/2026: Bericht zur Untersuchung der Unterstützungsangebote der Zentralen Ausländerbehörde Coesfeld und deren Behandlung durch das Ausländeramt der Stadt Köln</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2651/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135654#vorlage</id>
-<title>Neue Vorlage AN/1802/2026: Anfrage zum Thema Wohnungssituation und Geflüchtete in Köln</title>
-<updated>2026-11-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1802/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135653#vorlage</id>
-<title>Neue Vorlage AN/1801/2026: Anfrage zum Thema geförderte Träger und vorgelegte Nachweise im Rahmen der Förderrichtlinie "Förderung der Migrantischen Organisationen in Köln"</title>
-<updated>2026-11-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1801/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
 </entry>
 </feed>

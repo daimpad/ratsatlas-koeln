@@ -3,17 +3,73 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/bauen</id>
 <title>Ratsatlas Köln – Bauen und Stadtentwicklung</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Bauen und Stadtentwicklung (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/bauen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/bauen-und-stadtentwicklung/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136109#vorlage</id>
+<title>Neue Vorlage AN/1986/2026: Änderungsantrag CDU, SPD, Grüne/Volt "Integriertes Stadtentwicklungskonzept Porz-Mitte Empfehlungen des Beirates Porz Mitte vom 08.10.2026,</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#AN/1986/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136002#vorlage</id>
+<title>Neue Vorlage 3408/2026: Monatsbericht Sanierung der Bühnen Köln Oktober/November 2026</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3408/2026"/>
+<summary>Mitteilung Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135893#vorlage</id>
+<title>Neue Vorlage AN/1889/2026: Leerstand des Hauses Niehler Straße 301 beenden</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1889/2026"/>
+<summary>Antrag nach § 3 BV5 (SPD) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134899#vorlage</id>
+<title>Neue Vorlage 2690/2026: Beantwortung einer schriftlichen Anfrage der FDP/KSG-Fraktion in der Sitzung des Sportausschusses am 25.06.2026 betreffend "Sachstand zur Finanzierung der Generalsanierung der Sporthalle Süd in Köln-Zollstock"</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#2690/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133281#vorlage</id>
+<title>Neue Vorlage AN/0928/2026: Quartiersentwicklung Kalk Süd ohne Städtebauförderung und ISEK?</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#AN/0928/2026"/>
+<summary>Anfrage nach § 4 BV8 (Linke) · Stand: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136084#vorlage</id>
 <title>Neue Vorlage AN/1977/2026: Mögliche Wohnbebauung an der Ignystraße in Köln-Weiden</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiden#AN/1977/2026"/>
 <summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136077#vorlage</id>
+<title>Neue Vorlage AN/1975/2026: Anpassung der Leitlinien zum Bau-Turbo</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136070#vorlage</id>
+<title>Neue Vorlage AN/1968/2026: Übertragung einer Aufgabe an das Rechnungsprüfungsamt nach § 104 Abs. 3 GO NRW: Prüfung von wesentlichen Kostensteigerungen bei Bauvorhaben</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1968/2026"/>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136052#vorlage</id>
+<title>Neue Vorlage AN/1955/2026: Alle wollen wohnen: Wohnen ist ein Menschenrecht</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1955/2026"/>
+<summary>Die Linke. Antrag nach § 3 · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135900#vorlage</id>
@@ -35,6 +91,13 @@
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2684/2026"/>
 <summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
+<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 2343/2026 Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
+<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135196#vorlage</id>
@@ -191,13 +254,6 @@
 <summary>Vorberatung (Fachausschuss) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135893#vorlage</id>
-<title>Neue Vorlage AN/1889/2026: Leerstand des Hauses Niehler Straße 301 beenden</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1889/2026"/>
-<summary>Antrag nach § 3 BV5 (SPD) · Stand: offen</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135872#vorlage</id>
 <title>Neue Vorlage AN/1874/2026: Rechtzeitige Umsetzung der Maßnahmen aus dem Verkehrsgutachten aus dem B-Planverfahren „Südliche Schmiedegasse (neue Gesamtschule Schmiedegasse)“</title>
 <updated>2026-11-23T00:00:00Z</updated>
@@ -300,7 +356,7 @@
 <title>Neue Vorlage 2343/2026: Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
 <updated>2026-11-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135815#vorlage</id>
@@ -651,61 +707,5 @@
 <updated>2026-11-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1623/2026"/>
 <summary>Vorberatung (Fachausschuss) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#vorlage</id>
-<title>Neue Vorlage 1430/2026: Einrichtungs- und Mittelfreigabebeschluss des Neubaus mit einer Dreifachsporthalle und entsprechende Freigabe von investiven Auszahlungsermächtigungen für die Städtische Realschule Köln-Deutz, Im Hasental 41, 50679 Köln</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#1430/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135445#vorlage</id>
-<title>Neue Vorlage 3037/2026: Beantwortung der Anfrage der Fraktion Die Linke, betr. neuen Bebauungspläne ohne Dachbegrünung</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#3037/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135444#vorlage</id>
-<title>Neue Vorlage 3036/2026: Beantwortung der Anfrage der Fraktion Die Linke, betr. Dachbegrünung bei neuen Bebauungsplänen</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#3036/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135286#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 2960/2026 Wohnungsbau-Turbo: Einschätzung zur Zustimmungsfähigkeit des Vorhabens Piccoloministr. 371, Köln-Mülheim, Holweide</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:muelheim#2960/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133833#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „ungeändert empfohlen“ – 1980/2026 Neubekanntmachung des Flächennutzungsplanes der Stadt Köln</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1980/2026"/>
-<summary>Anhörung (BV) am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133831#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „ungeändert empfohlen“ – 1978/2026 Integriertes Klimaanpassungskonzept IKA Köln inklusive Maßnahmenpakete Klimawandelanpassung</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1978/2026"/>
-<summary>Anhörung (BV) am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135412#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „Kenntnis genommen“ – 3020/2026 Beantwortung des Antrags AN/1414/2026 „Sicherung der Teilhabe durch barrierefreien Wohnraum – Strategien zur Bewältigung des demografischen Wandels im Stadtbezirk Nippes“  von Bündnis 90/DIE GRÜNEN aus der Bezirksvertretung Nippes vom 13.09.2026</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3020/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135348#beratung-2026-11-05-Bezirksvertretung%206%20%28Chorweiler%29</id>
-<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – AN/1710/2026 Gemeinsame Anfrage zum Baugebiet Kreuzfeld</title>
-<updated>2026-11-05T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#AN/1710/2026"/>
-<summary>Antrag / Anfrage am 2026-11-05; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

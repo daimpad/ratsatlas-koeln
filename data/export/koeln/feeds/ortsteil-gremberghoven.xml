@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-gremberghoven</id>
 <title>Ratsatlas Köln – Gremberghoven</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Gremberghoven</subtitle>
-<updated>2026-11-26T00:00:00Z</updated>
+<updated>2026-12-01T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-gremberghoven.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:gremberghoven"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136125#vorlage</id>
+<title>Neue Vorlage AN/1993/2026: Ergänzungsantrag der CDU-Fraktion zu 8.2. "Verbesserung der Verkehrssicherheit an der Kreuzung Frankfurter Straße und Poststraße</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:gremberghoven#AN/1993/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135095#beratung-2026-11-26-Ausschuss%20f%C3%BCr%20Wirtschaft%20und%20Digitalisierung</id>
 <title>Ausschuss für Wirtschaft und Digitalisierung: „vertagt“ – 2823/2026 Beschluss über Stellungnahmen sowie Satzungsbeschluss des Bebauungsplanentwurfs [vorhabenbezogener Bebauungsplan] Nummer 7542/02, Arbeitstitel: Maarhäuser Weg/Hansestraße in Köln-Porz-Eil</title>
@@ -700,12 +707,5 @@
 <updated>2024-01-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:gremberghoven#AN/0140/2024"/>
 <summary>Anfrage nach § 4 der GeschO des Rates · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/119502#vorlage</id>
-<title>Neue Vorlage AN/0098/2024: Antrag der Fraktionen CDU und Bündnis 90/Die Grünen "Ausbau der Frankfurter Straße einschließlich ÖPNV"</title>
-<updated>2024-01-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:gremberghoven#AN/0098/2024"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: entschieden</summary>
 </entry>
 </feed>
