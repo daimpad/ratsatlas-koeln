@@ -235,7 +235,7 @@ THEMA = Thema(
     nach_bezirk=frozenset({"weitere"}),
     # Stränge ab 15 Vorlagen eingeklappt (Durchsicht vom 25.11.2026: mit echten Daten sonst rund 120.000 px Seite bis
     # „Begriffe“ und „Quellen und Methode“); „weitere“ steht ohnehin nach Stadtbezirk eingeklappt
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"bus_bahn", "rad_fuss", "parken", "tempo", "strassen", "weitere"}),
     punkt_straenge=("bus_bahn", "rad_fuss", "parken", "tempo", "strassen", "weitere"),
     # Punkte nur mit Beratung in Rat, Hauptausschuss oder Mobilitätsausschuss (Antwort 2 A zum Plan, 25.11.2026)

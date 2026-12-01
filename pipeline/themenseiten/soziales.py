@@ -143,7 +143,7 @@ THEMA = Thema(
     tor_hoechstens=3,
     tor_gremien=Auswahl(gruppe="ausschuss"),
     nach_bezirk=frozenset({"weitere"}),
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"wohnen", "unterbringung", "gesundheit", "senioren", "armut", "weitere"}),
     punkt_straenge=("wohnen", "unterbringung", "gesundheit", "senioren", "armut", "weitere"),
     punkt_gremien=(RAT, HAUPT, SOZIALAUSSCHUSS),

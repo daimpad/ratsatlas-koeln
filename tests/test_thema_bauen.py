@@ -326,7 +326,7 @@ def test_beschreibung():
     assert [k for k, _ in dossier.bahnen(T)] == ["bv", dossier.TOR, "fach", "rat"]
     assert dict(dossier.bahnen(T))[dossier.TOR] == "Fach­ausschüsse"
     assert T.punkt_gremien == (verkehr.RAT, verkehr.HAUPT, bauen.BAU, bauen.STEA)
-    assert T.einklappen_ab == 15 and T.nach_bezirk == {"weitere"} and T.folgevorlagen
+    assert T.einklappen_ab == 8 and T.nach_bezirk == {"weitere"} and T.folgevorlagen
     assert sum(T.stichprobe_je_strang.values()) + T.stichprobe_folge + T.stichprobe_ohne == 20
     assert T.stichprobe_folge == 2 and T.stichprobe_ohne == 4
     assert T.kandidat.search("Wohnen am Probeweg") and not T.kandidat.search("Radweg am Probeplatz")

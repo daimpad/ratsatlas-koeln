@@ -1370,7 +1370,7 @@ def test_themenfeed_ohne_ereignisse_nach_dem_datenstand(tmp_path, monkeypatch):
 def test_lange_straenge_eingeklappt():
     """Stränge mit mindestens Thema.einklappen_ab Vorlagen stehen eingeklappt (Durchsicht vom 25.11.2026: mit echten Daten
     sonst über 100.000 px Seite); kürzere offen."""
-    assert T.einklappen_ab == 15
+    assert T.einklappen_ab == 8
     ps = {f"p{i}": vorlage(f"{i}/2026", f"Radweg an der Probestraße {i}", stationen=[station(*BV, "2026-04-01")])
           for i in range(1, 16)}
     ps["b"] = vorlage("99/2026", "Bewohnerparken in Probestadt", stationen=[station(*BV, "2026-04-01")])
@@ -1616,3 +1616,15 @@ def test_pruefbogen_mit_mehreren_fachausschuessen(tmp_path):
     assert a["[Testdaten] Bericht zur Probeplanung"][6] == "Beratung im [Testdaten] Ausschuss 1"
     assert a["[Testdaten] Haushaltsplan: Teilplan Probe"][5] == "nicht zugeordnet (Gegenprobe)"
     assert bogen == []   # ohne eindeutigen zweiten Ausschuss: weder zugeordnet noch Gegenprobe
+
+
+def test_einklappen_ab_acht_in_allen_themen():
+    """Entscheidung 01.12.2026 (1): Stränge mit 8 und mehr Vorlagen stehen in allen zehn Themen eingeklappt, mit 7 offen."""
+    from pipeline.themenseiten import ALLE
+    assert len(ALLE) == 10 and all(t.einklappen_ab == 8 for t in ALLE)
+    for n, zu in ((7, False), (8, True)):
+        ps = {f"p{i}": vorlage(f"{i}/2026", f"Radweg an der Probestraße {i}", stationen=[station(*BV, "2026-04-01")])
+              for i in range(1, n + 1)}
+        d = dossier.daten(T, ps, {k: "ortsteil:probestadt" for k in ps}, gremien_daten(), {}, [{"start": "2025-11-01"}])
+        je = {s["key"]: s for s in d["straenge"]}
+        assert len(je["rad_fuss"]["vorlagen"]) == n and je["rad_fuss"]["eingeklappt"] is zu
