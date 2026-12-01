@@ -171,7 +171,7 @@ THEMA = Thema(
     tor_hoechstens=3,
     tor_gremien=Auswahl(gruppe="ausschuss"),
     nach_bezirk=frozenset({"weitere"}),
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"haushalt", "abgaben", "unternehmen", "digital", "wirtschaft", "weitere"}),
     punkt_straenge=("haushalt", "abgaben", "unternehmen", "digital", "wirtschaft", "weitere"),
     # Punkte nur mit Beratung in Rat, Hauptausschuss oder im Ausschuss für Wirtschaft und Digitalisierung (nicht im

@@ -171,7 +171,7 @@ def test_freigabe_und_beschreibung():
         "Eine Stichprobe von 20 Vorlagen wurde am 27.11.2026 geprüft (Vorschlag einer KI, im Gespräch von Hand "
         "bestätigt: 14 passend, 1 teilweise, 1 nicht beurteilbar; in der Gegenprobe fehlte keine von 4); die Regeln "
         "blieben unverändert.")
-    assert T.tor_hoechstens == 3 and T.einklappen_ab == 15 and T.nach_bezirk == {"weitere"}
+    assert T.tor_hoechstens == 3 and T.einklappen_ab == 8 and T.nach_bezirk == {"weitere"}
     assert [r.strang for r in T.regeln if r.gremium_tor] == ["weitere"]
     da = set(ebenen.QUELLEN) | set(kontext.PUNKTE)
     assert all(k in da for art, k, _ in T.karten_links if art == "ebene") and ("ebene", "kitas", "Kitas") in T.karten_links

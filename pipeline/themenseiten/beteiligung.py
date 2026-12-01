@@ -147,7 +147,7 @@ THEMA = Thema(
     tor_gremien=Auswahl(gruppe="ausschuss"),
     # Eingaben betreffen oft einen Ort: nach Stadtbezirk wie „weitere“
     nach_bezirk=frozenset({"anregungen", "weitere"}),
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"anregungen", "beteiligung", "gleichstellung", "integration", "international",
                                "weitere"}),
     # Eingaben und Einwohnerfragen sind nie ein Punkt (dossier.punkt_art), auch nicht im Strang der Anregungen; dort

@@ -181,7 +181,7 @@ THEMA = Thema(
     tor_hoechstens=3,
     tor_gremien=Auswahl(gruppe="ausschuss"),
     nach_bezirk=frozenset({"weitere"}),
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"schulbau", "schulplaetze", "ganztag", "schulalltag", "weiterbildung", "weitere"}),
     punkt_straenge=("schulbau", "schulplaetze", "ganztag", "schulalltag", "weiterbildung", "weitere"),
     punkt_gremien=(RAT, HAUPT, SCHULAUSSCHUSS),

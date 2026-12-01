@@ -147,7 +147,7 @@ THEMA = Thema(
     tor_hoechstens=3,
     tor_gremien=Auswahl(gruppe="ausschuss"),
     nach_bezirk=frozenset({"weitere"}),
-    einklappen_ab=15,
+    einklappen_ab=8,
     leer_ausblenden=frozenset({"museen", "buehnen", "kunst", "bibliotheken", "sport", "weitere"}),
     punkt_straenge=("museen", "buehnen", "kunst", "bibliotheken", "sport", "weitere"),
     # Punkte nur mit Beratung in Rat, Hauptausschuss oder einem der beiden Fachausschüsse
