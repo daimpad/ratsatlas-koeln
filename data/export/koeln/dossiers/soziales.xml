@@ -3,17 +3,59 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-02T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
+<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-02T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136107#vorlage</id>
 <title>Neue Vorlage AN/1984/2026: Mobiler Drogenkonsumraum in Köln-Mülheim</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:muelheim#AN/1984/2026"/>
 <summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135867#beratung-2026-12-01-Jugendhilfeausschuss</id>
+<title>Jugendhilfeausschuss: „vertagt“ – AN/1869/2026 Personalsituation und Auslastung der Mitarbeitenden im Allgemeinen Sozialen Dienst (ASD) sowie im Gefährdungsmeldungs-Sofort-Dienst (GSD)</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1869/2026"/>
+<summary>Entscheidung am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135406#beratung-2026-12-01-Jugendhilfeausschuss</id>
+<title>Jugendhilfeausschuss: „Kenntnis genommen“ – 3016/2026 Beantwortung einer Anfrage im Ausschuss Chancengerechtigkeit und Integration des Mitglieds Sati Arikpinar zum Thema Passbeschaffung bei jungen Geflüchteten aus Afghanistan (AN/1360/2026)</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3016/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-01-Jugendhilfeausschuss</id>
+<title>Jugendhilfeausschuss: „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134133#beratung-2026-12-01-Jugendhilfeausschuss</id>
+<title>Jugendhilfeausschuss: „Kenntnis genommen“ – 2240/2026 Beantwortung einer schriftlichen Anfrage der Volt-Fraktion aus der Sitzung des Hauptausschusses vom 10.08.2026 (AN/1240/2026) betreffend "Hitzeschutz für vulnerable Personengruppen"</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2240/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132387#beratung-2026-12-01-Jugendhilfeausschuss</id>
+<title>Jugendhilfeausschuss: „ungeändert empfohlen“ – 1152/2026 2. Kölner Lebenslagenbericht</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1152/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136078#vorlage</id>
@@ -188,7 +230,7 @@
 <title>Neue Vorlage AN/1869/2026: Personalsituation und Auslastung der Mitarbeitenden im Allgemeinen Sozialen Dienst (ASD) sowie im Gefährdungsmeldungs-Sofort-Dienst (GSD)</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1869/2026"/>
-<summary>Volt Anfrage nach § 4 · Stand: offen</summary>
+<summary>Volt Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#vorlage</id>
@@ -665,47 +707,5 @@
 <updated>2026-11-12T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1804/2026"/>
 <summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
-<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135654#vorlage</id>
-<title>Neue Vorlage AN/1802/2026: Anfrage zum Thema Wohnungssituation und Geflüchtete in Köln</title>
-<updated>2026-11-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1802/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135645#vorlage</id>
-<title>Neue Vorlage AN/1798/2026: Sachstand zum Drogenkonsumraum Köln-Kalk angesichts des zunehmenden Crack-Konsums</title>
-<updated>2026-11-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1798/2026"/>
-<summary>CDU Anfrage nach § 4 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135600#beratung-2026-11-10-Hauptausschuss</id>
-<title>Hauptausschuss: „ungeändert beschlossen“ – AN/1786/2026 Beteiligung sichern – Anfragerecht der Stadtarbeitsgemeinschaften Behindertenpolitik und Queerpolitik erhalten</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1786/2026"/>
-<summary>Antrag / Anfrage am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135368#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „vertagt“ – 2989/2026 Einfache Sprache als Verwaltungsstandard</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2989/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135238#beratung-2026-11-10-Stadtarbeitsgemeinschaft%20Behindertenpolitik</id>
-<title>Stadtarbeitsgemeinschaft Behindertenpolitik: „Kenntnis genommen“ – 2925/2026 Beantwortung einer mündlichen Anfrage von Herrn Intveen betreffend "Barrierefreiheit bei der Verwendung von Kabelbrücken bei Veranstaltungen"</title>
-<updated>2026-11-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2925/2026"/>
-<summary>Antrag / Anfrage am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

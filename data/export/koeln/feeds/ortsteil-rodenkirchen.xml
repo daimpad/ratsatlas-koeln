@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-rodenkirchen</id>
 <title>Ratsatlas Köln – Rodenkirchen</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Rodenkirchen</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-02T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-rodenkirchen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136154#vorlage</id>
+<title>Neue Vorlage AN/2002/2026: Gymnasium Rodenkirchen und GGS Gaedestraße - Gebäudewirtschaft Objektmanager</title>
+<updated>2026-12-02T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#AN/2002/2026"/>
+<summary>Anfrage nach § 4 BV2 (CDU) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136141#vorlage</id>
+<title>Neue Vorlage AN/1997/2026: Planung Stadtbahn Süd 4. BA</title>
+<updated>2026-12-02T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#AN/1997/2026"/>
+<summary>Anfrage nach § 4 BV2 (Grüne) · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135196#beratung-2026-12-01-Betriebsausschuss%20Geb%C3%A4udewirtschaft</id>
+<title>Betriebsausschuss Gebäudewirtschaft: „ohne Votum behandelt“ – 2900/2026 Aufhebung des Beschlusses zum Ausschreibungsverfahren zur Suche eines Investors*einer Investorin mit Grundstück zur Planung und Errichtung eines mindestens 4/6-zügigen Gymnasiums mit vier Sportübungseinheiten im Stadtbezirk Köln-Rodenkirchen</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2900/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134960#vorlage</id>
 <title>Neue Vorlage 2733/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion in der Sitzung des Sportausschusses am 01.10.2026 betreffend „Wiederkehrende Schäden an der BSA Rodenkirchen“ (AN/1561/2026)</title>
@@ -34,7 +55,7 @@
 <title>Neue Vorlage 2900/2026: Aufhebung des Beschlusses zum Ausschreibungsverfahren zur Suche eines Investors*einer Investorin mit Grundstück zur Planung und Errichtung eines mindestens 4/6-zügigen Gymnasiums mit vier Sportübungseinheiten im Stadtbezirk Köln-Rodenkirchen</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2900/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135790#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
@@ -686,26 +707,5 @@
 <updated>2026-06-18T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#1628/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-06-18; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131495#vorlage</id>
-<title>Neue Vorlage 0007/2026/1: Sachstand zum Bezirksrathaus Rodenkirchen, Stand 10. Juni 2026</title>
-<updated>2026-06-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#0007/2026/1"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133104#vorlage</id>
-<title>Neue Vorlage 1628/2026: GRÜNGÜRTEL Parkstadt Süd, hier: Öffentlichkeitsbeteiligung im Rahmen der Entwurfsplanung</title>
-<updated>2026-06-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#1628/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131204#beratung-2026-06-16-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „mit Änderungen empfohlen“ – 0398/2026 Grundsatzbeschluss zur Festlegung der ÖPNV-Erschließung für das Stadtentwicklungsprojekt Parkstadt Süd</title>
-<updated>2026-06-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#0398/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-06-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
