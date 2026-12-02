@@ -499,7 +499,7 @@ def test_export_federfuehrung_mit_aemtertabelle(testdaten, capsys):
     spalten = [dict(zip(export.FEDERFUEHRUNG_AUDIT, z.split("\t"))) for z in audit[1:]]
     assert {(z["plan_stand"], z["plan_geprueft"]) for z in spalten if z["abgleich"] in aemter.ZUGEORDNET} \
         == {("2026-11-01", "2026-11-13")}
-    assert f"Federführung: {len(roh)} Angaben bei 300 Vorlagen" in out
+    assert f"Federführung: {len(roh)} Angaben bei 303 Vorlagen" in out   # 300 und RUECKZUG_VORLAGEN (02.12.2026 (2))
 
 
 def test_seite_zeigt_zuordnung_abgeleitet_mit_fundstelle():

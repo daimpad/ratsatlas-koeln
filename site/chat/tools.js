@@ -22,7 +22,7 @@ export const OHNE_NR = "[Hausnummer ausgelassen]";
 // „Hausnummer 82“, „Haus-Nr. 264“, „(neben Haus-Nr.) 68“ (wie WORT in pipeline/maske.py; ersetzt samt dem Wort,
 // eine schließende Klammer bleibt stehen; 01.11.2026)
 const WORT = new RegExp(String.raw`\b(?:hausnummern?|hausnr\.?|haus-nr\.?|haus\s+nr\.?)\s*(\))?\s*${NR}`, "giu");
-const STAENDE = ["entschieden", "beraten, ohne Entscheidung", "in Beratung", "offen", "ohne Beratungsfolge"];
+const STAENDE = ["entschieden", "zurückgezogen", "beraten, ohne Entscheidung", "in Beratung", "offen", "ohne Beratungsfolge"];
 const THEMEN = ["verkehr", "bauen", "umwelt", "bildung", "kinder", "soziales", "kultur", "wirtschaft", "sicherheit", "beteiligung"];
 const KENNZAHLEN = ["einwohner", "unter_18", "ab_65", "miete", "bodenrichtwert", "haltestellen", "kitas", "kita_plaetze_u3", "kita_plaetze_ue3", "hitze", "ueberschwemmung", "wahlbeteiligung"];
 const GANZ_BONN = new Set(["ganz bonn", "stadt bonn", "bundesstadt bonn", "bonn gesamt", "gesamte stadt", "gesamtstadt"]);

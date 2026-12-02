@@ -462,8 +462,9 @@ def _punkt(t, p, e, strang, gremien_je, today, im_bild=None, ohne=frozenset()):
     else:
         st, datum = next((s for s in lage["process"] if s.get("gremium")), None), e["date"]
     gremium = st.get("gremium") if st else None
-    art = "entschieden" if e["stand"] == "entschieden" else "offen" if e["stand"] in ("offen", "ohne Beratungsfolge") \
-        else "beraten"
+    # Art des Punktes in der Zeitleiste (prozessbild.PUNKT_FARBEN); „zurueckgezogen“ seit der Entscheidung 02.12.2026 (2)
+    art = "entschieden" if e["stand"] == "entschieden" else "zurueckgezogen" if e["stand"] == "zurückgezogen" \
+        else "offen" if e["stand"] in ("offen", "ohne Beratungsfolge") else "beraten"
     beratungen = [{"gremium": s["gremium"], "date": s.get("start_date") and proc.local_day(s["start_date"]),
                    "result": s.get("result"), **({"abgesagt": absage(s)} if absage(s) else {})}
                   for s in p["process"] if s.get("gremium")]
