@@ -486,9 +486,14 @@ def _ohne_gremien_anregung(text):
 # „Anwohner“, „privat“, „Bauantrag“ oder „Bauvoranfrage“ in der Art: Vorlagen aus der Einwohnerschaft oder von
 # Privatpersonen („Bürgerbrief“ steht in actors.VERWALTUNG_TYPES, ist aber eine Vorlage aus der Einwohnerschaft,
 # chat.EINWOHNER). EINGABE geht vor: „Einwohneranfrage nach § 39 Abs. 6“ enthält „anfrage“ und bleibt ohne
-# Hauskoordinate. Abgeglichen wird der Vergleichstext (_vergleichstexte), nicht die gelieferte Schreibung. Die
-# vollständige Kölner Liste fehlt bis zum Vollabruf: erkannte und nicht erkannte Arten stehen mit Anzahl im Log von
-# build und in der Ausgabe von check.
+# Hauskoordinate. Abgeglichen wird der Vergleichstext (_vergleichstexte), nicht die gelieferte Schreibung. Erkannte und
+# nicht erkannte Arten stehen mit Anzahl im Log von build und in der Ausgabe von check.
+# Seit der Entscheidung 02.12.2026 (1) (2) A (i) auch die Kölner Verwaltungsvorlagen „Eilentscheidung Hauptausschuss“
+# und „Haushaltsrechtl. Unterrichtung d. Rates“ (Wortteile „eilentscheidung“, „unterrichtung“): im Veröffentlichungspaket
+# vom 01.12.2026 (470 Arten, 43 446 Vorlagen) die einzigen nicht erkannten Arten neben „Einwohneranfrage nach § 39
+# Abs. 6“ und „Beantwortung e. Einwohneranfrage (BV)“; keine andere Art enthält einen der beiden Wortteile. Der
+# Ausschluss der Einwohnerschaft (ART_PERSONEN) und der Vorrang von EINGABE gelten weiter („Unterrichtung über eine
+# Einwohneranfrage“, „Eilentscheidung zur Eingabe nach § 24 GO“ bleiben ohne Hauskoordinate).
 # Vorlagenarten aus der Einwohnerschaft oder von Privatpersonen (in der Art „Bürger“ außer „Bürgermeister“,
 # „Einwohner“, „Anwohner“, „privat“, „Bauantrag“, „Bauvoranfrage“): nie Hauskoordinate (VORLAGENART_PUNKT) und, mit
 # derselben Regel (art_von_personen), Ausgangspunkt der Titelmaske (chat.aus_einwohnerschaft), auch in anderer Schreibung
@@ -497,7 +502,7 @@ def _ohne_gremien_anregung(text):
 ART_PERSONEN = r"bürger(?!meister)|einwohner|anwohner|privat|bau(?:vor)?an(?:trag|frage)"
 VORLAGENART_PUNKT = re.compile(rf"(?is)^(?!.*(?:{ART_PERSONEN}))"
                                r".*(?:vorlage|mitteilung|stellungnahme|antwort|dringlichkeitsentscheidung"
-                               r"|informationsbrief|antrag|anfrage)")
+                               r"|eilentscheidung|unterrichtung|informationsbrief|antrag|anfrage)")
 _ART_PERSONEN = re.compile(ART_PERSONEN, re.I | re.S)
 # Zeichen ohne Breite und weiche Trennzeichen: fallen im Vergleichstext weg („Bür\u00adgerantrag“ wie
 # „Bürgerantrag“), ebenso Steuerzeichen für die Schreibrichtung (U+061C, U+202A–U+202E, U+2066–U+2069; Prüfung
