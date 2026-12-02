@@ -95,6 +95,9 @@ STAENDE = {
 
 DATENFELD = "Ratsinformationssystem der Stadt Köln (OParl-API)"
 ALLGEMEIN = "allgemeine Erklärung"
+# Fundstelle je Ergebnis, wo die Erklärung keine Kölner Quelle hat (Seite begriffe/, glossar.json
+# „ergebnisse_fundstelle“; Antwort (2) A zur Entscheidung 02.12.2026 (2)); die übrigen Ergebnisse ohne Fundstelle wie bisher
+ERGEBNISSE_FUNDSTELLE = {"zurückgestellt": ALLGEMEIN}
 GESCHO = "Geschäftsordnung des Rates der Stadt Köln"
 HAUPTSATZUNG = "Hauptsatzung der Stadt Köln"
 GEBIETE = "Kommunale Gebietsgliederung der Stadt Köln (offenedaten-koeln.de)"
@@ -258,6 +261,7 @@ def glossar():
         "meta": {"note": "Allgemeine Erklärungen ohne Rechtsberatung; Fundstelle je Begriff. Ergebnistexte erscheinen "
                          "wörtlich wie in den Quellen."},
         "ergebnisse": ERGEBNISSE,
+        "ergebnisse_fundstelle": ERGEBNISSE_FUNDSTELLE,
         "hinweise": proc.NOTES,
         "schritte": SCHRITTE,
         "evidenz": EVIDENZ,

@@ -198,3 +198,44 @@ def test_testdaten_mit_rueckzug_und_zurueckgestellt():
         staende.append(erwartet)
     assert {"zurückgezogen", "in Beratung", "entschieden"} <= set(staende)
     assert any(ZURUECKGESTELLT in x for _, _, _, f, _ in td.RUECKZUG_VORLAGEN for _, _, x in f)
+
+
+def test_mitwirken_zurueckgezogen_immer_abgeschlossen():
+    """Antwort (3) A zur Entscheidung 02.12.2026 (2): site/mitwirken.js (kontext) wertet einen Vorgang mit Stand
+    „zurückgezogen“ immer als abgeschlossen („erledigt“, nicht „beschlossen“), auch wenn danach noch ein Termin ohne
+    Ergebnis eingetragen ist; mit anderem Stand öffnet ein solcher Termin den Vorgang wie bisher."""
+    import shutil
+    import subprocess
+
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node fehlt")
+    modul = (ROOT / "site" / "mitwirken.js").as_uri()
+    schritte = [{"typ": "beratung", "label": "Bezirksvertretung 1 (Innenstadt)", "date": "2026-09-15",
+                 "result": BESCHLOSSEN},
+                {"typ": "entscheidung", "label": "Rat", "date": "2026-10-06", "result": RUECKZUG},
+                {"typ": "entscheidung", "label": "Rat", "date": "2026-12-10"}]
+    faelle = [{"stand": "zurückgezogen", "steps": schritte},
+              {"stand": "zurückgezogen", "steps": schritte[:2]},
+              {"stand": "entschieden", "steps": [{**schritte[1], "result": BESCHLOSSEN}, schritte[2]]}]
+    code = (f"import {{ kontext }} from {json.dumps(modul)};\n"
+            f"console.log(JSON.stringify({json.dumps(faelle, ensure_ascii=False)}"
+            f".map((p) => {{ const k = kontext(p, '2026-12-02'); return [k.status, k.abschluss]; }})));")
+    r = subprocess.run([node, "--input-type=module", "-e", code], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [["abgeschlossen", "erledigt"], ["abgeschlossen", "erledigt"], ["offen", None]]
+
+
+def test_glossar_zurueckgestellt_als_allgemeine_erklaerung():
+    """Antwort (2) A zur Entscheidung 02.12.2026 (2): die Erklärung zu „zurückgestellt“ trägt die Fundstelle
+    „allgemeine Erklärung“ wie Begriffe ohne Kölner Quelle (glossar.ALLGEMEIN), in glossar.json und auf begriffe/."""
+    from pipeline import begriffsseite
+    assert glossar.ERGEBNISSE_FUNDSTELLE == {ZURUECKGESTELLT: glossar.ALLGEMEIN}
+    assert glossar.glossar()["ergebnisse_fundstelle"] == {ZURUECKGESTELLT: "allgemeine Erklärung"}
+    ergebnisse = dict((k, f) for key, _, _, eintraege in begriffsseite.abschnitte() if key == "ergebnisse"
+                      for k, _, f, _ in eintraege)
+    assert ergebnisse[ZURUECKGESTELLT] == "allgemeine Erklärung" and ergebnisse[RUECKZUG] is None
+    html = begriffsseite.body("../")
+    zeile = next(z for z in html.split("\n") if f">{ZURUECKGESTELLT}</dt>" in z)
+    assert "Fundstelle: allgemeine Erklärung" in zeile
