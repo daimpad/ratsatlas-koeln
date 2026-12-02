@@ -43,8 +43,9 @@ ZAEHLUNG = {
     "titel_punktregel": "davon über Gremium (Anregungen und Beschwerden) oder nicht erkennbare Vorlagenart "
                         "Ausgangspunkt der Titelmaske (Entscheidung 13.11.2026)",
     "ohne_punkt_ohne_maske": "Vorlagen ohne Hauskoordinate außerhalb der Titelmaske (erwartet nur über eine "
-                             "Drucksache in anderem Schema) mit einer Zahl außerhalb bekannter Zusammenhänge im Titel "
-                             "(Hinweis, kein Befund; Entscheidung offen, TECHNIK.md)",
+                             "Drucksache in nicht anerkanntem Schema, weder NNNN/JJJJ noch AN/NNNN/JJJJ, je auch mit "
+                             "/N; seit der Entscheidung 02.12.2026 (1) voraussichtlich keine) mit einer Zahl außerhalb "
+                             "bekannter Zusammenhänge im Titel (Hinweis, kein Befund; TECHNIK.md)",
     "ortsnamen": "Ortsnamen in vorlagen.geojson und den Gebietsdateien untersucht",
     "geojson": "Punkte in vorlagen.geojson untersucht",
     "geojson_hauskoordinaten": "davon auf einer Hauskoordinate",
@@ -510,7 +511,8 @@ def erlaubnis(db, nicht_erkannt=None, erkannt=None, gruende=None, punktregel=Non
     maske.aus_db) und Vorlagenart in anderer Form (paper_type_other_form, gilt als nicht erkennbar), dazu die beim Aufbau
     ausgelassenen Vorlagen (skipped_paper, ohne Drucksachennummer also ohne Erlaubnis); daraus der Fixpunkt
     geocode.sperrmenge über die Beziehungen (geocode.beziehungen_db: paper_relation und relatedPaper aus paper_related,
-    dieselben wie für die Titelmaske maske.aus_db) und dieselbe Drucksache.
+    dieselben wie für die Titelmaske maske.aus_db) und dieselbe Drucksache (Stammdrucksache NNNN/JJJJ und ihre
+    Fassungen /N gelten als dieselbe, geocode.stammdrucksache; Entscheidung 02.12.2026 (1)).
     Gibt es eine Drucksache mehrfach, muss jede die Erlaubnis haben. `nicht_erkannt`, `erkannt`: Counter, die je nicht
     erkannter bzw. erkannter Vorlagenart (geocode.vorlagenart_bezeichnung) die Vorlagen zählen (erkannt: Erlaubnis nach
     eigener Angabe, geocode.erkannte_arten). `gruende`: dict, das je Vorlage der Startmenge den Grund aus
@@ -1486,7 +1488,8 @@ def datenschutz(db, base=None):
        jedes Gremium aus dem Sitzungsnamen in den Gebietsdateien, zeit.json, termine.ics und index.json
        (Maske.sitzungsname_offen; bei einer Sitzung ohne Vorlage der Maske ein Befund nur mit der Zahl je Datei);
        als Hinweis ohne
-       Befund nur noch Vorlagen ohne Hauskoordinate außerhalb der Titelmaske (erwartet: Drucksache in anderem Schema),
+       Befund nur noch Vorlagen ohne Hauskoordinate außerhalb der Titelmaske (erwartet: Drucksache in nicht
+       anerkanntem Schema; NNNN/JJJJ/N und AN/NNNN/JJJJ/N sind seit der Entscheidung 02.12.2026 (1) anerkannt),
     3. Hauskoordinaten nur bei Verwaltungsvorlagen sowie politischen Anträgen und Anfragen (Entscheidungen 04. und 10.11.2026): nie bei Eingaben
        nach § 24 GO NRW, Vorlagen natürlicher Personen oder einer Beratung im Ausschuss für Bürgerbeteiligung,
        Anregungen und Beschwerden, nie bei leerer oder nicht erkennbarer Vorlagenart (Entscheidung 10.11.2026; die
@@ -1596,17 +1599,20 @@ def datenschutz(db, base=None):
                        f"nicht erkennbare Vorlagenart, aber nicht in der Titelmaske (maske.ausgang_punktregel, "
                        f"Entscheidung 13.11.2026; Titelmaske und Hauskoordinaten urteilen verschieden): "
                        f"{len(ohne_maske)}, z. B. {', '.join(ohne_maske[:5])}")
-    # Hinweis ohne Befund (Entscheidung des Auftraggebers offen, TECHNIK.md): Übrig bleiben ohne Hauskoordinate und
-    # außerhalb der Titelmaske nur Vorlagen mit einer Drucksache in anderem Schema (Grund „drucksache“) und ihre
-    # verbundenen Vorlagen; wie viele davon eine Zahl außerhalb bekannter Zusammenhänge im Titel tragen, zeigt diese
-    # Zählung (nur Anzahl und Drucksachen)
+    # Hinweis ohne Befund (TECHNIK.md): Übrig bleiben ohne Hauskoordinate und außerhalb der Titelmaske nur Vorlagen mit
+    # einer Drucksache in nicht anerkanntem Schema (Grund „drucksache“) und ihre verbundenen Vorlagen; wie viele davon
+    # eine Zahl außerhalb bekannter Zusammenhänge im Titel tragen, zeigt diese Zählung (nur Anzahl und Drucksachen).
+    # Seit der Entscheidung 02.12.2026 (1) (2) A gelten NNNN/JJJJ/N und AN/NNNN/JJJJ/N als anerkannt
+    # (geocode.REFERENZ_PUNKT); im Veröffentlichungspaket vom 02.12.2026 trug keine Vorlage ein anderes Schema, der
+    # Hinweis ging im Nachbau von 183 (198 nach der Eilentscheidung und Unterrichtung) auf 0 zurück
     titel_von = dict(db.execute("SELECT id, name FROM paper"))
     aussen = sorted({str(ref_of.get(pid) or pid) for pid, ok in je_id.items()
                      if not ok and ref_of.get(pid) not in m.refs and maske.restzahlen(titel_von.get(pid) or "")})
     zahl["ohne_punkt_ohne_maske"] = len(aussen)
     if aussen:
         print(f"Hinweis (kein Befund): Vorlagen ohne Hauskoordinate außerhalb der Titelmaske (erwartet nur über eine "
-              f"Drucksache in anderem Schema), mit einer Zahl im Titel: {len(aussen)}, z. B. {', '.join(aussen[:10])}")
+              f"Drucksache in nicht anerkanntem Schema, weder NNNN/JJJJ noch AN/NNNN/JJJJ, je auch mit /N), mit einer "
+              f"Zahl im Titel: {len(aussen)}, z. B. {', '.join(aussen[:10])}")
     offen = set()
     suche = lesen("suche.json")
     if suche is not None:

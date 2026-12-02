@@ -88,10 +88,12 @@ def test_eingabe_im_titel_bleibt_ohne_hauskoordinate(art, titel):
 
 @pytest.mark.parametrize("art", [EIL, UNT])
 def test_gremium_und_drucksache_gehen_weiter_vor(art):
-    """Beratung im Ausschuss für Anregungen und Beschwerden und eine Drucksache in anderem Schema (NNNN/JJJJ/N, noch
-    nicht anerkannt) schließen die Hauskoordinate weiter aus."""
+    """Beratung im Ausschuss für Anregungen und Beschwerden und eine Drucksache in nicht anerkanntem Schema (etwa
+    NNNN/JJJJ/NNN; NNNN/JJJJ/N ist seit der Entscheidung 02.12.2026 (1) (2) A anerkannt, tests/test_drucksache_fassungen.py)
+    schließen die Hauskoordinate weiter aus."""
     assert punkt_ausschluss(_vv(art), ["Ausschuss Bürgerbeteiligung, Anregungen und Beschwerden"]) == "gremium"
-    assert punkt_ausschluss(_vv(art, reference="9001/2026/1")) == "drucksache"
+    assert punkt_ausschluss(_vv(art, reference="9001/2026/123")) == "drucksache"
+    assert punkt_ausschluss(_vv(art, reference="9001/2026/1")) is None
 
 
 def test_verbunden_mit_eingabe_in_kette_und_sperrmenge():
