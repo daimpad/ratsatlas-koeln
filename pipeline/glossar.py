@@ -22,7 +22,13 @@ ERGEBNISSE = {
     "zur Kenntnis genommen": "Das Gremium wurde informiert; über einen Beschluss wurde nicht abgestimmt.",
     "abgelehnt": "Die Mehrheit des Gremiums hat dagegen gestimmt.",
     "vertagt": "Die Beratung wurde auf eine spätere Sitzung verschoben.",
-    "zurückgezogen": "Die Einreichenden haben die Vorlage zurückgenommen.",
+    # Entscheidung 02.12.2026 (2): in Köln „endgültig zurückgezogen“; als Ergebnis, das zählt, eigener Stand
+    "zurückgezogen": "Die Vorlage wurde zurückgenommen, etwa von den Einreichenden, und soll nicht weiter beraten "
+                     "werden. Ist das in einer entscheidenden Beratung das letzte Ergebnis, heißt der Stand der Vorlage "
+                     "„zurückgezogen“.",
+    "endgültig zurückgezogen": "Wie „zurückgezogen“: Die Vorlage soll nicht weiter beraten werden. Ist das in einer "
+                               "entscheidenden Beratung das letzte Ergebnis, heißt der Stand der Vorlage „zurückgezogen“.",
+    "zurückgestellt": "Die Beratung wurde aufgeschoben; die Vorlage bleibt in Beratung.",
     "verwiesen": "Die Vorlage wurde zur Beratung an ein anderes Gremium weitergegeben.",
     "nicht abgestimmt": "In dieser Sitzung fand keine Abstimmung statt.",
     "ohne Votum": "Das Gremium hat keine Empfehlung abgegeben.",
@@ -75,9 +81,13 @@ EVIDENZ = {  # Wortlaut wie in der Legende der Seite
 
 STAENDE = {
     "entschieden": "Eine entscheidende Beratung hat ein abschließendes Ergebnis.",
+    # Entscheidung 02.12.2026 (2) (A: eigener Stand)
+    "zurückgezogen": "Die Vorlage wurde in einer entscheidenden Beratung zurückgezogen; danach gab es keine Beratung "
+                     "mit Ergebnis mehr.",
     "beraten, ohne Entscheidung": "Alle Beratungen sind abgeschlossen, keine davon war entscheidend "
                                   "(z. B. Mitteilungen, die zur Kenntnis genommen wurden).",
-    "in Beratung": "Mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt.",
+    "in Beratung": "Mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt oder "
+                   "zurückgestellt.",
     # Entscheidung 17.11.2026 (15) (B): Nach einer Vertagung zählt der neue Termin (export._paper_detail)
     "offen": "Noch keine Beratung mit abschließendem Ergebnis; nach einer Vertagung zählt der neue Termin.",
     "ohne Beratungsfolge": "Für die Vorlage ist keine Beratung in einem Gremium erfasst.",
@@ -85,6 +95,9 @@ STAENDE = {
 
 DATENFELD = "Ratsinformationssystem der Stadt Köln (OParl-API)"
 ALLGEMEIN = "allgemeine Erklärung"
+# Fundstelle je Ergebnis, wo die Erklärung keine Kölner Quelle hat (Seite begriffe/, glossar.json
+# „ergebnisse_fundstelle“; Antwort (2) A zur Entscheidung 02.12.2026 (2)); die übrigen Ergebnisse ohne Fundstelle wie bisher
+ERGEBNISSE_FUNDSTELLE = {"zurückgestellt": ALLGEMEIN}
 GESCHO = "Geschäftsordnung des Rates der Stadt Köln"
 HAUPTSATZUNG = "Hauptsatzung der Stadt Köln"
 GEBIETE = "Kommunale Gebietsgliederung der Stadt Köln (offenedaten-koeln.de)"
@@ -248,6 +261,7 @@ def glossar():
         "meta": {"note": "Allgemeine Erklärungen ohne Rechtsberatung; Fundstelle je Begriff. Ergebnistexte erscheinen "
                          "wörtlich wie in den Quellen."},
         "ergebnisse": ERGEBNISSE,
+        "ergebnisse_fundstelle": ERGEBNISSE_FUNDSTELLE,
         "hinweise": proc.NOTES,
         "schritte": SCHRITTE,
         "evidenz": EVIDENZ,

@@ -4,6 +4,8 @@ Aufruf: python3 tools/testdaten.py [--anzahl 300] [--themen]
 Schreibt Rohdateien im Format des SessionNet-Adapters nach data/raw/ (nicht versioniert). Alle Vorlagen sind erfunden;
 jeder Titel beginnt mit „[Testdaten]“, die IDs zeigen auf https://example.invalid/. Straßen- und Stadtteilnamen stammen
 aus den Kölner Geodaten in data/geo, damit die Verortung realistisch geprüft werden kann. Nie veröffentlichen.
+Am Ende stehen ohne Zufall drei Vorlagen mit Rückzug und „zurückgestellt“ (RUECKZUG_VORLAGEN, Entscheidung 02.12.2026
+(2)); die Zahl der Vorlagen ist daher --anzahl plus 3.
 
 --themen (Themenseiten, Prüfung im Browser): ergänzt nach den übrigen Testdaten, mit eigenem Zufallsgenerator, den
 Mobilitätsausschuss (§ 17 der Zuständigkeitsordnung) und den Hauptausschuss (§ 7), erfundene Vorlagen zum Verkehr mit
@@ -143,6 +145,7 @@ def main():
 
     if a.themen:
         themen(random.Random(a.seed + 3), orgs, meetings, papers, mit_nr, teile)
+    rueckzug_und_zurueckgestellt(orgs, sitzung, papers, teile)
 
     config.RAW.mkdir(parents=True, exist_ok=True)
     meetings = list(meetings.values())
@@ -159,6 +162,46 @@ def main():
     _write(config.STAND, json.dumps({"papers": jetzt, "meetings": jetzt, "organizations": jetzt, "testdaten": True},
                                     indent=1) + "\n")
     print(f"Testdaten: {len(papers)} Vorlagen, {len(meetings)} Sitzungen → {config.RAW}")
+
+
+# Stand „zurückgezogen“ und Ergebnis „zurückgestellt“ (Entscheidung 02.12.2026 (2)), ohne Zufall an das Ende angehängt,
+# damit die übrigen Testdaten gleich bleiben: (Drucksache, Vorlagenart, Titel mit {t} (Stadtteil), [(Organisation,
+# Sitzungstag, Ergebnis)], Stand nach dem Aufbau). Die Beratung in der letzten Organisation ist entscheidend
+RUECKZUG_VORLAGEN = [
+    ("9001/2026", "Beschlussvorlage", "Umgestaltung des Probewegs in {t}",
+     [("bv", "2026-09-15", "ungeändert beschlossen"), ("rat", "2026-10-06", "endgültig zurückgezogen")], "zurückgezogen"),
+    ("9002/2026", "Beschlussvorlage", "Neue Sitzbänke am Probeplatz in {t}",
+     [("bv", "2026-09-15", "ungeändert beschlossen"), ("rat", "2026-10-06", "zurückgestellt")], "in Beratung"),
+    ("AN/9003/2026", "Antrag nach § 3 der Geschäftsordnung des Rates",
+     "Antrag der Probefraktion betreffend Beleuchtung im Probepark in {t}",
+     [("rat", "2026-09-08", "endgültig zurückgezogen"), ("rat", "2026-10-06", "geändert beschlossen")], "entschieden"),
+]
+
+
+def rueckzug_und_zurueckgestellt(orgs, sitzung, papers, teile):
+    """Vorlagen aus RUECKZUG_VORLAGEN mit Stadtteil laut Stadt (subLocality, damit sie auf der Karte stehen), alle im
+    ersten Stadtteil der Geodaten (nach Namen) und in der Bezirksvertretung seines Stadtbezirks; Sitzungen über
+    `sitzung` aus main."""
+    teil = min(teile, key=lambda x: x["ortsteil_bez"])
+    bv = next(o for o in orgs if o["name"].endswith(f"({teil['bezirk_bez']})"))
+    je_org = {"bv": bv, "rat": next(o for o in orgs if o["name"] == "Rat")}
+    for ref, art, titel, folge, _ in RUECKZUG_VORLAGEN:
+        i = len(papers) + 1
+        name = "[Testdaten] " + titel.format(t=teil["ortsteil_bez"])
+        cons = []
+        for k, (org, tag, ergebnis) in enumerate(folge):
+            m = sitzung(je_org[org], date.fromisoformat(tag))
+            top_id = f"{m['id']}/top/{len(m['agendaItem']) + 1}"
+            m["agendaItem"].append({"id": top_id, "number": f"{len(m['agendaItem']) + 1}", "name": name[:80],
+                                    "result": ergebnis, "public": True})
+            cons.append({"id": f"{B}/consultations/rz-{i}-{k}", "meeting": m["id"], "agendaItem": top_id,
+                         "organization": [je_org[org]["id"]],
+                         "role": "Entscheidung" if org == "rat" else "Beratung", "authoritative": org == "rat"})
+        papers.append({"id": f"{B}/papers/{i}", "reference": ref, "name": name, "date": "2026-09-01",
+                       "paperType": art, "web": "https://example.invalid/vorlage",
+                       "modified": "2026-09-01T10:00:00+02:00",
+                       "location": [{"id": f"{B}/locations/{i}", "subLocality": teil["ortsteil_bez"]}],
+                       "consultation": cons})
 
 
 # Vorlagen für die Themenseiten (--themen): (Titel, Vorlagenart, Folge der Gremien je Sitzung, Kennung der Kette).

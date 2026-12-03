@@ -28,7 +28,8 @@ W, LINKS, RECHTS, OBEN, BAHN = 960, 14, 16, 62, 52
 UNTEN = 16   # Abstand unter der letzten Bahn
 MONATE = "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez".split()
 MONATE_LANG = ("Januar Februar März April Mai Juni Juli August September Oktober November Dezember").split()
-ART = {"entschieden": "entschieden", "beraten": "beraten, ohne abschließende Entscheidung", "offen": "offen"}
+ART = {"entschieden": "entschieden", "zurueckgezogen": "zurückgezogen", "beraten": "beraten, ohne abschließende Entscheidung",
+       "offen": "offen"}
 ICON = {
     "hand": '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a7 7 0 '
             '0 1-7 7h-.6a6 6 0 0 1-4.5-2.1L2.6 16a1.5 1.5 0 0 1 2.2-2L8 16"/>',
@@ -39,7 +40,11 @@ ICON = {
     "map": '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4z"/><path d="M9 4v14M15 6v14"/>',
 }
 TEXT, LILA, LILA_HELL, GRAU, BERNSTEIN = "#0f0f14", "#6d28d9", "#c4b5fd", "#5a5a68", "#f59e0b"
-PUNKT_FARBEN = {"entschieden": (LILA, LILA, "#fff"), "beraten": (LILA_HELL, LILA, TEXT), "offen": ("#fff", LILA, TEXT)}
+PUNKT_FARBEN = {"entschieden": (LILA, LILA, "#fff"), "beraten": (LILA_HELL, LILA, TEXT), "offen": ("#fff", LILA, TEXT),
+                # Entscheidung 02.12.2026 (2): weiß mit gestricheltem grauem Rand (Kontrast des Randes zu Weiß und
+                # zur hellen Bahn über 3:1, der Zahl über 4,5:1), von „offen“ auch ohne Farbe am Strich zu unterscheiden
+                "zurueckgezogen": ("#fff", GRAU, TEXT)}
+STRICH = {"zurueckgezogen": ' stroke-dasharray="3 2"'}   # gestrichelter Rand je Art (sonst durchgezogen)
 
 
 def _d(iso):
@@ -200,7 +205,8 @@ def _marke(m, root):
         ziel = None if root is None else dossier._map(root, p.get("gebiet"), p["reference"]) or p.get("web")
         return _ziel(ziel, f'{p["nr"]}: {escape(p["reference"])} {escape(p["name"] or "")} – {escape(p["stand"] or "")}'
                      f' ({escape(p["gremium"] or "")}, {_datum(p["date"])})',
-                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
+                     f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{fill}" stroke="{stroke}" stroke-width="1.8"'
+                     f'{STRICH.get(p["art"], "")}/>'
                      f'<text x="{x:.1f}" y="{y + 3.6:.1f}" font-size="10" font-weight="700" '
                      f'text-anchor="middle" fill="{farbe}">{p["nr"]}</text>',
                      f' data-ziel="{m["ziel"]}" data-strang="{escape(p.get("strang") or "")}"')
@@ -285,7 +291,7 @@ def _zeichen(art):
     kopf = '<svg class="pb-zeichen" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">'
     if art in PUNKT_FARBEN:
         fill, stroke, _ = PUNKT_FARBEN[art]
-        inner = f'<circle cx="10" cy="10" r="7" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
+        inner = f'<circle cx="10" cy="10" r="7" fill="{fill}" stroke="{stroke}" stroke-width="1.8"{STRICH.get(art, "")}/>'
     elif art == "nummer":   # Punkt mit einer „1“ wie im Bild (Farben von „entschieden“), als Linie: kein Text in der Liste
         fill, stroke, farbe = PUNKT_FARBEN["entschieden"]
         inner = (f'<circle cx="10" cy="10" r="8.5" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>'
@@ -311,8 +317,8 @@ def legende(marken=()):
     die Nummer im Punkt nur, wenn das Bild einzelne Punkte hat: Sie ist die Nummer in der Liste, die Zahl einer
     Sammelmarke dagegen eine Anzahl (Durchsicht vom 25.11.2026)."""
     da = {m["art"] for m in marken}
-    eintraege = [("entschieden", "entschieden"), ("beraten", "beraten, ohne abschließende Entscheidung"),
-                 ("offen", "offen"),
+    eintraege = [("entschieden", "entschieden"), ("zurueckgezogen", "zurückgezogen"),
+                 ("beraten", "beraten, ohne abschließende Entscheidung"), ("offen", "offen"),
                  *([("nummer", "Zahl im Punkt: Nummer in der Liste der Beschlüsse und Anträge")] if "punkt" in da else []),
                  *([("punkte", "mehrere Beschlüsse und Anträge an nahen Tagen (Zahl: Anzahl)")] if "punkte" in da else []),
                  ("sitzung", "nächste öffentliche Sitzung"),
@@ -328,8 +334,9 @@ def _beschreibung(t, d):
     naechste = ", ".join(f"{s['gremium']} am {_datum(s['date'])}" for s in d["sitzungen"][:4])
     aussen = sum(1 for x in [*d["punkte"], *d["sitzungen"]] if x.get("date") and not a.innen(x["date"]))
     return (f"Zeitleiste von {a.monat(a.t0)} bis {a.monat(a.t1 - timedelta(days=1))}, Datenstand {_datum(d['heute'])}. "
-            f"{len(d['punkte'])} Beschlüsse und Anträge: {n['entschieden']} entschieden, {n['beraten']} beraten ohne "
-            f"abschließende Entscheidung, {n['offen']} offen. "
+            f"{len(d['punkte'])} Beschlüsse und Anträge: {n['entschieden']} entschieden, "
+            + (f"{n['zurueckgezogen']} zurückgezogen, " if n["zurueckgezogen"] else "")
+            + f"{n['beraten']} beraten ohne abschließende Entscheidung, {n['offen']} offen. "
             + (f"Nächste öffentliche Sitzungen: {naechste}." if naechste else "Keine kommende Sitzung eingetragen.")
             + (f" {aussen} {'Angabe liegt' if aussen == 1 else 'Angaben liegen'} außerhalb des Zeitraums und "
                f"{'steht' if aussen == 1 else 'stehen'} am Rand des Bildes." if aussen else ""))
@@ -337,7 +344,8 @@ def _beschreibung(t, d):
 
 def stand_balken(d):
     """Stand je Strang als gestapelte Balken in HTML (skaliert mit der Seite; Zahlen sichtbar, Wörter für Screenreader)."""
-    teile = [("entschieden", "entschieden", "pb-s1"), ("in Beratung", "in Beratung", "pb-s2"),
+    teile = [("entschieden", "entschieden", "pb-s1"), ("zurückgezogen", "zurückgezogen", "pb-s5"),
+             ("in Beratung", "in Beratung", "pb-s2"),
              ("beraten, ohne Entscheidung", "zur Kenntnis genommen oder ohne Votum", "pb-s3"),
              ("offen", "offen", "pb-s4")]
     groesste = max((len(s["vorlagen"]) for s in d["straenge"]), default=1) or 1

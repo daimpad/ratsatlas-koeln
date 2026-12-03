@@ -62,7 +62,8 @@ def abschnitte():
         eintraege = [(b["begriff"], b["erklaerung"], b["fundstelle"], b["anker"]) for b in g["begriffe"] if b["gruppe"] == key]
         if eintraege:
             out.append((key, titel, "", eintraege))
-    ergebnisse = [(k, v, None, glossar.anker(k)) for k, v in glossar.ERGEBNISSE.items() if k not in glossar.ROLLEN]
+    ergebnisse = [(k, v, glossar.ERGEBNISSE_FUNDSTELLE.get(k), glossar.anker(k)) for k, v in glossar.ERGEBNISSE.items()
+                  if k not in glossar.ROLLEN]
     rollen = [(k, glossar.ERGEBNISSE[k], None, glossar.anker("rolle " + k)) for k in glossar.ROLLEN]
     out.append(("ergebnisse", "Ergebnisse der Beratung",
                 "Die Ergebnisse stehen in der Prozesslinie wörtlich wie im Ratsinformationssystem; die "

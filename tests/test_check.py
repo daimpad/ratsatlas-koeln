@@ -3,6 +3,7 @@ Hausnummer im Titel) in den temporären Pfaden der Fixture `oparl`: Die Datensch
 (config.EXPORT / config.STADT), meldet fehlende Dateien und eingeschleuste Verstöße. Keine Anfragen an die Stadt."""
 import importlib.util
 import json
+import re
 import sqlite3
 import sys
 from pathlib import Path
@@ -24,7 +25,8 @@ def _tool(name):
 
 @pytest.fixture
 def testdaten(oparl, monkeypatch):
-    """300 erfundene Vorlagen in den umgelenkten Rohdaten; Hauskoordinaten aus data/geo wie im Aufbau (conftest.py
+    """300 erfundene Vorlagen und 3 mit Rückzug und „zurückgestellt“ (tools/testdaten.py, RUECKZUG_VORLAGEN) in den
+    umgelenkten Rohdaten; Hauskoordinaten aus data/geo wie im Aufbau (conftest.py
     lenkt sie sonst auf eine fehlende Datei)."""
     monkeypatch.setattr(config, "HAUSNUMMERN", config.GEO / "hausnummern_koeln.json")
     monkeypatch.setattr(sys, "argv", ["testdaten.py", "--anzahl", "300"])
@@ -53,7 +55,7 @@ def test_datenschutz_untersucht_koelner_export(testdaten):
     erg = check.datenschutz(db)
     z = erg["untersucht"]
     assert erg["befunde"] == [] and erg["fehlend"] == []
-    assert z["vorlagen"] == z["suche"] == z["gebietsdateien"] == 300
+    assert z["vorlagen"] == z["suche"] == z["gebietsdateien"] == 303
     assert z["ohne_hauskoordinate"] >= len(eingaben)
     assert z["titel_geschuetzt"] >= len(eingaben)
     assert z["geojson"] > 0
@@ -67,7 +69,9 @@ def test_check_besteht_mit_testdaten(testdaten, capsys):
     check.check()
     out = capsys.readouterr().out
     assert "Alle Prüfungen durchgeführt, keine Befunde." in out
-    assert f"{config.EXPORT / config.STADT}" in out and "Titel in suche.json untersucht: 300" in out
+    assert f"{config.EXPORT / config.STADT}" in out and "Titel in suche.json untersucht: 303" in out
+    # Entscheidung 02.12.2026 (2): Zahl je Stand, mindestens die zurückgezogene Testvorlage 9001/2026
+    assert re.search(r"Vorlagen je Stand: entschieden \d+, zurückgezogen [1-9]\d*, ", out)
     assert "Stadtteile in den Geodaten: 86" in out and "Stadtbezirke in den Geodaten: 9" in out
     # Bonner Vergleichswerte und Bonner Zusatzthemen: ausgewiesen statt still übergangen
     assert "Bonner Werte gelten nicht" in out and "Pilot-Stadtteil: keiner" in out

@@ -83,7 +83,7 @@ def check():
         befunde += federfuehrung_kopf(db)
         # Gremien, Ämter und Stationen (Entscheidung 21.11.2026 (2), Pull Request 4a); Kennungen der Gremien in
         # suche.json (Entscheidung 21.11.2026 (3) (G4))
-        for pruefung in (gremien, stationen, suche_gremien):
+        for pruefung in (gremien, stationen, suche_gremien, staende):
             b, f = pruefung(db)
             befunde += b
             fehlend += f
@@ -1302,6 +1302,52 @@ def stationen(db, base=None):
           + (f", Stationen aufgelöster Gremien (ohne Kennung) {zahl['aufgeloest_ohne_key']}" if gr.an() else ""))
     print(f"Schritte aus Stationen (steps): {zahl['schritte_aus_station']}, mit Hinweis {zahl['schritt_hinweis']}, mit "
           f"Kennung des Gremiums {zahl['schritt_gremium_key']}")
+    return befunde, fehlend
+
+
+def staende(db, base=None):
+    """Stand je Vorlage in den Gebietsdateien (jede Vorlage einmal; Entscheidung 02.12.2026 (2)): eine Zeile mit der
+    Zahl je Stand (process.STAENDE, dazu unbekannte) und eine mit dem Ende des Weges bei Rückzug (process.path_key mit
+    den Kennungen aus der Datenbank wie stand_und_ende; nur Zahlen, kein Befund, nach dem Aufbau beide 0). Befunde
+    (nur Zahlen): ein Stand außerhalb von process.STAENDE; Stand „zurückgezogen“ ohne Station mit Rückzug in einer
+    entscheidenden Beratung (process.rueckzug); Stand „entschieden“ ohne Station, die entscheidet (process.entscheidet:
+    also auch nicht allein durch einen Rückzug oder „zurückgestellt“). Ohne Gebietsdateien nichts zu prüfen
+    (datenschutz meldet sie als fehlend). Liefert (befunde, fehlend)."""
+    from . import export, process as proc
+    base = Path(base) if base else config.EXPORT / config.STADT
+    befunde, fehlend = [], []
+    print("\nStand je Vorlage (Gebietsdateien, jede Vorlage einmal; Entscheidung 02.12.2026 (2))")
+    papers = _gebietsvorlagen(base)
+    if papers is None:
+        print("keine Gebietsdateien: kein Stand zu prüfen")
+        return befunde, fehlend
+    zahl = Counter(p.get("stand") for p in papers)
+    unbekannt = sum(n for k, n in zahl.items() if k not in proc.STAENDE)
+    print("Vorlagen je Stand: " + ", ".join(f"{k} {zahl.get(k, 0)}" for k in proc.STAENDE)
+          + (f", unbekannt {unbekannt}" if unbekannt else ""))
+    ohne_rueckzug = sum(p.get("stand") == "zurückgezogen" and not any(proc.rueckzug(s) for s in p.get("process") or ())
+                        for p in papers)
+    ohne_entscheidung = sum(p.get("stand") == "entschieden"
+                            and not any(proc.entscheidet(s) for s in p.get("process") or ()) for p in papers)
+    kennungen = export._kennungen(db)
+    ende_anders = rueckzug_anders = 0
+    for p in papers:
+        k = kennungen.get(p.get("source_object"), [])
+        if len(k) != len(p.get("process") or ()):
+            continue
+        _, ende, art = proc.path_key(p, k)
+        if p.get("stand") == "zurückgezogen":
+            ende_anders += art != "ergebnis" or not proc.ist_rueckzug(ende)
+        elif art == "ergebnis" and proc.ist_rueckzug(ende):
+            rueckzug_anders += 1
+    print(f"Ende des Weges (prozesse.json) bei Rückzug: {ende_anders} Vorlagen mit Stand „zurückgezogen“ ohne Rückzug "
+          f"am Ende, {rueckzug_anders} Vorlagen mit Rückzug am Ende und anderem Stand (nach dem Aufbau 0)")
+    for text, n in (("Vorlagen mit einem Stand außerhalb von process.STAENDE", unbekannt),
+                    ("Vorlagen mit Stand „zurückgezogen“ ohne Rückzug in einer entscheidenden Beratung", ohne_rueckzug),
+                    ("Vorlagen mit Stand „entschieden“ ohne Beratung, die entscheidet (etwa nur Rückzug oder "
+                     "„zurückgestellt“)", ohne_entscheidung)):
+        if n:
+            befunde.append(f"Stand: {text}: {n}")
     return befunde, fehlend
 
 
