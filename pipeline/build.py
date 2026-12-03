@@ -573,8 +573,8 @@ def _ohne_hauskoordinate(papers, ausgelassen, gremien, orgs_by_id, rel, related)
     oder nicht erkennbarer Vorlagenart (Entscheidung 10.11.2026), Vorlagen, deren Titel maske.py ohne Hausnummer zeigt
     (Einwohnerschaft, Bauordnung, Naturschutz; federführende Organisation aus `underDirectionOf` wie in maske.aus_db),
     und die ausgelassenen Vorlagen (ohne Drucksachennummer keine Erlaubnis, geocode.REFERENZ_PUNKT); dazu als Fixpunkt
-    alle verbundenen Vorlagen (über- und untergeordnet, relatedPaper) und alle Vorlagen mit derselben Drucksache
-    (vorsichtige Auslegung: auch eine Vorlage unbekannter Art kann eine Eingabe sein und sperrt ihre Beantwortung).
+    alle verbundenen Vorlagen (über- und untergeordnet, relatedPaper) und alle Vorlagen mit derselben Drucksache (auch
+    Stammdrucksache und Fassungen /N, geocode.stammdrucksache; vorsichtige Auslegung: auch eine Vorlage unbekannter Art kann eine Eingabe sein und sperrt ihre Beantwortung).
     Log: Gründe, Wege, relatedPaper, der Umfang der Titelmaske (_titelmaske_zeile) und die erkannten und nicht
     erkannten Vorlagenarten mit Anzahl (nur die Art), damit das Muster geocode.VORLAGENART_PUNKT nach dem Vollabruf in
     beide Richtungen geprüft und ergänzt werden kann."""

@@ -779,7 +779,8 @@ def kette(vorlagen, ausgelassen, beziehungen, privat_auch=True, punktregel=()):
     (chat.aus_einwohnerschaft), mit `privat_auch` auch die, die Bauordnungsamt oder Untere Naturschutzbehörde
     federführend betreut (privat), und die beim Aufbau ausgelassenen Vorlagen (`ausgelassen`: Kennungen; Art und Titel
     unbekannt, sie gelten wie Eingaben). Dazu kommen als Fixpunkt (geocode.sperrmenge) alle verbundenen Vorlagen und
-    alle Vorlagen mit derselben Drucksache. `beziehungen`: dieselben Paare wie für die Hauskoordinaten (über- und
+    alle Vorlagen mit derselben Drucksache (auch Stammdrucksache NNNN/JJJJ und ihre Fassungen NNNN/JJJJ/N,
+    geocode.stammdrucksache; Entscheidung 02.12.2026 (1)). `beziehungen`: dieselben Paare wie für die Hauskoordinaten (über- und
     untergeordnet und relatedPaper, in beiden Richtungen; geocode.beziehungen bzw. geocode.beziehungen_db), damit eine
     Stellungnahme, die nur über relatedPaper mit einer Eingabe verbunden ist, ihre Hausnummer im Titel ebenso verliert
     wie eine untergeordnete (Entscheidung 10.11.2026, Runde 20). Jede Ausgangsvorlage ist auch ohne Erlaubnis für
