@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/verkehr</id>
 <title>Ratsatlas Köln – Verkehr und Mobilität</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Verkehr und Mobilität (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-02T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/verkehr.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/verkehr-und-mobilitaet/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136196#vorlage</id>
+<title>Neue Vorlage AN/2015/2026: Zu prüfende Tunnel und Überführungen</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#AN/2015/2026"/>
+<summary>Änderungsantrag BV6 (Grüne) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136158#vorlage</id>
 <title>Neue Vorlage AN/2004/2026: Anfrage der Fraktion Bündnis 90/Die Grünen, betr.: Prüfung verkehrlicher Wegeverbindungen für Schülerinnen und Schüler aus Chorweiler zu den Gesamtschulen im Stadtbezirk Ehrenfeld</title>
@@ -517,7 +524,7 @@
 <title>Mobilitätsausschuss: „ungeändert beschlossen“ – 2886/2026 Verwendung der Stellplatzablösemittel</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2886/2026"/>
-<summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135175#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
@@ -700,12 +707,5 @@
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2309/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134097#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „Kenntnis genommen“ – 2213/2026 Beantwortung einer schriftlichen Anfrage der GUT &amp; KLIMA FREUNDE-Fraktion aus der Sitzung des Ausschusses für Stadtenwicklung und regionale Zusammenarbeit vom 23.06.2026 (AN/1130/2026) betreffend Straßenbahn für Neubrück</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neubrueck#2213/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

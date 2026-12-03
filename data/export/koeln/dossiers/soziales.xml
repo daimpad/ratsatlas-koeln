@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-02T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130589#vorlage</id>
+<title>Neue Vorlage 0046/2026: Umsetzung und Verlängerung des Praktischen Jahres für Studierende der Humanmedizin im Gesundheitsamt</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0046/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136159#vorlage</id>
+<title>Neue Vorlage 3492/2026: Beantwortung Anfrage AN/1752/2026 Ersatz für die Notschlafstellen in der Ostmerheimer Straße 220 in Köln-Merheim</title>
+<updated>2026-12-02T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merheim#3492/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
 <title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
@@ -693,19 +707,5 @@
 <updated>2026-11-12T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3205/2026"/>
 <summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135672#vorlage</id>
-<title>Neue Vorlage AN/1805/2026: Sachstand zur Umsetzung des Ratsbeschlusses vom 15. Juni 2023 zur Zukunft der Kliniken der Stadt Köln</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1805/2026"/>
-<summary>SPD Anfrage nach § 4 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135668#vorlage</id>
-<title>Neue Vorlage AN/1804/2026: Kultursensible Senior*innenarbeit</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1804/2026"/>
-<summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
 </entry>
 </feed>

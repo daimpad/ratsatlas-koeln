@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/umwelt</id>
 <title>Ratsatlas Köln – Umwelt, Grün und Klima</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Umwelt, Grün und Klima (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/umwelt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/umwelt-gruen-und-klima/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135849#vorlage</id>
+<title>Neue Vorlage AN/1856/2026: Schutz der Biodiversität - Entfernung Sommerflieder am Bahndamm Sechzigstraße</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#AN/1856/2026"/>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134584#vorlage</id>
+<title>Neue Vorlage 2541/2026: Beantwortung einer Anfrage Klima Freunde &amp; Gut betr. "Tauben am Großmarkt (AN/1269/2026)</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2541/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134309#vorlage</id>
+<title>Neue Vorlage AN/1269/2026: Tauben am Großmarkt</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1269/2026"/>
+<summary>KLIMA-GUT Anfrage nach § 4 · Stand: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135996#vorlage</id>
 <title>Neue Vorlage 3403/2026: Beantwortung AN 1848/2026 – Ignystraße/ Garten Müller: Beschlusslage und offene Fragen zur Planung im Grünzug West</title>
@@ -205,6 +226,20 @@
 <summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134584#beratung-2026-11-26-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „Kenntnis genommen“ – 2541/2026 Beantwortung einer Anfrage Klima Freunde &amp; Gut betr. "Tauben am Großmarkt (AN/1269/2026)</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2541/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134309#beratung-2026-11-26-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „Sache ist erledigt“ – AN/1269/2026 Tauben am Großmarkt</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1269/2026"/>
+<summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134139#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
 <title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2245/2026 Jahresbericht 2025 der Naturschutzwacht Bezirk 8 (Kalk)</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -231,6 +266,13 @@
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/0885/2026"/>
 <summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133026#beratung-2026-11-26-Ausschuss%20Klima%2C%20Umwelt%20und%20Gr%C3%BCn</id>
+<title>Ausschuss Klima, Umwelt und Grün: „Kenntnis genommen“ – 1571/2026 Vorstellung: Konzept Kopfbäume in der Kölner Stadtlandschaft</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1571/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135962#vorlage</id>
@@ -317,13 +359,6 @@
 <summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135849#vorlage</id>
-<title>Neue Vorlage AN/1856/2026: Schutz der Biodiversität - Entfernung Sommerflieder am Bahndamm Sechzigstraße</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#AN/1856/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135836#vorlage</id>
 <title>Neue Vorlage AN/1850/2026: Masterplan Sauberkeit- RheinRäumer auch für Chorweiler</title>
 <updated>2026-11-23T00:00:00Z</updated>
@@ -406,6 +441,13 @@
 <updated>2026-11-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3199/2026"/>
 <summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135570#vorlage</id>
+<title>Neue Vorlage 3127/2026: Beantwortung einer Anfrage der Fraktion FDP-KSG aus der Sitzung der Bezirksvertretung Rodenkirchen vom 16.11.2026 (AN/1730/2026) betreffend "Kleingärten am Vorgebirgsglacisweg"</title>
+<updated>2026-11-19T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:zollstock#3127/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135775#vorlage</id>
@@ -665,47 +707,5 @@
 <updated>2026-11-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#0391/2026"/>
 <summary>Anhörung (BV) am 2026-11-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135549#vorlage</id>
-<title>Neue Vorlage 3109/2026: Grünes Klassenzimmer</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#3109/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135477#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – AN/1753/2026 Dellbrück – Schutz des Naturschutzgebietes Dellbrücker Heide</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:dellbrueck#AN/1753/2026"/>
-<summary>Entscheidung am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135445#vorlage</id>
-<title>Neue Vorlage 3037/2026: Beantwortung der Anfrage der Fraktion Die Linke, betr. neuen Bebauungspläne ohne Dachbegrünung</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#3037/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135444#vorlage</id>
-<title>Neue Vorlage 3036/2026: Beantwortung der Anfrage der Fraktion Die Linke, betr. Dachbegrünung bei neuen Bebauungsplänen</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#3036/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135362#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „ungeändert beschlossen“ – AN/1714/2026 Aufstellung von Abfalleimern in Köln-Dünnwald</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald#AN/1714/2026"/>
-<summary>Entscheidung am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135129#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 2855/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Baumpflanzungen - Steinkopfstraße, Bahnhof Mülheim und Wiener Platz, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:muelheim#2855/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-09; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

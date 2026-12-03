@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/kinder</id>
 <title>Ratsatlas Köln – Kinder, Jugend und Familie</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Kinder, Jugend und Familie (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/kinder.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/kinder-jugend-und-familie/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135821#vorlage</id>
+<title>Neue Vorlage 3315/2026: Kita Rochusstraße 145 - vorzeitige Einstellung des Betriebs</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bickendorf#3315/2026"/>
+<summary>Mitteilung BV · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136065#beratung-2026-12-01-Jugendhilfeausschuss</id>
 <title>Jugendhilfeausschuss: „Kenntnis genommen“ – 3436/2026 Sachstand zur Bewirtschaftung des Strukturförderfonds 2026 im Dezernat IV</title>
@@ -80,10 +87,10 @@
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134763#beratung-2026-12-01-Jugendhilfeausschuss</id>
-<title>Jugendhilfeausschuss: „Kenntnis genommen“ – 2618/2026 Beantwortung der Anfrage AN/1287/2026 der FDP/KSG-Fraktion zum Zustand der Kinderspielplätze in Köln</title>
+<title>Jugendhilfeausschuss: „vertagt“ – 2618/2026 Beantwortung der Anfrage AN/1287/2026 der FDP/KSG-Fraktion zum Zustand der Kinderspielplätze in Köln</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2618/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134385#beratung-2026-12-01-Jugendhilfeausschuss</id>
@@ -153,7 +160,7 @@
 <title>Neue Vorlage 2618/2026: Beantwortung der Anfrage AN/1287/2026 der FDP/KSG-Fraktion zum Zustand der Kinderspielplätze in Köln</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2618/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136010#vorlage</id>
@@ -700,12 +707,5 @@
 <updated>2026-09-29T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1287/2026"/>
 <summary>Antrag / Anfrage am 2026-09-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134257#beratung-2026-09-29-Jugendhilfeausschuss</id>
-<title>Jugendhilfeausschuss: „Kenntnis genommen“ – 2349/2026 Zwischenstand zum bezirklichen Kinder- und Jugendbeteiligungsformat Veedels-Check unter dem Titel: „HEY Porz- Check mit uns dein Veedel“</title>
-<updated>2026-09-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2349/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-09-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
