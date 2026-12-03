@@ -1099,7 +1099,8 @@ def _fehlende_datei(k, a, nacht, fehlende, lauf):
     """HTTP 404 oder 410 (`a`) auf die Datei `k` (Entscheidung 17.11.2026 (2)): zählen (`lauf["fehlende"]`, im Zustand
     `dokumente.fehlende` mit `fehlende` aus früheren Läufen derselben Nacht); endet die Nacht damit nicht, einmal je
     Nacht die Probe der accessUrl (_probe_faellig, _probe_accessurl; Entscheidung 03.12.2026 (1)): Ihre Antwort 404 oder
-    410 zählt mit, ein Erfolg nicht; ein anderer Abbruch der Probe (außer `zu_gross`, `adresse`) wird zurückgegeben und
+    410 zählt mit, ein Erfolg nicht; ein anderer Abbruch der Probe (außer `zu_gross`, `adresse` und `unlesbar`, seit der
+    Entscheidung 03.12.2026 (2): keine PDF-Kennung zählt bei der Probe nur als Ergebnis) wird zurückgegeben und
     wirkt wie bei jeder Datei. Liefert None (weiter mit der nächsten Datei) oder den Abbruch, der den Schritt beendet
     (die GRENZE_FEHLENDE_DATEI-te Antwort 404/410 dieser Nacht: dieselbe Art und dieselben Folgen wie vorher eine
     einzelne 404, mit dem Grund vorn in der Meldung)."""
@@ -1113,7 +1114,9 @@ def _fehlende_datei(k, a, nacht, fehlende, lauf):
             n += 1
             _eigener_zustand_setzen(fehlende=n)
             a = p
-        elif p is not None and p.art not in ("zu_gross", "adresse"):
+        elif p is not None and p.art not in ("zu_gross", "adresse", "unlesbar"):
+            # „unlesbar“ (keine PDF-Kennung, etwa eine HTML-Seite) ist bei der Probe nur ein Ergebnis, keine Nacht mit
+            # möglicher Sperre (Entscheidung 03.12.2026 (2), Antwort A); vermerkt in `probe_accessurl`
             return p
     if n < GRENZE_FEHLENDE_DATEI:
         return None

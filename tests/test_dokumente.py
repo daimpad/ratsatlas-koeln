@@ -770,7 +770,7 @@ def test_probe_zaehlt_zur_grenze_nur_mit_404_oder_410(oparl, monkeypatch, probe,
 
 
 def test_probe_mit_anderem_abbruch_wirkt_wie_bei_jeder_datei(oparl, monkeypatch, capsys):
-    """Antwortet die accessUrl mit 403 (oder ohne PDF-Kennung), endet die Nacht wie nach einer Datei: letzter_abbruch,
+    """Antwortet die accessUrl mit 403, endet die Nacht wie nach einer Datei: letzter_abbruch,
     Nacht mit möglicher Sperre; der Eintrag der Datei bleibt http_404, die Probe steht mit Code im Zustand."""
     pfade = _zwei_adressen(oparl, {3: (FEHLT, (403, {}, b"")), 1: (KOPF, KOPF)})
     sessionnet.fetch_all()
@@ -785,6 +785,26 @@ def test_probe_mit_anderem_abbruch_wirkt_wie_bei_jeder_datei(oparl, monkeypatch,
     assert [(x["status"], x["fehlversuche"]) for x in _eintraege()] == [("http_404", 0)]
     probe = _logzeilen(capsys.readouterr().out, "Dokumente: Probe accessUrl")
     assert len(probe) == 1 and "HTTP 403, Kopf nicht geprüft; Form " in probe[0] and _ohne_nummern(probe[0])
+
+
+def test_probe_ohne_pdf_kennung_nur_ergebnis(oparl, monkeypatch, capsys):
+    """Entscheidung 03.12.2026 (2), Antwort A: Liefert die accessUrl eine Seite ohne PDF-Kennung (etwa HTML mit 200),
+    ist das bei der Probe nur ein Ergebnis: keine Nacht mit möglicher Sperre, kein letzter_abbruch, die nächste Datei
+    wird gelesen; die Probe steht als „unlesbar“ im Zustand."""
+    html = (200, {"Content-Type": "text/html"}, b"<!doctype html><html><body>Seite</body></html>")
+    pfade = _zwei_adressen(oparl, {3: (FEHLT, html), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    capsys.readouterr()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/3.pdf", pfade[1]]
+    z = _zustand()
+    assert "letzter_abbruch" not in z and "sperre_verdacht" not in z
+    p = z["dokumente"]["probe_accessurl"]
+    assert (p["ergebnis"], p["kopf_erkannt"], z["dokumente"]["fehlende"]) == ("unlesbar", False, 1)
+    probe = _logzeilen(capsys.readouterr().out, "Dokumente: Probe accessUrl")
+    assert len(probe) == 1 and "Abbruch unlesbar" in probe[0] and _ohne_nummern(probe[0])
 
 
 def test_unlesbare_probe_im_zustand_keine_probe_in_dieser_nacht(oparl, monkeypatch, capsys):
