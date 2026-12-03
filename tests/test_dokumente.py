@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import signal
 import sqlite3
 import sys
@@ -599,6 +600,255 @@ def test_fehlende_dateien_unlesbar_wie_vorher(oparl, monkeypatch, wert):
     sessionnet._zustand_setzen("dokumente", {"nacht": "2026-11-13", "dateien": 0, "fehlende": wert})
     dokumente.schritt()
     assert _dateianfragen(oparl) == pfade[:1] and _zustand()["letzter_abbruch"]["code"] == 404
+
+
+# --- Probe der accessUrl nach HTTP 404/410 auf downloadUrl (Entscheidung des Auftraggebers 03.12.2026 (1)) ------------
+
+def _antwort(inhalt):
+    return _pdf([inhalt]) if isinstance(inhalt, list) else inhalt
+
+
+def _zwei_adressen(oparl, dateien):
+    """{i: (Antwort auf downloadUrl, Antwort auf accessUrl)} → Hauptdatei je Verwaltungsvorlage i (ungerade) mit
+    `downloadUrl` …/files/<i>.pdf und `accessUrl` …/files/a/<i>.pdf (Form wie die Einladungen in Köln); Antwort: Zeilen
+    der ersten Seite, Bytes oder (Status, Kopf, Bytes); accessUrl None: ohne accessUrl. Liefert die Pfade der
+    downloadUrl in der Reihenfolge der Auswahl (neueste zuerst)."""
+    for i, (dl, acc) in dateien.items():
+        f = _datei(oparl, i, _antwort(dl))
+        f["downloadUrl"] = f.pop("accessUrl")
+        if acc is not None:
+            oparl.dateien[f"/files/a/{i}.pdf"] = _antwort(acc)
+            f["accessUrl"] = f"{oparl.b}/files/a/{i}.pdf"
+        _vorlage(oparl, i)["mainFile"] = f
+    return [f"/files/{i}.pdf" for i in sorted(dateien, reverse=True)]
+
+
+FEHLT = (404, {}, b"")
+
+
+def _ohne_nummern(zeile):
+    """Zeile im Log ohne Nummern der Dateien und ohne Adresse des Testservers (Host, Port)."""
+    return bool(zeile) and not re.search(r"/files/(a/)?\d|127\.0\.0\.1|:\d", zeile)
+
+
+def _logzeilen(ausgabe, anfang):
+    return [z for z in ausgabe.splitlines() if z.startswith(anfang)]
+
+
+@pytest.mark.parametrize("code", [404, 410])
+def test_probe_der_accessurl_genau_einmal_je_nacht(oparl, monkeypatch, capsys, code):
+    """404 (bzw. 410) auf downloadUrl: direkt danach genau eine Anfrage an die accessUrl derselben Datei; die zweite
+    Antwort 404 derselben Nacht löst keine Probe aus. Die Probe mit Erfolg zählt nicht zur Grenze der fehlenden Dateien
+    und ändert den Eintrag der Datei nicht (weiter http_<Code>, kein Wechsel auf accessUrl); Ergebnis im Zustand und als
+    eine Zeile im Log, beide nur mit Codes und den Formen der Adressen."""
+    pfade = _zwei_adressen(oparl, {5: ((code, {}, b""), KOPF), 3: ((code, {}, b""), KOPF), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    capsys.readouterr()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/5.pdf", pfade[1], pfade[2]]
+    z = _zustand()
+    assert "letzter_abbruch" not in z and z["dokumente"]["fehlende"] == 2
+    p = z["dokumente"]["probe_accessurl"]
+    assert (p["nacht"], p["ausloeser"], p["http"], p["ergebnis"], p["status"], p["trefferart"], p["kopf_erkannt"]) \
+        == ("2026-11-13", code, "2xx", "ok", "ok", "kennung", True)
+    assert p["form_downloadUrl"] == "http://N.N.N.N:N/files/N.pdf"
+    assert p["form_accessUrl"] == "http://N.N.N.N:N/files/a/N.pdf"
+    e = {x["file"].rsplit("/", 1)[1]: (x["status"], x["kennung"]) for x in _eintraege()}
+    assert e == {"5": (f"http_{code}", ""), "3": (f"http_{code}", ""), "1": ("ok", "VI/61")}
+    aus = capsys.readouterr().out
+    probe = _logzeilen(aus, "Dokumente: Probe accessUrl")
+    assert probe == [f"Dokumente: Probe accessUrl nach {code} auf downloadUrl: HTTP 2xx, Kopf erkannt (Status ok, "
+                     "Trefferart kennung); Form downloadUrl http://N.N.N.N:N/files/N.pdf, accessUrl "
+                     "http://N.N.N.N:N/files/a/N.pdf"]
+    assert not re.search(r"\d", probe[0].split("; Form ", 1)[1])
+    formen = _logzeilen(aus, "Dokumente: Adressformen der Auswahl")
+    assert formen == ["Dokumente: Adressformen der Auswahl (3 Dateien; Ziffernfolgen als N, aus der Query nur die "
+                      "Namen): http://N.N.N.N:N/files/N.pdf: downloadUrl 3, accessUrl 0; http://N.N.N.N:N/files/a/N.pdf: "
+                      "downloadUrl 0, accessUrl 3; downloadUrl und accessUrl gleich 0, verschieden 3, nur eine oder "
+                      "keine 0"]
+    assert all(_ohne_nummern(x) for x in probe + formen)
+    assert "fehlende Dateien (HTTP 404/410): in diesem Lauf 2, in dieser Nacht 2" in _statistik()[-1]["ergebnis"]
+
+
+def test_probe_auch_ueber_zwei_laeufe_derselben_nacht_nur_einmal(oparl, monkeypatch, capsys):
+    """Ein zweiter Lauf derselben Nacht (Push, Knopfdruck) fragt keine zweite accessUrl an; in der nächsten Nacht ist
+    wieder eine Probe möglich. Die Probe zählt nicht zur Obergrenze der Dateien."""
+    pfade = _zwei_adressen(oparl, {7: (FEHLT, KOPF), 5: (FEHLT, KOPF), 3: (FEHLT, KOPF), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch, "1")
+    _wie_stadt(monkeypatch)
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/7.pdf"]
+    assert _zustand()["dokumente"]["dateien"] == 1
+    monkeypatch.setenv("RATSATLAS_PDF_MAX", "2")
+    oparl.anfragen.clear()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[1]]
+    _wie_stadt(monkeypatch, NACHT + timedelta(days=1))
+    oparl.anfragen.clear()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[2], "/files/a/3.pdf", pfade[3]]
+    assert _zustand()["dokumente"]["probe_accessurl"]["nacht"] == "2026-11-14"
+
+
+@pytest.mark.parametrize("accessurl", [
+    None,                                              # ohne accessUrl
+    "gleich",                                          # dieselbe Adresse
+    "schreibung",                                      # dieselbe Adresse in anderer Schreibung (Vergleichsform)
+    "https://fremd.example.invalid/files/a/5.pdf",     # fremder Host
+    "fremder_port",                                    # anderer Port auf demselben Host
+])
+def test_keine_probe_ohne_andere_accessurl_auf_dem_host_der_api(oparl, monkeypatch, capsys, accessurl):
+    """Keine Probe, wenn die accessUrl fehlt, in der Vergleichsform gleich der downloadUrl ist oder nicht auf dem Host
+    der OParl-API liegt (Schema, Host und Port wie config.OPARL_BODY); die Nacht verläuft wie vorher."""
+    pfade = _zwei_adressen(oparl, {5: (FEHLT, None), 3: (KOPF, None)})
+    f = _vorlage(oparl, 5)["mainFile"]
+    wert = {None: None, "gleich": f["downloadUrl"],
+            "schreibung": f["downloadUrl"].replace("/files/", "//files/./").upper().replace("HTTP://", "http://"),
+            "fremder_port": f["downloadUrl"].replace(oparl.b, oparl.b.rsplit(":", 1)[0] + ":1")}.get(accessurl,
+                                                                                                    accessurl)
+    if wert is not None:
+        f["accessUrl"] = wert
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    capsys.readouterr()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == pfade
+    assert [p for p, _, _ in oparl.anfragen if "/a/" in p or p.lower() != p] == []
+    assert "probe_accessurl" not in _zustand()["dokumente"] and _zustand()["dokumente"]["fehlende"] == 1
+    assert "Probe accessUrl" not in capsys.readouterr().out
+
+
+def test_keine_probe_nach_404_auf_eine_datei_nur_mit_accessurl(oparl, monkeypatch):
+    """Nur eine Antwort 404/410 auf die downloadUrl löst die Probe aus, nicht eine auf eine Datei, die nur eine
+    accessUrl hat (die Anfrage ging schon an die accessUrl)."""
+    _mit_dateien(oparl, {3: KOPF, 1: KOPF})
+    oparl.dateien["/files/3.pdf"] = FEHLT   # nur accessUrl: 404 wie bisher, keine Probe
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == ["/files/3.pdf", "/files/1.pdf"]
+    assert "probe_accessurl" not in _zustand()["dokumente"]
+
+
+def test_keine_probe_nach_403_auf_downloadurl(oparl, monkeypatch):
+    """Ein anderer Fehler auf die downloadUrl (403) beendet die Nacht wie bisher, ohne Probe."""
+    pfade = _zwei_adressen(oparl, {3: ((403, {}, b""), KOPF), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == pfade[:1] and _zustand()["letzter_abbruch"]["code"] == 403
+    assert "probe_accessurl" not in _zustand()["dokumente"]
+
+
+@pytest.mark.parametrize("probe, abbruch", [(KOPF, False), (FEHLT, True), ((410, {}, b""), True)])
+def test_probe_zaehlt_zur_grenze_nur_mit_404_oder_410(oparl, monkeypatch, probe, abbruch):
+    """Vier Antworten 404 auf downloadUrl und die Probe: mit Erfolg zählt sie nicht (vier fehlende, die gute Datei wird
+    gelesen); mit 404 oder 410 zählt sie mit und ist die fünfte Antwort, die die Nacht wie bisher beendet."""
+    pfade = _zwei_adressen(oparl, {9: (FEHLT, probe), 7: (FEHLT, KOPF), 5: (FEHLT, KOPF), 3: (FEHLT, KOPF),
+                                   1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    dokumente.schritt()
+    z = _zustand()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/9.pdf", *pfade[1:4]] + ([] if abbruch else [pfade[4]])
+    assert z["dokumente"]["fehlende"] == (5 if abbruch else 4)
+    assert ("letzter_abbruch" in z) == abbruch and "sperre_verdacht" not in z
+    p = z["dokumente"]["probe_accessurl"]
+    assert p["http"] == ("2xx" if not abbruch else str(probe[0])) and p["kopf_erkannt"] == (not abbruch)
+    if abbruch:
+        assert z["letzter_abbruch"]["meldung"].startswith("Dokumente: 5 Dateien mit HTTP 404 oder 410 in dieser Nacht")
+        assert _statistik()[-1]["ergebnis"].startswith("abbruch: 5 Dateien")
+    # die Datei bleibt wie vor der Probe vermerkt
+    assert {x["file"].rsplit("/", 1)[1]: x["status"] for x in _eintraege()}["9"] == "http_404"
+
+
+def test_probe_mit_anderem_abbruch_wirkt_wie_bei_jeder_datei(oparl, monkeypatch, capsys):
+    """Antwortet die accessUrl mit 403, endet die Nacht wie nach einer Datei: letzter_abbruch,
+    Nacht mit möglicher Sperre; der Eintrag der Datei bleibt http_404, die Probe steht mit Code im Zustand."""
+    pfade = _zwei_adressen(oparl, {3: (FEHLT, (403, {}, b"")), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    capsys.readouterr()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/3.pdf"]
+    z = _zustand()
+    assert z["letzter_abbruch"]["code"] == 403 and z["sperre_verdacht"]["naechte"] == 1
+    assert (z["dokumente"]["probe_accessurl"]["http"], z["dokumente"]["fehlende"]) == ("403", 1)
+    assert [(x["status"], x["fehlversuche"]) for x in _eintraege()] == [("http_404", 0)]
+    probe = _logzeilen(capsys.readouterr().out, "Dokumente: Probe accessUrl")
+    assert len(probe) == 1 and "HTTP 403, Kopf nicht geprüft; Form " in probe[0] and _ohne_nummern(probe[0])
+
+
+def test_probe_ohne_pdf_kennung_nur_ergebnis(oparl, monkeypatch, capsys):
+    """Entscheidung 03.12.2026 (2), Antwort A: Liefert die accessUrl eine Seite ohne PDF-Kennung (etwa HTML mit 200),
+    ist das bei der Probe nur ein Ergebnis: keine Nacht mit möglicher Sperre, kein letzter_abbruch, die nächste Datei
+    wird gelesen; die Probe steht als „unlesbar“ im Zustand."""
+    html = (200, {"Content-Type": "text/html"}, b"<!doctype html><html><body>Seite</body></html>")
+    pfade = _zwei_adressen(oparl, {3: (FEHLT, html), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    capsys.readouterr()
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [pfade[0], "/files/a/3.pdf", pfade[1]]
+    z = _zustand()
+    assert "letzter_abbruch" not in z and "sperre_verdacht" not in z
+    p = z["dokumente"]["probe_accessurl"]
+    assert (p["ergebnis"], p["kopf_erkannt"], z["dokumente"]["fehlende"]) == ("unlesbar", False, 1)
+    probe = _logzeilen(capsys.readouterr().out, "Dokumente: Probe accessUrl")
+    assert len(probe) == 1 and "Abbruch unlesbar" in probe[0] and _ohne_nummern(probe[0])
+
+
+def test_unlesbare_probe_im_zustand_keine_probe_in_dieser_nacht(oparl, monkeypatch, capsys):
+    pfade = _zwei_adressen(oparl, {3: (FEHLT, KOPF), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    _freigabe(monkeypatch)
+    _wie_stadt(monkeypatch)
+    sessionnet._zustand_setzen("dokumente", {"probe_accessurl": "kaputt"})
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == pfade
+    assert _zustand()["dokumente"]["probe_accessurl"] == {"nacht": "2026-11-13", "ergebnis": "unlesbar"}
+    assert "probe_accessurl unlesbar" in capsys.readouterr().err
+
+
+def test_ohne_freigabe_keine_probe(oparl, monkeypatch):
+    _zwei_adressen(oparl, {3: (FEHLT, KOPF), 1: (KOPF, KOPF)})
+    sessionnet.fetch_all()
+    monkeypatch.setenv("RATSATLAS_STADT_INFORMIERT", "ja")
+    _wie_stadt(monkeypatch)
+    dokumente.schritt()
+    assert _dateianfragen(oparl) == [] and not config.DOKUMENTE.exists()
+
+
+@pytest.mark.parametrize("url, form", [
+    ("https://buergerinfo.example.invalid/oparl/bodies/x/downloadfiles/1234.pdf",
+     "https://buergerinfo.example.invalid/oparl/bodies/x/downloadfiles/N.pdf"),
+    ("https://h.example.invalid:8443/a/9001_2026.pdf?id=9001&typ=a#s1", "https://h.example.invalid:N/a/N_N.pdf?id&typ"),
+    ("https://nutzer:geheim7@h.example.invalid/x٣.pdf", "https://h.example.invalid/xN.pdf"),
+    (None, "(fehlt)"), ("", "(fehlt)"), ("http://[::1", "(unlesbar)"),
+])
+def test_adressform_ohne_nummern(url, form):
+    assert dokumente.adressform(url) == form
+
+
+def test_adressformen_der_auswahl_ohne_anfrage():
+    k = [{"downloadUrl": f"https://h.example.invalid/d/{i}.pdf", "accessUrl": a}
+         for i, a in ((1, "https://h.example.invalid/d/1.pdf"), (2, "https://h.example.invalid/d/a/2.pdf"), (3, None))]
+    text = dokumente.adressformen_text(k)
+    assert text == ("Adressformen der Auswahl (3 Dateien; Ziffernfolgen als N, aus der Query nur die Namen): "
+                    "https://h.example.invalid/d/N.pdf: downloadUrl 3, accessUrl 1; (fehlt): downloadUrl 0, accessUrl 1; "
+                    "https://h.example.invalid/d/a/N.pdf: downloadUrl 0, accessUrl 1; downloadUrl und accessUrl gleich 1, "
+                    "verschieden 1, nur eine oder keine 1")
+    viele = [{"downloadUrl": f"https://h.example.invalid/{'x' * i}/1.pdf", "accessUrl": None} for i in range(1, 12)]
+    assert "4 weitere Formen: downloadUrl 4, accessUrl 0" in dokumente.adressformen_text(viele)
 
 
 # --- Erste Nacht mit Dokumenten (Entscheidung des Auftraggebers 17.11.2026 (3)) --------------------------------------

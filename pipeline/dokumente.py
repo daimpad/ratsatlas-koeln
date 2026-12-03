@@ -43,6 +43,20 @@ Nacht mit möglicher Sperre; die Warnung nennt den Grund (vielleicht hat sich di
 abruf.get_datei, get_json und der Abruf der Metadaten brechen bei 404 weiter sofort ab. Jede Datei zählt wie bisher
 zur Obergrenze.
 
+Probe der accessUrl (Entscheidung 03.12.2026 (1), nach der Nacht zum 3.12.2026 mit fünf Antworten 404 auf
+`downloadUrl`): Endet die Anfrage auf `downloadUrl` einer Datei mit HTTP 404 oder 410, endet die Nacht damit nicht
+(weniger als GRENZE_FEHLENDE_DATEI) und hat die Datei eine `accessUrl`, die in der Vergleichsform _adresse anders
+lautet und auf dem Host der OParl-API liegt (auf_oparl_host), wird direkt danach genau einmal je Nacht (über alle
+Dateien und Läufe; vermerkt im Zustand unter `dokumente.probe_accessurl` vor dem Senden) die `accessUrl` derselben
+Datei angefragt, nach derselben Abrufpolitik (abruf.get_datei) und mit demselben Prüfprozess. Vermerkt werden nur
+HTTP-Code, Ergebnis der Prüfung (Status, Trefferart, ob eine Kennung erkannt wurde) und die Form beider Adressen
+(adressform: Ziffernfolgen als „N“, aus der Query nur die Namen), im Zustand und als eine Zeile im Log. Die Probe zählt
+nicht zur Obergrenze (eine Anfrage zusätzlich je Nacht); eine Antwort 404 oder 410 der Probe zählt zur Grenze der
+fehlenden Dateien, ein Erfolg nicht. Der Eintrag der Datei bleibt `http_404` bzw. `http_410`, der Schritt fragt weiter
+`downloadUrl` vor `accessUrl` an (kein Wechsel ohne Entscheidung des Auftraggebers). Andere Abbrüche der Probe wirken
+wie bei jeder Datei (Zeitfenster, Sperrsignale, Abbruch der Nacht), ohne den Eintrag der Datei zu ändern. Dazu nennt
+das Log ohne Anfrage die Verteilung der Adressformen über die Auswahl (adressformen_text).
+
 Obergrenze: höchstens 300 Dateien je Nacht (HOECHSTENS_VORGABE, Entscheidung 13.11.2026 (c), Brief an die Stadt
 Punkt 4); RATSATLAS_PDF_MAX kann sie nur senken (leer oder nicht gesetzt: 300; über 300: 300; 0, negativ oder
 unlesbar: keine Anfrage; Prüfung stj). Erste Nacht mit Dokumenten (Entscheidung 17.11.2026 (3)): Solange
@@ -137,6 +151,11 @@ ERSTE_NACHT = 100
 # Art in derselben Nacht beendet den Schritt wie vorher eine einzelne (Entscheidung 17.11.2026 (2)); keine Variable
 FEHLENDE_DATEI_HTTP = (404, 410)
 GRENZE_FEHLENDE_DATEI = 5
+# Probe der accessUrl nach HTTP 404/410 auf downloadUrl: höchstens eine je Nacht (Entscheidung 03.12.2026 (1)); Eintrag
+# im Zustand unter `dokumente`, und Formen der Adressen in Log und Zustand (adressform)
+PROBE = "probe_accessurl"
+FORMEN_IM_LOG = 8   # Adressformen je Zeile der Verteilung (adressformen_text), der Rest zusammengefasst
+RE_ZIFFERN = re.compile(r"\d+")   # alle Ziffern (auch außerhalb von ASCII)
 # Rückstand nur aus der laufenden Wahlperiode: Verwaltungsvorlagen mit Datum ab dem 01.11.2025 (Beginn der Wahlperiode
 # des Rates in NRW; Entscheidung 17.11.2026 (4)); ältere Jahre erst nach eigener Entscheidung und Absprache mit der
 # Stadt, daher keine Variable
@@ -600,6 +619,50 @@ def _dateiadressen(p):
     return aus
 
 
+def adressform(url):
+    """Form einer Adresse für Log und Zustand (Entscheidung 03.12.2026 (1)), ohne Nummern: Schema, Host (mit Port) und
+    Pfad, jede Ziffernfolge als „N“, aus der Query nur die Namen der Parameter (ohne Werte), ohne Zugangsdaten und
+    Fragment; höchstens 200 Zeichen. „(fehlt)“ ohne Adresse, „(unlesbar)“ für eine unlesbare."""
+    if not isinstance(url, str) or not url.strip():
+        return "(fehlt)"
+    try:
+        t = urllib.parse.urlsplit(url.strip())
+        netz = (t.hostname or "") + (f":{t.port}" if t.port is not None else "")
+    except ValueError:
+        return "(unlesbar)"
+    namen = [x.partition("=")[0] for x in t.query.split("&") if x]
+    form = ((f"{t.scheme}://{netz}" if t.scheme or netz else "") + t.path
+            + ("?" + "&".join(namen) if namen else ""))
+    return RE_ZIFFERN.sub("N", form)[:200]
+
+
+def adressformen_text(kandidaten):
+    """Verteilung der Adressformen (adressform) über die Auswahl, ohne Anfrage und ohne Nummern (Entscheidung
+    03.12.2026 (1)): je Form die Zahl der Dateien mit dieser `downloadUrl` und mit dieser `accessUrl` (häufigste zuerst,
+    höchstens FORMEN_IM_LOG, der Rest zusammengefasst) und wie oft beide gleich sind (Vergleichsform _adresse)."""
+    dl, acc = Counter(), Counter()
+    gleich = verschieden = einzeln = 0
+    for k in kandidaten:
+        d, a = k.get("downloadUrl"), k.get("accessUrl")
+        dl[adressform(d)] += 1
+        acc[adressform(a)] += 1
+        ad, aa = _adresse(d), _adresse(a)
+        if ad and aa:
+            gleich += ad == aa
+            verschieden += ad != aa
+        else:
+            einzeln += 1
+    formen = sorted(set(dl) | set(acc), key=lambda f: (-(dl[f] + acc[f]), f))
+    teile = [f"{f}: downloadUrl {dl[f]}, accessUrl {acc[f]}" for f in formen[:FORMEN_IM_LOG]]
+    rest = formen[FORMEN_IM_LOG:]
+    if rest:
+        teile.append(f"{len(rest)} weitere Formen: downloadUrl {sum(dl[f] for f in rest)}, accessUrl "
+                     f"{sum(acc[f] for f in rest)}")
+    return (f"Adressformen der Auswahl ({len(kandidaten)} Dateien; Ziffernfolgen als N, aus der Query nur die Namen): "
+            + ("; ".join(teile) or "keine") + f"; downloadUrl und accessUrl gleich {gleich}, verschieden {verschieden}, "
+            f"nur eine oder keine {einzeln}")
+
+
 def auswahl(roh, orgs, beratungen, eintraege):
     """Dateien zum Lesen, neueste zuerst, und Zähler der Gründe, aus denen Vorlagen oder Dateien nicht in Frage kommen
     (GRUENDE). `roh`: Vorlagen wie in papers.jsonl; `orgs`: organizations.json; `beratungen`: Zeilen aus
@@ -740,7 +803,8 @@ def _eigener_zustand(z, jetzt, grenze):
     """Eintrag `dokumente` im Zustand vorsichtig lesen: unlesbare Nacht oder Zahl → in dieser Nacht ausgeschöpft
     (`grenze`); unlesbare Zahl der fehlenden Dateien (`fehlende`, HTTP 404/410) → GRENZE_FEHLENDE_DATEI − 1 (die
     nächste solche Antwort in dieser Nacht beendet den Schritt, wie vor dem 17.11.2026 jede); unlesbare Zählung der
-    Verdachtsnächte → VERDACHT_NAECHTE, unlesbarer Zeitpunkt → jetzt. Liefert (Eintrag, Meldungen)."""
+    Verdachtsnächte → VERDACHT_NAECHTE, unlesbarer Zeitpunkt → jetzt; unlesbare Probe der accessUrl (PROBE) → in
+    dieser Nacht schon erfolgt. Liefert (Eintrag, Meldungen)."""
     d = z.get(SCHLUESSEL)
     if d is None:
         return {}, []
@@ -759,6 +823,11 @@ def _eigener_zustand(z, jetzt, grenze):
         meldungen.append(f"{SCHLUESSEL}.fehlende unlesbar, gilt als {GRENZE_FEHLENDE_DATEI - 1} (die nächste Antwort "
                          "404 oder 410 in dieser Nacht beendet den Schritt)")
         d["fehlende"] = GRENZE_FEHLENDE_DATEI - 1
+    p = d.get(PROBE)
+    if PROBE in d and not (isinstance(p, dict) and isinstance(p.get("nacht"), str)):
+        # vorsichtig: gilt in dieser Nacht als erfolgt (keine Probe), in der nächsten Nacht wieder eine
+        meldungen.append(f"{SCHLUESSEL}.{PROBE} unlesbar, gilt in dieser Nacht als erfolgt")
+        d[PROBE] = {"nacht": _nacht(jetzt), "ergebnis": "unlesbar"}
     v = d.get("verdacht")
     if v is not None:
         if not isinstance(v, dict):
@@ -958,6 +1027,7 @@ def _lauf(zeile):
               f"17.11.2026 (1) und (6)); {gruende['ohne_datei']} Verwaltungsvorlagen ohne mainFile und ohne PDF-Datei "
               f"in auxiliaryFile; {gruende['nur_uebergangen']} Verwaltungsvorlagen ohne Datei, weil alle PDF-Dateien "
               "das Wort „Vorlage“ und eine andere Nummer NNNN/JJJJ tragen; " + _regel_text(kandidaten))
+    print("Dokumente: " + adressformen_text(kandidaten))   # ohne Anfrage (Entscheidung 03.12.2026 (1))
     rest = max(grenze - schon, 0)
     lauf = {"ergebnisse": [], "versucht": 0, "quellen": Counter(), "zweige": Counter(), "fehlende": 0}
     ergebnis = f"übersprungen: Obergrenze dieser Nacht erreicht ({schon} von höchstens {grenze})"
@@ -1009,15 +1079,9 @@ def _lesen(auswahl_, nacht, schon, lauf, zeile, fehlende=0):
             if a.art in ("zu_gross", "adresse"):
                 continue
             if a.art == "http" and a.code in FEHLENDE_DATEI_HTTP:   # liegt an der Datei, kein Sperrsignal
-                lauf["fehlende"] += 1
-                n = fehlende + lauf["fehlende"]
-                _eigener_zustand_setzen(fehlende=n)
-                if n < GRENZE_FEHLENDE_DATEI:
+                a = _fehlende_datei(k, a, nacht, fehlende, lauf)
+                if a is None:
                     continue   # nächste Datei im festen Abstand (abruf._anfrage), ohne letzter_abbruch
-                # dieselbe Art und dieselben Folgen wie vorher eine einzelne 404, mit dem Grund vorn in der Meldung
-                a = abruf.Abbruch(f"{n} Dateien mit HTTP 404 oder 410 in dieser Nacht (Grenze {GRENZE_FEHLENDE_DATEI}; "
-                                  f"vielleicht hat sich die Form der Adressen geändert), zuletzt {a}", a.art, a.ziel,
-                                  a.code, a.nicht_vor)
             if a.art == "zeitfenster":
                 return f"unterbrochen: Zeitfenster endete ({a})"
             meldung = _abbruch_vermerken(a, abruf.uhr())
@@ -1029,6 +1093,93 @@ def _lesen(auswahl_, nacht, schon, lauf, zeile, fehlende=0):
     if gelesen:   # ein Lauf ohne Abbruch mit gelesener Datei setzt die eigene Zählung zurück
         _eigener_zustand_setzen(verdacht=None)
     return "ok"
+
+
+def _fehlende_datei(k, a, nacht, fehlende, lauf):
+    """HTTP 404 oder 410 (`a`) auf die Datei `k` (Entscheidung 17.11.2026 (2)): zählen (`lauf["fehlende"]`, im Zustand
+    `dokumente.fehlende` mit `fehlende` aus früheren Läufen derselben Nacht); endet die Nacht damit nicht, einmal je
+    Nacht die Probe der accessUrl (_probe_faellig, _probe_accessurl; Entscheidung 03.12.2026 (1)): Ihre Antwort 404 oder
+    410 zählt mit, ein Erfolg nicht; ein anderer Abbruch der Probe (außer `zu_gross`, `adresse` und `unlesbar`, seit der
+    Entscheidung 03.12.2026 (2): keine PDF-Kennung zählt bei der Probe nur als Ergebnis) wird zurückgegeben und
+    wirkt wie bei jeder Datei. Liefert None (weiter mit der nächsten Datei) oder den Abbruch, der den Schritt beendet
+    (die GRENZE_FEHLENDE_DATEI-te Antwort 404/410 dieser Nacht: dieselbe Art und dieselben Folgen wie vorher eine
+    einzelne 404, mit dem Grund vorn in der Meldung)."""
+    lauf["fehlende"] += 1
+    n = fehlende + lauf["fehlende"]
+    _eigener_zustand_setzen(fehlende=n)
+    if n < GRENZE_FEHLENDE_DATEI and _probe_faellig(k, nacht):
+        p = _probe_accessurl(k, nacht, a.code)
+        if p is not None and p.art == "http" and p.code in FEHLENDE_DATEI_HTTP:
+            lauf["fehlende"] += 1
+            n += 1
+            _eigener_zustand_setzen(fehlende=n)
+            a = p
+        elif p is not None and p.art not in ("zu_gross", "adresse", "unlesbar"):
+            # „unlesbar“ (keine PDF-Kennung, etwa eine HTML-Seite) ist bei der Probe nur ein Ergebnis, keine Nacht mit
+            # möglicher Sperre (Entscheidung 03.12.2026 (2), Antwort A); vermerkt in `probe_accessurl`
+            return p
+    if n < GRENZE_FEHLENDE_DATEI:
+        return None
+    return abruf.Abbruch(f"{n} Dateien mit HTTP 404 oder 410 in dieser Nacht (Grenze {GRENZE_FEHLENDE_DATEI}; "
+                         f"vielleicht hat sich die Form der Adressen geändert), zuletzt {a}", a.art, a.ziel, a.code,
+                         a.nicht_vor)
+
+
+def _probe_faellig(k, nacht):
+    """Probe der accessUrl nach HTTP 404/410 auf die downloadUrl der Datei `k` (Entscheidung 03.12.2026 (1))? Nur wenn
+    die Anfrage an `downloadUrl` ging, die Datei eine `accessUrl` hat, die in der Vergleichsform (_adresse) anders lautet
+    und auf dem Host der OParl-API liegt (auf_oparl_host: Schema, Host und Port wie config.OPARL_BODY), und in dieser
+    Nacht noch keine Probe vermerkt ist (`dokumente.probe_accessurl.nacht`; unlesbar: keine)."""
+    dl, acc = k.get("downloadUrl"), k.get("accessUrl")
+    if not (isinstance(dl, str) and dl and k.get("url") == dl and isinstance(acc, str) and acc):
+        return False
+    if _adresse(acc) is None or _adresse(acc) == _adresse(dl) or not auf_oparl_host(acc):
+        return False
+    d = sessionnet._zustand().get(SCHLUESSEL)
+    p = d.get(PROBE) if isinstance(d, dict) else None
+    if p is None:
+        return True
+    return isinstance(p, dict) and isinstance(p.get("nacht"), str) and p["nacht"] != nacht
+
+
+def _probe_accessurl(k, nacht, ausloeser):
+    """Die accessUrl der Datei `k` einmal anfragen und prüfen wie eine Datei (abruf.get_datei, pruefen; Entscheidung
+    03.12.2026 (1)), ohne den Eintrag der Datei zu ändern. Vor dem Senden im Zustand vermerkt (`dokumente.
+    probe_accessurl` mit der Nacht: höchstens eine Probe je Nacht, auch nach einem Absturz), danach mit dem Ergebnis:
+    `http` („2xx“ bei Erfolg, sonst der Code oder leer), `ergebnis` („ok“ oder die Art des Abbruchs), `status` und
+    `trefferart` des Prüfprozesses, `kopf_erkannt` (Kennung erkannt), die Formen beider Adressen (adressform) und der
+    auslösende Code; dazu eine Zeile im Log ohne Nummern. Die Antwort bleibt nur im Arbeitsspeicher und wird verworfen.
+    Liefert None (Erfolg) oder den Abbruch der Probe."""
+    eintrag = {"nacht": nacht, "zeit": abruf.uhr().isoformat(timespec="seconds"), "ausloeser": ausloeser,
+               "form_downloadUrl": adressform(k["downloadUrl"]), "form_accessUrl": adressform(k["accessUrl"])}
+    _eigener_zustand_setzen(**{PROBE: {**eintrag, "ergebnis": "gesendet"}})
+    daten, fehler = None, None
+    try:
+        daten = abruf.get_datei(k["accessUrl"], MAX_BYTES, LESEFRIST)
+        e = pruefen(daten)
+        ergebnis = {"http": "2xx", "ergebnis": "ok", "status": e["status"], "trefferart": e["trefferart"],
+                    "kopf_erkannt": e["status"] == "ok" and e["trefferart"] in pdfkopf.MIT_KENNUNG}
+    except abruf.Abbruch as a:
+        fehler = a
+        ergebnis = {"http": str(a.code) if a.art == "http" and isinstance(a.code, int) else "",
+                    "ergebnis": a.art or "abbruch", "status": "", "trefferart": "", "kopf_erkannt": False}
+    finally:
+        daten = None   # nur im Arbeitsspeicher, nach der Prüfung verworfen (auch bei einem Fehler)
+    _eigener_zustand_setzen(**{PROBE: {**eintrag, **ergebnis}})
+    if fehler is None:
+        kopf = ("Kopf erkannt" if ergebnis["kopf_erkannt"] else "Kopf nicht erkannt") + \
+            f" (Status {ergebnis['status']}" + (f", Trefferart {ergebnis['trefferart']})" if ergebnis["trefferart"]
+                                                 else ")")
+        antwort = "HTTP 2xx"
+    else:
+        kopf = "Kopf nicht geprüft"
+        antwort = (f"HTTP {ergebnis['http']}" if ergebnis["http"]
+                   else f"ohne HTTP-Status (Abbruch {ergebnis['ergebnis']})")
+        if fehler.art == "http" and fehler.code in FEHLENDE_DATEI_HTTP:
+            kopf += ", zählt zur Grenze der fehlenden Dateien"
+    print(f"Dokumente: Probe accessUrl nach {ausloeser} auf downloadUrl: {antwort}, {kopf}; Form downloadUrl "
+          f"{eintrag['form_downloadUrl']}, accessUrl {eintrag['form_accessUrl']}")
+    return fehler
 
 
 def _abbruch_status(a):
