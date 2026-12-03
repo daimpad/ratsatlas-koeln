@@ -50,7 +50,7 @@ const OHNE_TOR = ["thema/sicherheit-und-ordnung/"];   // ohne Fachausschuss: kei
 const SPRUNGZIELE = ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"];
 // Legende; die Einträge der Sammelmarken nur, wenn das Bild welche zeigt, die Nummer im Punkt nur mit einzelnen
 // Punkten (pipeline/prozessbild.py, legende)
-const legende = (einzeln, punkte, sitzungen) => ["entschieden", "beraten, ohne abschließende Entscheidung", "offen",
+const legende = (einzeln, punkte, sitzungen) => ["entschieden", "zurückgezogen", "beraten, ohne abschließende Entscheidung", "offen",
   ...(einzeln ? ["Zahl im Punkt: Nummer in der Liste der Beschlüsse und Anträge"] : []),
   ...(punkte ? ["mehrere Beschlüsse und Anträge an nahen Tagen (Zahl: Anzahl)"] : []), "nächste öffentliche Sitzung",
   ...(sitzungen ? ["mehrere Sitzungen an nahen Tagen (Zahl: Anzahl)"] : []), "Datenstand"];

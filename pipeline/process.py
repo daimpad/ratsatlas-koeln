@@ -24,11 +24,18 @@ SONDER_TYPES = {
     "Eilentscheidung HA": "Eilentscheidung im Hauptausschuss",
 }
 NICHTOEFFENTLICH_TYPE = "Tagesordnungspunkte in nichtöffentlicher Sitzung"
-SCHLEIFE = ("vertagt", "verwiesen", "nicht aufgenommen", "weitere Lesung")
+# „zurückgestellt“ seit der Entscheidung 02.12.2026 (2): wie eine Schleife, kein abschließendes Ergebnis (im Lauf in der
+# Nacht zum 1.12.2026 an 9.789 Stationen von 5.617 Vorlagen; bei mindestens 231 ergab es allein den Stand „entschieden“)
+SCHLEIFE = ("vertagt", "verwiesen", "nicht aufgenommen", "weitere Lesung", "zurückgestellt")
 # Ergebnisse, die eine Beratung abschließen, ohne dass das Gremium entschieden hat (Code-Prüfung 24.10.2026:
 # „nicht abgestimmt“ einer entscheidenden Beratung galt als Entscheidung, 326 Vorlagen)
 KEIN_BESCHLUSS = ("nicht abgestimmt", "ohne Votum")
 VOLLZUG = ("beschlossen",)
+# Rückzug einer Vorlage (Entscheidung 02.12.2026 (2), Antwort „A: eigener Stand“): Ergebnis mit „zurückgezogen“; in den
+# Daten des Laufs in der Nacht zum 1.12.2026 nur „endgültig zurückgezogen“ (931 Stationen entscheidender Beratungen, 17
+# anderer). Ein Rückzug ist abschließend (is_final), entscheidet die Vorlage aber nicht (entscheidet); ist er das
+# Ergebnis, das zählt, ist der Stand „zurückgezogen“ (stand)
+RUECKZUG = ("zurückgezogen",)
 
 # Erläuterungen; in den Exporten steht nur der Schlüssel (`note`), die Texte stehen in der Seite.
 NOTES = {
@@ -101,15 +108,40 @@ def zaehlende(kennungen, tage, abgesagt=None):
 
 
 def is_final(result):
-    """Ergebnis, das die Beratung abschließt (nicht vertagt, verwiesen, nicht aufgenommen)."""
+    """Ergebnis, das die Beratung abschließt (nicht vertagt, verwiesen, nicht aufgenommen, zurückgestellt: SCHLEIFE)."""
     return bool(result) and not any(k in result for k in SCHLEIFE)
+
+
+def ist_rueckzug(result):
+    """Ob ein Ergebnis ein Rückzug der Vorlage ist (RUECKZUG, Entscheidung 02.12.2026 (2))."""
+    return bool(result) and any(k in result for k in RUECKZUG)
+
+
+def rueckzug(x):
+    """Ob ein Eintrag der Beratungsfolge die Vorlage zurückzieht: eine entscheidende Beratung, deren Ergebnis ein
+    Rückzug ist (ist_rueckzug). Bedingung für den Stand „zurückgezogen“ (stand) und das Ende des Weges bei diesem Stand
+    (path_key)."""
+    return bool(x["authoritative"]) and ist_rueckzug(x["result"])
 
 
 def entscheidet(x):
     """Ob ein Eintrag der Beratungsfolge die Vorlage entscheidet: eine entscheidende Beratung mit abschließendem
-    Ergebnis (is_final), das keine Beratung ohne Beschluss ist (KEIN_BESCHLUSS). Bedingung für den Stand „entschieden“
-    (stand) und für das Ende des Weges bei diesem Stand (path_key, Entscheidungen 18.11.2026 (1) (A) und (2) (A2))."""
-    return bool(x["authoritative"]) and is_final(x["result"]) and not any(k in x["result"] for k in KEIN_BESCHLUSS)
+    Ergebnis (is_final), das keine Beratung ohne Beschluss ist (KEIN_BESCHLUSS) und kein Rückzug (RUECKZUG, seit der
+    Entscheidung 02.12.2026 (2)). Bedingung für den Stand „entschieden“ (stand) und für das Ende des Weges bei diesem
+    Stand (path_key, Entscheidungen 18.11.2026 (1) (A) und (2) (A2))."""
+    return (bool(x["authoritative"]) and is_final(x["result"]) and not any(k in x["result"] for k in KEIN_BESCHLUSS)
+            and not ist_rueckzug(x["result"]))
+
+
+def letztes_ergebnis(eintraege):
+    """Eintrag mit Ergebnis, der unter `eintraege` (in ihrer Reihenfolge in der Beratungsfolge, je mit `start_date` und
+    `cancelled`, wo bekannt) zuletzt zählt: nach massgeblich über die Einträge mit Ergebnis (spätester Sitzungstag, bei
+    gleichem Tag der spätere; ohne Sitzungstag am Ende dieser; Einträge abgesagter Sitzungen nur, wenn alle abgesagt
+    sind). None ohne Eintrag mit Ergebnis."""
+    mit = [x for x in eintraege if x.get("result")]
+    if not mit:
+        return None
+    return mit[massgeblich([local_day(x.get("start_date")) for x in mit], [x.get("cancelled") for x in mit])]
 
 
 def initiation_kind(paper_type):
@@ -236,7 +268,8 @@ def _schritte(p):
         out.append({"typ": "folgevorlage", "label": sub["paper_type"], "status": "belegt",
                     "date": sub.get("date"), "source": config.QUELLE_OPARL, "reference": sub["reference"],
                     "title": sub["name"], "note": "datum_vor_vorlage" if early else None})
-    if decided:
+    # ohne Umsetzung bei einer zurückgezogenen Vorlage, auch nach einem früheren Beschluss (Entscheidung 02.12.2026 (2))
+    if decided and p.get("stand") != "zurückgezogen":
         out.append({"typ": "vollzug", "label": "Umsetzung durch die Verwaltung", "status": "unklar",
                     "date": None, "note": "vollzug"})
 
@@ -259,15 +292,20 @@ def _schritte(p):
     return [(s, station.get(id(s))) for s in head + mid + tail]
 
 
-STAENDE = ("entschieden", "beraten, ohne Entscheidung", "in Beratung", "offen", "ohne Beratungsfolge")
+STAENDE = ("entschieden", "zurückgezogen", "beraten, ohne Entscheidung", "in Beratung", "offen", "ohne Beratungsfolge")
 
 
 def stand(p):
     """Stand des Verfahrens (STAENDE):
-    - entschieden: eine entscheidende Beratung hat ein abschließendes Ergebnis
+    - zurückgezogen: das Ergebnis, das zuletzt zählt (letztes_ergebnis), ist ein Rückzug in einer entscheidenden
+      Beratung (rueckzug; Entscheidung 02.12.2026 (2)); folgt dem Rückzug eine Beratung mit Ergebnis, gilt er nicht
+      als Stand und entscheidet nicht (entscheidet), der Stand folgt dann den übrigen Regeln
+    - entschieden: eine entscheidende Beratung hat ein abschließendes Ergebnis (entscheidet; kein Rückzug, nicht
+      „zurückgestellt“, das seit derselben Entscheidung wie „vertagt“ nicht abschließt)
     - beraten, ohne Entscheidung: alle Beratungen abgeschlossen, keine davon entscheidend
       (z. B. Mitteilungen und Stellungnahmen, die zur Kenntnis genommen wurden)
-    - in Beratung: mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt
+    - in Beratung: mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt (auch
+      zurückgestellt)
     - offen: noch keine Beratung mit Ergebnis
     Bei einer Kennung mehrfach in derselben Vorlage übergibt export._paper_detail nur den Eintrag, der zählt
     (massgeblich), nach einer Vertagung also den neuen Termin, ohne Einträge abgesagter Sitzungen, außer alle sind
@@ -275,6 +313,9 @@ def stand(p):
     s = p["process"]
     if not s:
         return "ohne Beratungsfolge"
+    letzte = letztes_ergebnis(s)
+    if letzte is not None and rueckzug(letzte):
+        return "zurückgezogen"
     if any(entscheidet(x) for x in s):
         return "entschieden"
     if not any(x["result"] for x in s):
@@ -310,7 +351,13 @@ def path_key(p, kennungen):
       oder ohne Ergebnis; vorher das Ergebnis des Eintrags nach der Stelle); ist er entscheidend und hat ein Ergebnis,
       dessen Ergebnis wie bisher.
     Damit widersprechen sich Stand und Ende nach dem Aufbau nicht mehr (in check sind die ersten beiden Zahlen der
-    Zeile „Stand und Ende des Weges …“ und die erste Zahl der Zeile danach 0)."""
+    Zeile „Stand und Ende des Weges …“ und die erste Zahl der Zeile danach 0).
+    Seit der Entscheidung 02.12.2026 (2) (Stand „zurückgezogen“, stand): Ist der Stand der zählenden Einträge
+    „zurückgezogen“, ist das Ende der Rückzug wörtlich (Ergebnis des Eintrags nach letztes_ergebnis). Ein Rückzug
+    entscheidet nicht (entscheidet): Bei Stand „entschieden“ weicht ein Rückzug am Ende nach (A2) der Entscheidung; bei
+    anderem Stand ist das Ende nach (B2) der Stand, wenn der zählende Eintrag der Kennung des Endes ein Rückzug ist (ein
+    Rückzug, dem eine Beratung mit Ergebnis folgt). „zurückgestellt“ schließt nicht ab (SCHLEIFE) und wird bei Stand
+    „entschieden“ wie „vertagt“ durch die Entscheidung ersetzt (A)."""
     stations = [f"{s['gremium'] or '?'} ({s['role'] or '?'})" for s in p["process"]]
     tage = [local_day(s["start_date"]) for s in p["process"]]
     abgesagt = [s.get("cancelled") for s in p["process"]]
@@ -323,11 +370,14 @@ def path_key(p, kennungen):
             final = z["result"] if z["authoritative"] and z["result"] else s["result"]
             break
     entscheidend = sorted(i for i in zaehlt.values() if entscheidet(p["process"][i]))
-    if entscheidend:
+    zaehlend = [p["process"][i] for i in sorted(set(zaehlt.values()))]
+    if stand({"process": zaehlend}) == "zurückgezogen":
+        final = letztes_ergebnis(zaehlend)["result"]
+    elif entscheidend:
         if not entscheidet({"authoritative": True, "result": final}):
             final = p["process"][entscheidend[massgeblich([tage[i] for i in entscheidend],
                                                           [abgesagt[i] for i in entscheidend])]]["result"]
-    elif z is not None and not (z["authoritative"] and z["result"]):
+    elif z is not None and (not (z["authoritative"] and z["result"]) or rueckzug(z)):
         final = None
     # Stand wie im Export (export._paper_detail: bei einer Kennung mehrfach in derselben Vorlage nach dem Eintrag, der
     # zählt, massgeblich)

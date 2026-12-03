@@ -125,9 +125,10 @@ def test_stand_balken_und_legende_als_html():
     assert '<ul class="pb-balken">' in b and '<p class="pb-legende">' in b
     assert b.count("<li>") == len(d["straenge"])
     lg = prozessbild.legende()
-    assert lg.count("<li>") == 5 and lg.count('aria-hidden="true"') == 5
-    for text in ("entschieden", "beraten, ohne abschließende Entscheidung", "offen", "nächste öffentliche Sitzung",
-                 "Datenstand"):
+    # seit der Entscheidung 02.12.2026 (2) mit „zurückgezogen“ (gestrichelter Rand)
+    assert lg.count("<li>") == 6 and lg.count('aria-hidden="true"') == 6 and lg.count('stroke-dasharray="3 2"') == 1
+    for text in ("entschieden", "zurückgezogen", "beraten, ohne abschließende Entscheidung", "offen",
+                 "nächste öffentliche Sitzung", "Datenstand"):
         assert text in lg
 
 

@@ -16,7 +16,7 @@
 
 export function gruppe(ergebnis) {
   const e = ergebnis || "";
-  if (/vertagt|nicht aufgenommen|nicht behandelt/i.test(e)) return "vertagt";
+  if (/vertagt|zurückgestellt|nicht aufgenommen|nicht behandelt/i.test(e)) return "vertagt";
   if (/abgelehnt/i.test(e)) return "abgelehnt";
   if (/beschlossen|zugestimmt/i.test(e)) return "beschlossen";
   if (/Kenntnis/i.test(e)) return "zur Kenntnis";
@@ -46,6 +46,9 @@ export function kontext(p, today) {
     const g = gruppe((dec.length ? dec[dec.length - 1] : results[results.length - 1])?.result);
     status = "abgeschlossen";
     abschluss = g === "offen" || g === "vertagt" ? null : g;
+  } else if (p.stand === "zurückgezogen") {   // Entscheidung 02.12.2026 (2)
+    status = "abgeschlossen";
+    abschluss = "erledigt";
   } else if (p.stand === "beraten, ohne Entscheidung") {
     if (last === "vertagt") status = "vertagt";
   } else if (p.stand === "in Beratung" || p.stand === "offen") {
@@ -63,8 +66,10 @@ export function kontext(p, today) {
   const dates = [p.date, ...berat.map((s) => s.date)].filter(Boolean).sort();
   if ((status === "offen" || status === "vertagt") && !termin && dates.length && dates[dates.length - 1] < addDays(today, -365)) status = "unklar";
   // wie im Original: eine spätere Beratung hält den Vorgang offen; ein Beschluss geht der Kenntnisnahme vor
-  if (status === "abgeschlossen" && termin) { status = "offen"; abschluss = null; }
-  if ((abschluss === "zur Kenntnis" || abschluss === "erledigt")
+  // außer bei Stand „zurückgezogen“: immer abgeschlossen, auch mit späterem Termin ohne Ergebnis (Antwort (3) A zur
+  // Entscheidung 02.12.2026 (2))
+  if (status === "abgeschlossen" && termin && p.stand !== "zurückgezogen") { status = "offen"; abschluss = null; }
+  if ((abschluss === "zur Kenntnis" || abschluss === "erledigt") && p.stand !== "zurückgezogen"
     && results.some((s) => s.typ === "entscheidung" && gruppe(s.result) === "beschlossen")) abschluss = "beschlossen";
   const names = [...new Set(berat.map((s) => s.label).filter(Boolean))];
   const bvs = names.filter((n) => gremienart(n) === "Bezirksvertretungen");
