@@ -137,7 +137,7 @@ def _adresse():
 
 
 def _vorlage(nr, titel, art, **felder):
-    p = {"id": f"{B}/papers/eil-{nr}", "reference": f"{9000 + nr}/2026", "name": titel, "paperType": art,
+    p = {"id": f"{B}/papers/eil-{nr}", "reference": f"{9500 + nr}/2026", "name": titel, "paperType": art,
          "date": "2026-10-01", "web": "https://example.invalid/vorlage", "modified": "2026-10-01T10:00:00+02:00",
          "location": [], "consultation": [{"id": f"{B}/consultations/eil-{nr}", "role": "Entscheidung",
                                            "organization": [f"{B}/organizations/rat"], "authoritative": True}]}
@@ -185,7 +185,7 @@ def test_aufbau_hauskoordinate_und_titelmaske(testdaten, capsys):
     db.close()
     suche = {r[0]: r[1] for r in json.loads((config.EXPORT / config.STADT / "suche.json").read_text())["rows"]}
     for n, titel, art, _, punkt in faelle:
-        ref = f"{9000 + n}/2026"
+        ref = f"{9500 + n}/2026"
         if n == 8:
             assert je_id[f"{B}/papers/eil-{n}"] is False and ref in m.refs
             continue
