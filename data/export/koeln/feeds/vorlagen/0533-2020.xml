@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+<id>tag:ratsatlas-koeln,2026:feed/vorlage/0533-2020</id>
+<title>Vorlage 0533/2020: GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<subtitle>Verlauf der Vorlage 0533/2020: Beratungen, Ergebnisse und Folgevorlagen</subtitle>
+<updated>2020-05-14T00:00:00Z</updated>
+<link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/vorlagen/0533-2020.xml"/>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
+<rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/93991#beratung-2020-05-14-Rat</id>
+<title>Rat: „zurückgestellt“ – 0533/2020 GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<updated>2020-05-14T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<summary>Entscheidung am 2020-05-14; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/93991#beratung-2020-05-11-Finanzausschuss</id>
+<title>Finanzausschuss: „zurückgestellt“ – 0533/2020 GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<updated>2020-05-11T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<summary>Vorberatung (Fachausschuss) am 2020-05-11; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/93991#beratung-2020-03-26-Rat</id>
+<title>Rat: „zurückgestellt“ – 0533/2020 GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<updated>2020-03-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<summary>Entscheidung am 2020-03-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/93991#beratung-2020-03-23-Finanzausschuss</id>
+<title>Finanzausschuss: „zurückgestellt“ – 0533/2020 GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<updated>2020-03-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<summary>Vorberatung (Fachausschuss) am 2020-03-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/93991#vorlage</id>
+<title>Neue Vorlage 0533/2020: GAG Immobilien AG: Satzungsänderung; GAG Servicegesellschaft mbH: Änderung Gesellschaftsvertrag</title>
+<updated>2020-03-02T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2020#0533/2020"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
+</feed>

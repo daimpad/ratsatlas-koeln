@@ -2357,14 +2357,15 @@
   function participate(p) {
     const today = heute();
     const gremien = new Set(p.steps.filter((s) => s.typ === "beratung" || s.typ === "entscheidung").map((s) => s.label));
-    const next = zeit && p.stand !== "entschieden"
+    const next = zeit && p.stand !== "entschieden" && p.stand !== "zurückgezogen"
       ? zeit.meetings.find((m) => m.date >= today && !m.cancelled && m.hinweis !== "abgesagt" && gremien.has(m.gremium)) : null;
     const onAgenda = next && p.steps.some((s) => s.label === next.gremium && s.date === next.date);
     // Hinweis „verschoben“ aus dem Sitzungsnamen: kurz wie in „Aktuell in Köln“ (ohne Namen) und ohne den Satz zum Zuhören
     const verschoben = next && next.hinweis === "verschoben";
     const meeting = next ? `<li data-generic="sitzung" data-key="${esc(next.gremium)}|${esc(next.date)}">Nächste Sitzung eines beteiligten Gremiums: <strong>${esc(next.gremium)}</strong>, ${fmtDay(next.date)}${next.time ? `, ${esc(next.time)} Uhr` : ""}${verschoben ? ' <span class="badge">laut Sitzungsnamen verschoben</span>' : ""}${onAgenda ? " – die Vorlage steht dort auf der Tagesordnung <span class=\"derived\">abgeleitet, über die Sitzung verknüpft</span>" : ""}.
       ${link(next.web, "Tagesordnung") || "Die Tagesordnung erscheint vor der Sitzung im Ratsinformationssystem."}${verschoben ? "" : " Die Sitzung ist in der Regel öffentlich; Sie können zuhören."}</li>` : "";
-    const done = p.stand === "entschieden" ? "<li data-generic=\"done\">Das Verfahren ist entschieden. Neue Anliegen zum Thema lassen sich mit Anregungen und Beschwerden nach § 24 GO NRW einbringen.</li>" : "";
+    // Stand „zurückgezogen“ seit der Entscheidung 02.12.2026 (2): abgeschlossen wie „entschieden“, mit eigenem Satz
+    const done = p.stand === "entschieden" || p.stand === "zurückgezogen" ? `<li data-generic="done">${p.stand === "entschieden" ? "Das Verfahren ist entschieden." : "Die Vorlage wurde zurückgezogen."} Neue Anliegen zum Thema lassen sich mit Anregungen und Beschwerden nach § 24 GO NRW einbringen.</li>` : "";
     // ohne aria-labelledby, also kein benannter Bereich (Landmarke); die Überschrift gliedert (wie 23.11.2026 (2) (17),
     // aus #51 (5), Pull Request 5)
     return `<section class="participate"><h4>Selbst mitwirken</h4><ul>

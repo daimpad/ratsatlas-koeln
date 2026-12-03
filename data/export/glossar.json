@@ -8,7 +8,9 @@
   "zur Kenntnis genommen": "Das Gremium wurde informiert; über einen Beschluss wurde nicht abgestimmt.",
   "abgelehnt": "Die Mehrheit des Gremiums hat dagegen gestimmt.",
   "vertagt": "Die Beratung wurde auf eine spätere Sitzung verschoben.",
-  "zurückgezogen": "Die Einreichenden haben die Vorlage zurückgenommen.",
+  "zurückgezogen": "Die Vorlage wurde zurückgenommen, etwa von den Einreichenden, und soll nicht weiter beraten werden. Ist das in einer entscheidenden Beratung das letzte Ergebnis, heißt der Stand der Vorlage „zurückgezogen“.",
+  "endgültig zurückgezogen": "Wie „zurückgezogen“: Die Vorlage soll nicht weiter beraten werden. Ist das in einer entscheidenden Beratung das letzte Ergebnis, heißt der Stand der Vorlage „zurückgezogen“.",
+  "zurückgestellt": "Die Beratung wurde aufgeschoben; die Vorlage bleibt in Beratung.",
   "verwiesen": "Die Vorlage wurde zur Beratung an ein anderes Gremium weitergegeben.",
   "nicht abgestimmt": "In dieser Sitzung fand keine Abstimmung statt.",
   "ohne Votum": "Das Gremium hat keine Empfehlung abgegeben.",
@@ -25,6 +27,9 @@
   "Kenntnisnahme": "Das Gremium wird informiert.",
   "Genehmigung": "Das Gremium genehmigt nachträglich eine Dringlichkeits- oder Eilentscheidung.",
   "Eilentscheidung": "Der Hauptausschuss entscheidet anstelle des Rates, weil die Angelegenheit keinen Aufschub duldet."
+ },
+ "ergebnisse_fundstelle": {
+  "zurückgestellt": "allgemeine Erklärung"
  },
  "hinweise": {
   "sonderweg": "Sonderweg: Entscheidung vor der Beratung, nachträgliche Genehmigung durch das Gremium.",
@@ -53,8 +58,9 @@
  },
  "staende": {
   "entschieden": "Eine entscheidende Beratung hat ein abschließendes Ergebnis.",
+  "zurückgezogen": "Die Vorlage wurde in einer entscheidenden Beratung zurückgezogen; danach gab es keine Beratung mit Ergebnis mehr.",
   "beraten, ohne Entscheidung": "Alle Beratungen sind abgeschlossen, keine davon war entscheidend (z. B. Mitteilungen, die zur Kenntnis genommen wurden).",
-  "in Beratung": "Mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt.",
+  "in Beratung": "Mindestens eine Beratung hat ein Ergebnis, andere stehen aus oder wurden vertagt oder zurückgestellt.",
   "offen": "Noch keine Beratung mit abschließendem Ergebnis; nach einer Vertagung zählt der neue Termin.",
   "ohne Beratungsfolge": "Für die Vorlage ist keine Beratung in einem Gremium erfasst."
  },
