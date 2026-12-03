@@ -433,8 +433,25 @@ class Gazetteer:
 
 
 # Hausnummern punktgenau nur bei Verwaltungsvorlagen und politischen Anträgen (Entscheidung 04.11.2026); nie bei
-# Anregungen und Beschwerden nach § 24 GO NRW oder Vorlagen natürlicher Personen
-REFERENZ_PUNKT = re.compile(r"^(?:AN/)?\d{1,4}/\d{4}$")
+# Anregungen und Beschwerden nach § 24 GO NRW oder Vorlagen natürlicher Personen.
+# Drucksachenschema: NNNN/JJJJ (Verwaltung) und AN/NNNN/JJJJ (Anträge, Anfragen), seit der Entscheidung 02.12.2026 (1)
+# (2) A auch ihre Fassungen mit ein- oder zweistelligem Zusatz, NNNN/JJJJ/N und AN/NNNN/JJJJ/N (im
+# Veröffentlichungspaket vom 01.12.2026 534 Vorlagen). Sicherung derselben Entscheidung: Stammdrucksache und Fassungen
+# gelten als dieselbe Drucksache (stammdrucksache, in sperrmenge für Hauskoordinaten, Titelmaske und Volltextkette).
+_STAMM = r"(?:AN/)?\d{1,4}/\d{4}"
+REFERENZ_PUNKT = re.compile(rf"^{_STAMM}(?:/\d{{1,2}})?$")
+_FASSUNG = re.compile(rf"^({_STAMM})/\d{{1,2}}$")
+
+
+def stammdrucksache(ref):
+    """Stammdrucksache einer Fassung NNNN/JJJJ/N bzw. AN/NNNN/JJJJ/N (Zusatz mit ein oder zwei Ziffern; „1234/2026/2“
+    → „1234/2026“), jede andere Angabe unverändert (auch None und Drucksachen in anderem Schema). Schlüssel für
+    „dieselbe Drucksache“ in sperrmenge (Entscheidung 02.12.2026 (1) (2) A, Sicherung): Ist die Stammdrucksache oder
+    eine Fassung gesperrt (Eingabe, Einwohnerschaft, Person, Bauordnung oder Naturschutz, Ausschuss für Anregungen und
+    Beschwerden …), sind es alle, auch ohne Beziehung; „AN/1234/2026“ und „1234/2026“ bleiben verschiedene
+    Drucksachen."""
+    m = _FASSUNG.match(ref) if isinstance(ref, str) else None
+    return m.group(1) if m else ref
 # Eingaben und Vorlagen natürlicher Personen (Entscheidung 04.11.2026): auch Kölner Einwohneranfragen („Einwohneranfrage
 # nach § 39 Abs. 6“, Stufe 2, explore/BERICHT_phase1.md 6.5; Drucksache wie Anträge AN/NNNN/JJJJ möglich) und
 # Einwohnerfragen, Bürgeranträge, -anfragen und -fragen auch mit Trennzeichen und in Genderform („Bürger-Antrag“,
@@ -486,9 +503,14 @@ def _ohne_gremien_anregung(text):
 # „Anwohner“, „privat“, „Bauantrag“ oder „Bauvoranfrage“ in der Art: Vorlagen aus der Einwohnerschaft oder von
 # Privatpersonen („Bürgerbrief“ steht in actors.VERWALTUNG_TYPES, ist aber eine Vorlage aus der Einwohnerschaft,
 # chat.EINWOHNER). EINGABE geht vor: „Einwohneranfrage nach § 39 Abs. 6“ enthält „anfrage“ und bleibt ohne
-# Hauskoordinate. Abgeglichen wird der Vergleichstext (_vergleichstexte), nicht die gelieferte Schreibung. Die
-# vollständige Kölner Liste fehlt bis zum Vollabruf: erkannte und nicht erkannte Arten stehen mit Anzahl im Log von
-# build und in der Ausgabe von check.
+# Hauskoordinate. Abgeglichen wird der Vergleichstext (_vergleichstexte), nicht die gelieferte Schreibung. Erkannte und
+# nicht erkannte Arten stehen mit Anzahl im Log von build und in der Ausgabe von check.
+# Seit der Entscheidung 02.12.2026 (1) (2) A (i) auch die Kölner Verwaltungsvorlagen „Eilentscheidung Hauptausschuss“
+# und „Haushaltsrechtl. Unterrichtung d. Rates“ (Wortteile „eilentscheidung“, „unterrichtung“): im Veröffentlichungspaket
+# vom 01.12.2026 (470 Arten, 43 446 Vorlagen) die einzigen nicht erkannten Arten neben „Einwohneranfrage nach § 39
+# Abs. 6“ und „Beantwortung e. Einwohneranfrage (BV)“; keine andere Art enthält einen der beiden Wortteile. Der
+# Ausschluss der Einwohnerschaft (ART_PERSONEN) und der Vorrang von EINGABE gelten weiter („Unterrichtung über eine
+# Einwohneranfrage“, „Eilentscheidung zur Eingabe nach § 24 GO“ bleiben ohne Hauskoordinate).
 # Vorlagenarten aus der Einwohnerschaft oder von Privatpersonen (in der Art „Bürger“ außer „Bürgermeister“,
 # „Einwohner“, „Anwohner“, „privat“, „Bauantrag“, „Bauvoranfrage“): nie Hauskoordinate (VORLAGENART_PUNKT) und, mit
 # derselben Regel (art_von_personen), Ausgangspunkt der Titelmaske (chat.aus_einwohnerschaft), auch in anderer Schreibung
@@ -497,7 +519,7 @@ def _ohne_gremien_anregung(text):
 ART_PERSONEN = r"bürger(?!meister)|einwohner|anwohner|privat|bau(?:vor)?an(?:trag|frage)"
 VORLAGENART_PUNKT = re.compile(rf"(?is)^(?!.*(?:{ART_PERSONEN}))"
                                r".*(?:vorlage|mitteilung|stellungnahme|antwort|dringlichkeitsentscheidung"
-                               r"|informationsbrief|antrag|anfrage)")
+                               r"|eilentscheidung|unterrichtung|informationsbrief|antrag|anfrage)")
 _ART_PERSONEN = re.compile(ART_PERSONEN, re.I | re.S)
 # Zeichen ohne Breite und weiche Trennzeichen: fallen im Vergleichstext weg („Bür\u00adgerantrag“ wie
 # „Bürgerantrag“), ebenso Steuerzeichen für die Schreibrichtung (U+061C, U+202A–U+202E, U+2066–U+2069; Prüfung
@@ -649,7 +671,8 @@ def sperrmenge(start, beziehungen, drucksachen):
     und untergeordnet und relatedPaper, Paare in beiden Richtungen; Beantwortung oder Stellungnahme zu einer Eingabe
     nennen oft dieselbe Anschrift, tragen aber weder die Art noch das Wort im Titel) und alle Vorlagen mit derselben
     Drucksache (`drucksachen`, {Vorlagen-ID: Drucksache}; vorlagen.geojson und die Gebietsdateien führen Vorlagen unter
-    ihrer Drucksache), bis nichts mehr hinzukommt. So sperrt eine Kopie mit derselben Drucksache wie eine Eingabe auch
+    ihrer Drucksache; als dieselbe Drucksache gelten seit der Entscheidung 02.12.2026 (1) (2) A auch Stammdrucksache
+    NNNN/JJJJ und ihre Fassungen NNNN/JJJJ/N, stammdrucksache), bis nichts mehr hinzukommt. So sperrt eine Kopie mit derselben Drucksache wie eine Eingabe auch
     ihre verbundenen Vorlagen, und eine Vorlage, die über eine Beziehung gesperrt ist, sperrt die Vorlagen mit ihrer
     Drucksache (Prüfung r19: vorher nur ein Schritt).
     Gerechnet als eine Breitensuche in Schichten, in linearer Zeit (Prüfung r19b: vorher je Wechsel zwischen Beziehung
@@ -665,7 +688,7 @@ def sperrmenge(start, beziehungen, drucksachen):
         nachbarn.setdefault(b, []).append(a)
     je_drucksache = {}
     for i, ref in drucksachen.items():
-        je_drucksache.setdefault(ref, []).append(i)
+        je_drucksache.setdefault(stammdrucksache(ref), []).append(i)
     weg = dict.fromkeys(start, "start")
     schicht, erledigt = list(weg), set()
     while schicht:
@@ -678,10 +701,11 @@ def sperrmenge(start, beziehungen, drucksachen):
                     schicht.append(n)
         naechste = []
         for i in schicht:
-            if i not in drucksachen or drucksachen[i] in erledigt:
+            stamm = stammdrucksache(drucksachen[i]) if i in drucksachen else None
+            if i not in drucksachen or stamm in erledigt:
                 continue
-            erledigt.add(drucksachen[i])
-            for n in je_drucksache[drucksachen[i]]:
+            erledigt.add(stamm)
+            for n in je_drucksache[stamm]:
                 if n not in weg:
                     weg[n] = "drucksache"
                     naechste.append(n)
