@@ -69,6 +69,15 @@
 # (tools/abrufstand.py, nur Zahlen und Zustände), dann die Feldabdeckung der Rohdaten (tools/feldabdeckung.py, nur
 # Anzahlen, Anteile und häufige Kategorien; während des Vollabrufs als Zwischenstand); beide Schritte lesen nur und
 # halten den Lauf nie an. Erst danach folgen der Dokumentschritt und seine Sicherung.
+# Probe der Weboberfläche (pipeline/risprobe.py; Entscheidung 04.12.2026 (1), Antwort „A: Test mit 2 Anfragen“): In den
+# Nächten zum 3. und 4.12.2026 lieferten downloadUrl und accessUrl der Anlagen HTTP 404. Nach dem Dokumentschritt und
+# seiner Sicherung fragt ein Schritt EINMALIG (über alle Nächte, Eintrag ris_probe im Zustand) höchstens zweimal
+# https://ratsinformation.stadt-koeln.de an: robots.txt und, nur wenn /getfile.asp dort nicht gesperrt ist (oder
+# robots.txt fehlt), getfile.asp?id=N&type=do für eine Datei mit http_404 (Antwort nur im Arbeitsspeicher; vermerkt
+# werden HTTP-Code, Medientyp, PDF ja/nein und ob der Kopf erkannt wurde). Nur mit RATSATLAS_RIS_PROBE = „ja“
+# (zusätzlich zu RATSATLAS_STADT_INFORMIERT), dieselbe Abrufpolitik (20 s Abstand, Zeitfenster, ohne Wiederholung);
+# danach eine dritte Sicherung (eigener Schlüssel). Die Variable nach der Nacht wieder löschen (ein zweiter Lauf fragt
+# ohnehin nicht an).
 # Fehlt nach dem Wiederherstellen der Zustand des Abrufs (data/raw/zustand_abruf.json), hält ein Wächter den
 # freigegebenen Lauf vor dem Abruf an (rot: kein Abruf, keine Dokumente, keine Veröffentlichung, keine Sicherung);
 # überstimmen nur mit RATSATLAS_VOLLABRUF=ja (neuer Vollabruf ab Seite 1, gesetzt lassen, bis eine Abrufnacht gelaufen
@@ -236,6 +245,36 @@ jobs:
             data/raw/
             data/export/abrufstatistik.tsv
           key: raw-${{ github.run_id }}-${{ github.run_attempt }}-dokumente
+
+      # Einmalige Probe der Weboberfläche des Ratsinformationssystems (pipeline/risprobe.py, Entscheidung 04.12.2026 (1),
+      # siehe Kopf): höchstens 2 Anfragen insgesamt, einmal über alle Nächte (Eintrag ris_probe im Zustand, vor der
+      # ersten Anfrage vermerkt); nur mit RATSATLAS_RIS_PROBE=ja (zusätzlich zu RATSATLAS_STADT_INFORMIERT), sonst
+      # keine Anfrage und nichts geschrieben. Wie der Dokumentschritt ohne eigenes `if` (läuft nicht nach einem roten
+      # Abrufschritt oder Wächter), hält die Veröffentlichung nicht an und hat ein eigenes Zeitlimit (zweimal 20 s
+      # Abstand, Fristen 60 und 120 s, Prüfprozess und Selbsttest je höchstens 60 s)
+      - name: Einmalige Probe der Weboberfläche des Ratsinformationssystems (höchstens 2 Anfragen, gesperrt bis zur Freigabe)
+        id: risprobe
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          RATSATLAS_STADT_INFORMIERT: ${{ vars.RATSATLAS_STADT_INFORMIERT }}
+          RATSATLAS_KONTAKT: ${{ vars.RATSATLAS_KONTAKT }}
+          RATSATLAS_RIS_PROBE: ${{ vars.RATSATLAS_RIS_PROBE }}
+          # Abstand fest 20 s wie im Abruf- und im Dokumentschritt (Entscheidung 15.11.2026); keine Repository-Variable
+          RATSATLAS_ABSTAND: "20"
+        run: python -m pipeline risprobe
+
+      # Dritte Sicherung nur mit Freigabe der Probe: Eintrag ris_probe im Zustand (damit „einmalig“ über Nächte hält)
+      # und gegebenenfalls ein Abbruch; auch nach einem Fehler oder dem Zeitlimit des Schritts. Eigener Schlüssel, der
+      # nächste Lauf nimmt den jüngsten (raw-)
+      - name: Abrufzustand nach der Probe der Weboberfläche sichern
+        if: always() && steps.risprobe.outcome != 'skipped' && vars.RATSATLAS_STADT_INFORMIERT == 'ja' && vars.RATSATLAS_RIS_PROBE == 'ja'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: |
+            data/raw/
+            data/export/abrufstatistik.tsv
+          key: raw-${{ github.run_id }}-${{ github.run_attempt }}-risprobe
 
       # Nie mit Testdaten veröffentlichen (tools/testdaten.py setzt „testdaten“ in STAND.json)
       - name: Gibt es Daten zum Veröffentlichen?

@@ -46,6 +46,12 @@ SCHRITTE = {
                                "Schnittstelle keine federführende "
                                "Dienststelle nennt, und wird wie diese über den Geschäfts- und "
                                "Dezernatsverteilungsplan Dezernat und Dienststelle zugeordnet."),
+    "risprobe": ("Probe der Weboberfläche", "Fragt einmalig und nur nach Freigabe höchstens zweimal die Weboberfläche "
+                                            "des Ratsinformationssystems an: zuerst die Regeln für Suchmaschinen und "
+                                            "Programme (robots.txt), dann, nur wenn sie es erlauben, eine Anlage, die "
+                                            "über die OParl-Schnittstelle nicht abrufbar war. Vermerkt wird nur, ob die "
+                                            "Datei dort als PDF-Datei erreichbar ist und ob ihr Kopf erkannt wird; die "
+                                            "Datei selbst wird nicht gespeichert."),
     "build": ("Datenbank und Verortung", "Baut eine SQLite-Datenbank aus Vorlagen, Beratungen, Sitzungen und Gremien, "
                                          "verortet Vorlagen nach festen Regeln und leitet den Stand jedes Vorgangs ab."),
     "export": ("Export", "Schreibt je Gebiet eine Datei für die Karte, dazu Feeds, Kalender, GeoJSON und "
@@ -472,7 +478,7 @@ def daten(root="../"):
             text = mit
         return (f"s-{s}", kurz, text, CODE + mods.get(s, "pipeline/__main__.py"), f"Code ({mods.get(s, '')})")
 
-    ist_abruf = lambda s: s in ("fetch", "dokumente") or s.startswith("fetch-")
+    ist_abruf = lambda s: s in ("fetch", "dokumente", "risprobe") or s.startswith("fetch-")
     abruf = [schritt(s) for s in pages["schritte"] if ist_abruf(s)]
     rest = [schritt(s) for s in pages["schritte"] if not ist_abruf(s)]
     quellen = [(f"q-{k}", QUELLEN[k][0], f"{QUELLEN[k][1]} Lizenz: {config.lizenz_oeffentlich(config.SOURCES[k]['license'])}.",

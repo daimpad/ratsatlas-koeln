@@ -605,6 +605,25 @@ def get_datei(url, hoechstens, frist, pausen=None):
                     60, frist)
 
 
+def get_roh(url, hoechstens, frist, accept, kopf=None, pausen=None):
+    """Eine Antwort beliebiger Art nach derselben Abrufpolitik wie get_datei (nur pipeline/risprobe.py, Entscheidung
+    04.12.2026 (1)): Freigabe, Kontakt im User-Agent, Abstand, Zeitfenster, keine Weiterleitung, höchstens `hoechstens`
+    Byte (Art `zu_gross`), Gesamtfrist `frist` ab dem Senden (Art `sperre`), Zeitüberschreitung des Sockets 60 s; aber
+    ohne Prüfung der Form (keine PDF-Kennung verlangt, der Aufrufer prüft selbst). `kopf` (dict): erhält bei einer
+    Antwort 2xx den HTTP-Status (`status`) und den Kopf Content-Type (`content_type`, roh, höchstens 200 Zeichen, sonst
+    leer). `pausen`: wie bei get_json; [] heißt genau ein Versuch (nach 429/5xx sofort `aufgegeben`). Liefert die
+    Bytes; der Aufrufer hält sie nur im Arbeitsspeicher."""
+    innen = _begrenzt_lesen(hoechstens, frist)
+
+    def lesen(r, start):
+        if kopf is not None:
+            kopf["status"] = getattr(r, "status", None)
+            typ = r.headers.get("Content-Type") if getattr(r, "headers", None) is not None else None
+            kopf["content_type"] = typ if isinstance(typ, str) and len(typ) <= 200 else ""
+        return innen(r, start)
+    return _anfrage(url, pausen, accept, lesen, _pdf_auswerten, lambda _url, daten: daten, 60, frist)
+
+
 def _anfrage(url, pausen, accept, lesen, auswerten, pruefen, timeout, frist=None):
     """Eine Anfrage nach der Abrufpolitik (gemeinsam für get_json und get_datei): `lesen(r, start)` liest die Antwort
     (`start`: Zeitpunkt des Sendens, time.monotonic), `auswerten(url, daten)` wandelt sie um (_Wiederholen: unlesbar,
