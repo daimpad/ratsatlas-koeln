@@ -3,11 +3,53 @@
 <id>tag:ratsatlas-koeln,2026:feed/bezirk-innenstadt</id>
 <title>Ratsatlas Köln – Stadtbezirk Innenstadt, ohne genaueren Ort</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Stadtbezirk Innenstadt, ohne genaueren Ort</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/bezirk-innenstadt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135879#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „geändert beschlossen“ – AN/1880/2026 Antrag auf eine gemeinsame Sitzung des Schulausschusses mit der BV 1 aufgrund der Vorgänge zur Haupt- und Realschule am Rhein, sowie der Vorfälle am Humboldt-Gymnasium, gem. Antrag B90/ Die Grünen, Die Linke, CDU und  VOLT</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1880/2026"/>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135868#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – AN/1870/2026 Überarbeitung des Abgrenzungskatalogs und Sicherung von Beteiligungsrechten, gem. Antrag B90/Die Grünen und DIe Linke</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1870/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135859#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „geändert beschlossen“ – 3332/2026 Veedelszüge in der Innenstadt - Mittelvergabe Session 2026/2027</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3332/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135857#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „geändert beschlossen“ – AN/1863/2026 Dauerhafte Bank gegen Gewalt an Frauen und Mädchen im Stadtbezirk Innenstadt, gem. Antrag SPD und Die Linke</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1863/2026"/>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135852#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
+<title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 3330/2026 Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3330/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135852#beratung-2026-12-03-Ausschuss%20Kunst%20und%20Kultur</id>
+<title>Ausschuss Kunst und Kultur: „Kenntnis genommen“ – 3330/2026 Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3330/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136051#vorlage</id>
 <title>Neue Vorlage 3433/2026: Beantwortung einer schriftlichen Anfrage der CDU-Fraktion aus der Sitzung der Bezirksvertretung Innenstadt am 19.07.2026 betreffend "Rechtmäßigkeit der Parkplatzstreichungen in der Kölner Innenstadt" (AN/1430/2026).</title>
@@ -41,7 +83,7 @@
 <title>Neue Vorlage 3330/2026: Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3330/2026"/>
-<summary>Mitteilung Ausschuss · Stand: offen</summary>
+<summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135861#vorlage</id>
@@ -55,7 +97,7 @@
 <title>Neue Vorlage 3332/2026: Veedelszüge in der Innenstadt - Mittelvergabe Session 2026/2027</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3332/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133227#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
@@ -69,21 +111,21 @@
 <title>Neue Vorlage AN/1880/2026: Antrag auf eine gemeinsame Sitzung des Schulausschusses mit der BV 1 aufgrund der Vorgänge zur Haupt- und Realschule am Rhein, sowie der Vorfälle am Humboldt-Gymnasium, gem. Antrag B90/ Die Grünen, Die Linke, CDU und  VOLT</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1880/2026"/>
-<summary>Gem. Antrag nach § 3 BV1 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV1 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135868#vorlage</id>
 <title>Neue Vorlage AN/1870/2026: Überarbeitung des Abgrenzungskatalogs und Sicherung von Beteiligungsrechten, gem. Antrag B90/Die Grünen und DIe Linke</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1870/2026"/>
-<summary>Gem. Antrag nach § 3 BV1 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV1 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135857#vorlage</id>
 <title>Neue Vorlage AN/1863/2026: Dauerhafte Bank gegen Gewalt an Frauen und Mädchen im Stadtbezirk Innenstadt, gem. Antrag SPD und Die Linke</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1863/2026"/>
-<summary>Gem. Antrag nach § 3 BV1 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV1 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/128193#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -665,47 +707,5 @@
 <updated>2026-09-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/0640/2025"/>
 <summary>Entscheidung am 2026-09-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134661#vorlage</id>
-<title>Neue Vorlage AN/1447/2026: Taubenverschmutzung an Plätzen und Brücken; Anfrage CDU</title>
-<updated>2026-09-14T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1447/2026"/>
-<summary>Anfrage nach § 4 BV1 (CDU) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134653#vorlage</id>
-<title>Neue Vorlage AN/1439/2026: Fehlende Zahlen zum Nettoverlust von Bäumen und fehlendes Fäll- und Pflanzreporting, Anfrage B90/Die Grünen</title>
-<updated>2026-09-14T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1439/2026"/>
-<summary>Anfrage nach § 4 BV1 (Grüne) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134650#vorlage</id>
-<title>Neue Vorlage AN/1436/2026: Illegale Farbsprühereien in der Kölner Innenstadt, Anfrage CDU</title>
-<updated>2026-09-14T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1436/2026"/>
-<summary>Anfrage nach § 4 BV1 (CDU) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134643#vorlage</id>
-<title>Neue Vorlage AN/1430/2026: Rechtmäßigkeit der Parkplatzstreichungen in der Kölner Innenstadt, Anfrage CDU</title>
-<updated>2026-09-14T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1430/2026"/>
-<summary>Anfrage nach § 4 BV1 (CDU) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134522#vorlage</id>
-<title>Neue Vorlage 2506/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke zur Sitzung der Bezirksvertretung Innenstadt am 12.03.2026 (AN/0374/2026) betreffend großformatige Werbung in der Innenstadt</title>
-<updated>2026-09-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#2506/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133227#vorlage</id>
-<title>Neue Vorlage 1701/2026: Aktueller Stand zum E-Scooter-Sharingangebot und geplantes neues Zulassungsverfahren für 2027 der Stadt Köln</title>
-<updated>2026-09-11T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#1701/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
 </entry>
 </feed>

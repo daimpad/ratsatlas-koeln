@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/sicherheit</id>
 <title>Ratsatlas Köln – Sicherheit und Ordnung</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Sicherheit und Ordnung (Zuordnung abgeleitet)</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/sicherheit.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/sicherheit-und-ordnung/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136068#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – AN/1966/2026 Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136030#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – AN/1943/2026 Erneute Verwahrlosung des Areals der ehemaligen Postfiliale in Chorweiler (Lyoner Passage)</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1943/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135882#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „geändert beschlossen“ – AN/1882/2026 Sicherheitsgefühl im Stadtbezirk Chorweiler stärken</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#AN/1882/2026"/>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136095#vorlage</id>
 <title>Neue Vorlage AN/1979/2026: Änderungsantrag zu TOP 8.1, AN/ 0108/2026 – Ausweitung der bestehenden Böllerverbotszone und weitergehende Einschränkungen privaten Feuerwerks ab Silvester 2026/2027</title>
@@ -27,14 +48,14 @@
 <title>Neue Vorlage AN/1966/2026: Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
-<summary>Anfrage nach § 4 BV6 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV6 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136030#vorlage</id>
 <title>Neue Vorlage AN/1943/2026: Erneute Verwahrlosung des Areals der ehemaligen Postfiliale in Chorweiler (Lyoner Passage)</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1943/2026"/>
-<summary>Anfrage nach § 4 BV6 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV6 (CDU) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135801#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
@@ -100,6 +121,13 @@
 <summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135156#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2874/2026 Beantwortung einer schriftlichen Anfrage der AfD-Fraktion zur Sitzung der BV8 betreffend: "Durchfahrtsproblematik für Rettungsfahrzeuge im Stadtteil Ostheim"</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ostheim#2874/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134910#vorlage</id>
 <title>Neue Vorlage 2696/2026: Beschluss einer Entgeltordnung für die Teilnahme an Veranstaltungen der Feuerwehr- und Rettungsdienstschule der Berufsfeuerwehr der Stadt Köln</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -139,7 +167,7 @@
 <title>Neue Vorlage AN/1882/2026: Sicherheitsgefühl im Stadtbezirk Chorweiler stärken</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#AN/1882/2026"/>
-<summary>Gem. Antrag nach § 3 BV6 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV6 · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135850#vorlage</id>
@@ -237,6 +265,13 @@
 <title>Neue Vorlage 1099/2026: Beantwortung der Anfrage der AfD-Fraktion AN/0551/2026; Sicherheit von Mandatsträger*innen</title>
 <updated>2026-11-13T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#1099/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135156#vorlage</id>
+<title>Neue Vorlage 2874/2026: Beantwortung einer schriftlichen Anfrage der AfD-Fraktion zur Sitzung der BV8 betreffend: "Durchfahrtsproblematik für Rettungsfahrzeuge im Stadtteil Ostheim"</title>
+<updated>2026-11-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ostheim#2874/2026"/>
 <summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
@@ -672,40 +707,5 @@
 <updated>2026-09-09T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1286/2026"/>
 <summary>FDP/KSG Anfrage nach § 4 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134459#vorlage</id>
-<title>Neue Vorlage AN/1331/2026: Einsatz von Sicherheitsdiensten in der Kölner Jugendhilfe</title>
-<updated>2026-09-07T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1331/2026"/>
-<summary>Volt Anfrage nach § 4 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134377#vorlage</id>
-<title>Neue Vorlage AN/1297/2026: Verbesserung der Löschwasserversorgung in der Dellbrücker Heide zum Schutz der Einsatzkräfte und der geschützten Flora und Fauna</title>
-<updated>2026-09-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:dellbrueck#AN/1297/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134116#vorlage</id>
-<title>Neue Vorlage 2230/2026: Beantwortung der Anfrage AN/0949/2026 aggressives Betteln auf der Neusser Straße in Nippes</title>
-<updated>2026-08-28T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#2230/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134110#vorlage</id>
-<title>Neue Vorlage 2224/2026: Anfrage der AfD-Fraktion der Bezirksvertretung 6 (Chorweiler) zu Erkenntnissen zu mutmaßlichen Drogendepots im Waldbereich an der Langenbergstraße in Köln-Blumenberg</title>
-<updated>2026-08-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:blumenberg#2224/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134117#vorlage</id>
-<title>Neue Vorlage AN/1244/2026: Ergänzung der Kölner Stadtordnung um das Verbot des Bettelns in Außengastronomien</title>
-<updated>2026-08-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1244/2026"/>
-<summary>FDP/KSG Antrag nach § 3 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

@@ -3,7 +3,7 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-altstadt-sued</id>
 <title>Ratsatlas Köln – Altstadt/Süd</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Altstadt/Süd</subtitle>
-<updated>2026-12-02T00:00:00Z</updated>
+<updated>2026-12-04T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-altstadt-sued.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
@@ -11,30 +11,72 @@
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
 <title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-12-02T00:00:00Z</updated>
+<updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „Kenntnis genommen“ – 3464/2026 Beantwortung einer Einwohneranfrage zur Markierung einer Sperrfläche am Severinswall Ecke Chlodwigplatz</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3464/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136101#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – AN/1982/2026 Ergänzungsantrag zum Antrag „Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung (AN/1873/2026)“, Ergänzungsantrag B90/Die Grünen</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1982/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „geändert beschlossen“ – AN/1873/2026 Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung, Antrag B90/Die Grünen</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1873/2026"/>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „ohne Votum behandelt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132846#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „ungeändert beschlossen“ – 1427/2026 Baubeschluss für die Nachrüstung von taktilen Leitsystemen in den unterirdischen Stadtbahnhaltestellen Heimersdorf, Florastraße, Christophstraße/Mediapark und Rudolfplatz</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1427/2026"/>
+<summary>Anhörung (BV) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132846#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „ungeändert empfohlen“ – 1427/2026 Baubeschluss für die Nachrüstung von taktilen Leitsystemen in den unterirdischen Stadtbahnhaltestellen Heimersdorf, Florastraße, Christophstraße/Mediapark und Rudolfplatz</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1427/2026"/>
+<summary>Anhörung (BV) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#vorlage</id>
 <title>Neue Vorlage 3464/2026: Beantwortung einer Einwohneranfrage zur Markierung einer Sperrfläche am Severinswall Ecke Chlodwigplatz</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3464/2026"/>
-<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: offen</summary>
+<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136101#vorlage</id>
 <title>Neue Vorlage AN/1982/2026: Ergänzungsantrag zum Antrag „Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung (AN/1873/2026)“, Ergänzungsantrag B90/Die Grünen</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1982/2026"/>
-<summary>Änderungsantrag BV1 (Grüne) · Stand: offen</summary>
+<summary>Änderungsantrag BV1 (Grüne) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#vorlage</id>
 <title>Neue Vorlage AN/1873/2026: Gesamtinstandsetzung Severinsbrücke: Prüfaufträge für die Ausschreibung, Antrag B90/Die Grünen</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1873/2026"/>
-<summary>Antrag nach § 3 BV1 (Grüne) · Stand: offen</summary>
+<summary>Antrag nach § 3 BV1 (Grüne) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136061#vorlage</id>
@@ -114,6 +156,13 @@
 <summary>Antrag / Anfrage am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134684#beratung-2026-11-24-Liegenschaftsausschuss</id>
+<title>Liegenschaftsausschuss: „Kenntnis genommen“ – 2578/2026 Beantwortung einer mündlichen Anfrage aus dem Hauptausschuss vom 10.08.2026 zum Abendmarkt auf dem Rudolfplatz</title>
+<updated>2026-11-24T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2578/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133796#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
 <title>Mobilitätsausschuss: „ohne Votum behandelt“ – 1960/2026 Bedarfsfeststellungsbeschluss für die Beauftragung externer Gutachterleistungen für die Gesamtinstandsetzung der Severinsbrücke</title>
 <updated>2026-11-24T00:00:00Z</updated>
@@ -125,7 +174,7 @@
 <title>Mobilitätsausschuss: „ungeändert beschlossen“ – 1427/2026 Baubeschluss für die Nachrüstung von taktilen Leitsystemen in den unterirdischen Stadtbahnhaltestellen Heimersdorf, Florastraße, Christophstraße/Mediapark und Rudolfplatz</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1427/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Entscheidung am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135354#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -251,7 +300,7 @@
 <title>Neue Vorlage 1427/2026: Baubeschluss für die Nachrüstung von taktilen Leitsystemen in den unterirdischen Stadtbahnhaltestellen Heimersdorf, Florastraße, Christophstraße/Mediapark und Rudolfplatz</title>
 <updated>2026-10-15T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1427/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: in Beratung</summary>
+<summary>Beschlussvorlage Ausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133796#vorlage</id>
@@ -658,54 +707,5 @@
 <updated>2026-06-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1843/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-06-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133532#beratung-2026-06-23-Jugendhilfeausschuss</id>
-<title>Jugendhilfeausschuss: „Kenntnis genommen“ – AN/1070/2026 Planungsstand zum möglichen Weiterbetrieb der städtischen KiTa Karl-Korn-Straße</title>
-<updated>2026-06-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1070/2026"/>
-<summary>Antrag / Anfrage am 2026-06-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133633#vorlage</id>
-<title>Neue Vorlage AN/1117/2026: Sachstand Weiterführung der Kita Karl-Korn-Straße, Anfrage B90/Die Grünen</title>
-<updated>2026-06-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1117/2026"/>
-<summary>Anfrage nach § 4 BV1 (Grüne) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133626#vorlage</id>
-<title>Neue Vorlage 1885/2026: Beantwortung einer Anfrage der Fraktion Bündnis 90/Die Grünen zum Brandereignis in der Severinstraße</title>
-<updated>2026-06-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1885/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133538#beratung-2026-06-22-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
-<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „vertagt“ – 1839/2026 Beantwortung einer mündlichen Anfrage zur Vorlage 0870/2026 - Sachstandsbericht zur Zukunft des Abendmarktes auf dem Rudolfplatz</title>
-<updated>2026-06-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1839/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-06-22; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133315#vorlage</id>
-<title>Neue Vorlage 1746/2026: Mitgliedschaft des Rechnungsprüfungsamtes der Stadt Köln beim Institut der Rechnungsprüfer - IDR e. V., Im Zollhafen 18, Kranhaus 1, 50678 Köln</title>
-<updated>2026-06-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1746/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133319#vorlage</id>
-<title>Neue Vorlage 1748/2026: Straßenbaumaßnahme „Achterstraße“, hier: Mitteilung über notwendige Unterhaltungsmaßnahmen zur Erhaltung der Verkehrssicherheit</title>
-<updated>2026-06-19T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1748/2026"/>
-<summary>Mitteilung BV · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133068#vorlage</id>
-<title>Neue Vorlage 1599/2026: Errichtung einer City-Light-Säule (CLS) an dem Standort Neumarkt ggü. Nr. 1</title>
-<updated>2026-06-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1599/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: in Beratung</summary>
 </entry>
 </feed>

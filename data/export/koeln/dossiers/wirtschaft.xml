@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/wirtschaft</id>
 <title>Ratsatlas Köln – Wirtschaft und Finanzen</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Wirtschaft und Finanzen (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-04T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/wirtschaft.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/wirtschaft-und-finanzen/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136133#vorlage</id>
+<title>Neue Vorlage 3476/2026: Grundsatzbeschluss zur zukünftigen Nutzung des Industriegebiets südlich 'Am Ölhafen' Niehl in Köln-Nippes</title>
+<updated>2026-12-04T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#3476/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136024#vorlage</id>
+<title>Neue Vorlage 3420/2026: Satzung über das besondere Vorkaufsrecht für das Gebiet ‚Industriegebiet südlich „Am Ölhafen“ Niehl' in Köln-Nippes nach § 25 Absatz 1 Satz 1 Nr. 2 Baugesetzbuch</title>
+<updated>2026-12-04T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:nippes#3420/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134849#vorlage</id>
+<title>Neue Vorlage 2662/2026: Beantwortung der Anfrage AN/1283/2026: Frauenquoten in städtischen Beteiligungsunternehmen</title>
+<updated>2026-12-04T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2662/2026"/>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136039#vorlage</id>
 <title>Neue Vorlage 3428/2026: Entwicklung des Anordnungssolls der Gewerbesteuer und Branchenaufteilung</title>
@@ -16,11 +37,25 @@
 <summary>Mitteilung Ausschuss · Stand: offen</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135946#beratung-2026-12-03-Betriebsausschuss%20B%C3%BChnen%20der%20Stadt%20K%C3%B6ln</id>
+<title>Betriebsausschuss Bühnen der Stadt Köln: „Kenntnis genommen“ – 3376/2026 Beantwortung einer mündlichen Anfrage von Frau Helmis-Arend (SPD) aus der Sitzung des Betriebsausschusses Bühnen vom 12.10.2026 betr. Wirtschaftsplan der Bühnen Köln für die Spielzeit 2026/27 (2533/2026)</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3376/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135487#beratung-2026-12-03-Betriebsausschuss%20Parkstadt%20S%C3%BCd</id>
 <title>Betriebsausschuss Parkstadt Süd: „ungeändert beschlossen“ – 3070/2026 Wirtschaftsplan 2027 der eigenbetriebsähnlichen Einrichtung "Planung und Realisierung Parkstadt Süd"</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#3070/2026"/>
 <summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135145#beratung-2026-12-03-Ausschuss%20Kunst%20und%20Kultur</id>
+<title>Ausschuss Kunst und Kultur: „Kenntnis genommen“ – 2869/2026 Sachstand zum digitalen Ticketing bei den Museen der Stadt Köln</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2869/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135919#vorlage</id>
@@ -41,7 +76,7 @@
 <title>Neue Vorlage 3376/2026: Beantwortung einer mündlichen Anfrage von Frau Helmis-Arend (SPD) aus der Sitzung des Betriebsausschusses Bühnen vom 12.10.2026 betr. Wirtschaftsplan der Bühnen Köln für die Spielzeit 2026/27 (2533/2026)</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3376/2026"/>
-<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: offen</summary>
+<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135556#vorlage</id>
@@ -62,7 +97,14 @@
 <title>Neue Vorlage 2869/2026: Sachstand zum digitalen Ticketing bei den Museen der Stadt Köln</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2869/2026"/>
-<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: offen</summary>
+<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134941#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
+<title>Bezirksvertretung 7 (Porz): „ungeändert empfohlen“ – 2716/2026 Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
+<summary>Anhörung (BV) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134935#vorlage</id>
@@ -125,7 +167,7 @@
 <title>Neue Vorlage 2716/2026: Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134910#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
@@ -364,6 +406,13 @@
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3022/2026"/>
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134684#beratung-2026-11-24-Liegenschaftsausschuss</id>
+<title>Liegenschaftsausschuss: „Kenntnis genommen“ – 2578/2026 Beantwortung einer mündlichen Anfrage aus dem Hauptausschuss vom 10.08.2026 zum Abendmarkt auf dem Rudolfplatz</title>
+<updated>2026-11-24T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2578/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134385#vorlage</id>
@@ -658,54 +707,5 @@
 <updated>2026-11-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2924/2026"/>
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135097#vorlage</id>
-<title>Neue Vorlage 2825/2026: Einwendungen gegen die Haushaltssatzung 2027/2028 der Stadt Köln</title>
-<updated>2026-11-03T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2825/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135419#vorlage</id>
-<title>Neue Vorlage AN/1736/2026: Haushaltsplanberatung 2027/2028 - Bürgerzentrum und Bürgercafe in Chorweiler</title>
-<updated>2026-11-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1736/2026"/>
-<summary>Anfrage nach § 4 BV6 (CDU) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135206#beratung-2026-11-02-Bezirksvertretung%203%20%28Lindenthal%29</id>
-<title>Bezirksvertretung 3 (Lindenthal): „ungeändert beschlossen“ – AN/1642/2026 Einführung eines digitalen Buchungssystems für die städtische Tennisanlage im Stadtwald</title>
-<updated>2026-11-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/1642/2026"/>
-<summary>Entscheidung am 2026-11-02; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134949#vorlage</id>
-<title>Neue Vorlage 2724/2026: Zuzüge, Fortzüge und Umzüge in Köln 2025 - Über kleinräumige Muster beim Wanderungsgeschehen</title>
-<updated>2026-11-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2724/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134684#vorlage</id>
-<title>Neue Vorlage 2578/2026: Beantwortung einer mündlichen Anfrage aus dem Hauptausschuss vom 10.08.2026 zum Abendmarkt auf dem Rudolfplatz</title>
-<updated>2026-10-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2578/2026"/>
-<summary>Beantwortung einer Anfrage (Rat bzw. HA) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134536#vorlage</id>
-<title>Neue Vorlage 2513/2026: Beantwortung einer schriftlichen Anfrage Fraktion Bündnis 90/ Die Grünen/ Frau Danke und Herr Kersten gemäß §4 der Geschäftsordnung des Rates betreffend die Sondernutzungsgebühren am Fühlinger See</title>
-<updated>2026-10-27T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:chorweiler#2513/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135050#vorlage</id>
-<title>Neue Vorlage 2795/2026: Beantwortung der Anfrage AN/1460/2026, Anfrage der SPD-Fraktion, betr.: Sachstand Gewerbe- und Medienpark Köln-Ossendorf</title>
-<updated>2026-10-20T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ossendorf#2795/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

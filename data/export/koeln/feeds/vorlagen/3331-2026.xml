@@ -3,17 +3,24 @@
 <id>tag:ratsatlas-koeln,2026:feed/vorlage/3331-2026</id>
 <title>Vorlage 3331/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung des Auschuss für Stadtentwicklung und regionale Zusammenarbeit am 01.10.2026 betr.:"Umsetzung des Mobilitätskonzepts für den Deutzer Hafen und zur Umgestaltung Siegburger Str."</title>
 <subtitle>Verlauf der Vorlage 3331/2026: Beratungen, Ergebnisse und Folgevorlagen</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/vorlagen/3331-2026.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#3331/2026"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135858#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
+<title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 3331/2026 Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung des Auschuss für Stadtentwicklung und regionale Zusammenarbeit am 01.10.2026 betr.:"Umsetzung des Mobilitätskonzepts für den Deutzer Hafen und zur Umgestaltung Siegburger Str."</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#3331/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135858#vorlage</id>
 <title>Neue Vorlage 3331/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung des Auschuss für Stadtentwicklung und regionale Zusammenarbeit am 01.10.2026 betr.:"Umsetzung des Mobilitätskonzepts für den Deutzer Hafen und zur Umgestaltung Siegburger Str."</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#3331/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135858#folge-AN%2F1554%2F2026</id>

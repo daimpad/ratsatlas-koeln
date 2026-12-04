@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-04T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
+<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-04T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136068#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – AN/1966/2026 Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „ohne Votum behandelt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130589#vorlage</id>
 <title>Neue Vorlage 0046/2026: Umsetzung und Verlängerung des Praktischen Jahres für Studierende der Humanmedizin im Gesundheitsamt</title>
@@ -23,18 +44,18 @@
 <summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
-<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-12-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136107#vorlage</id>
 <title>Neue Vorlage AN/1984/2026: Mobiler Drogenkonsumraum in Köln-Mülheim</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:muelheim#AN/1984/2026"/>
 <summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136013#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
+<title>Bezirksvertretung 7 (Porz): „vertagt“ – AN/1935/2026 Anfrage SPD-Fraktion "Bürgerzentrum Engelshof, Porz-Westhoven: Wiederherstellung der Nutzbarkeit der Empore im Veranstaltungssaal"</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:westhoven#AN/1935/2026"/>
+<summary>Antrag / Anfrage am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135867#beratung-2026-12-01-Jugendhilfeausschuss</id>
@@ -56,6 +77,13 @@
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134852#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
+<title>Bezirksvertretung 7 (Porz): „ungeändert empfohlen“ – 2665/2026 Weiterführung des Förderprogramms Gemeinwesenarbeit für die Stadt Köln</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2665/2026"/>
+<summary>Anhörung (BV) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134133#beratung-2026-12-01-Jugendhilfeausschuss</id>
@@ -90,7 +118,7 @@
 <title>Neue Vorlage AN/1966/2026: Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
-<summary>Anfrage nach § 4 BV6 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV6 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136052#vorlage</id>
@@ -118,7 +146,7 @@
 <title>Neue Vorlage AN/1935/2026: Anfrage SPD-Fraktion "Bürgerzentrum Engelshof, Porz-Westhoven: Wiederherstellung der Nutzbarkeit der Empore im Veranstaltungssaal"</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:westhoven#AN/1935/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+<summary>Anfrage nach § 4 der GeschO des Rates · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136007#beratung-2026-11-26-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
@@ -273,6 +301,13 @@
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0813/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135758#vorlage</id>
+<title>Neue Vorlage 3266/2026: Informationsveranstaltung zur Sozialen Erhaltungssatzung Kalk Mitte am 19.01.2027</title>
+<updated>2026-11-20T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3266/2026"/>
+<summary>Mitteilung BV · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134852#vorlage</id>
@@ -672,40 +707,5 @@
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/1708/2026"/>
 <summary>Antrag nach § 3 BV8 (Linke) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135186#vorlage</id>
-<title>Neue Vorlage 2890/2026: Beantwortung einer Anfrage der FDP/KSG-Fraktion betreffend "Smartphone-basierte Ersthelfer-Alarmierung (SbEA) in Köln" (AN1604/2026)</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2890/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134642#beratung-2026-11-16-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „Sache ist erledigt“ – AN/1429/2026 Anfrage der Fraktion Die Linke, betr.: Obdachlose in den U-Bahn-Stationen</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:ehrenfeld#AN/1429/2026"/>
-<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135583#vorlage</id>
-<title>Neue Vorlage 3137/2026: Schriftliche Anfrage AN/1380/2026 der BSW-Gruppe im Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren vom 10.09.2026 zu Kosten und Qualität von Einfachhotels als Art der Unterbringung obdachloser Menschen</title>
-<updated>2026-11-13T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3137/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135564#vorlage</id>
-<title>Neue Vorlage 3122/2026: Gesundheitsamt nimmt nicht an der geplanten Studie zur Crack-Substitution teil</title>
-<updated>2026-11-13T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3122/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135674#vorlage</id>
-<title>Neue Vorlage 3205/2026: Bewertung der Bezirksregierung Köln zum Prüfbericht der Stadt Köln zur sogenannten Coesfelder Liste</title>
-<updated>2026-11-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3205/2026"/>
-<summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
 </entry>
 </feed>

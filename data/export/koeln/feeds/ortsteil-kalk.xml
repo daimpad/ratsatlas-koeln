@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-kalk</id>
 <title>Ratsatlas Köln – Kalk</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Kalk</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-kalk.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135518#beratung-2026-12-03-Ausschuss%20Kunst%20und%20Kultur</id>
+<title>Ausschuss Kunst und Kultur: „Kenntnis genommen“ – 3089/2026 Ergebnisse der europaweiten Markterkundung der Hallen 75-77 in Köln-Kalk</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3089/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131219#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
+<title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „vertagt“ – 0408/2026 Beschluss über die Aufstellung eines Bebauungsplanes Hans-Schulten-Straße in Köln-Merheim</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#0408/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133281#vorlage</id>
 <title>Neue Vorlage AN/0928/2026: Quartiersentwicklung Kalk Süd ohne Städtebauförderung und ISEK?</title>
@@ -20,7 +34,7 @@
 <title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3342/2026 Beantwortung einer schriftlichen Anfrage der AfD-Fraktion aus der Sitzung der Bezirksvertretung Kalk vom 30.04.2026 (AN/0610/2026) betreffend „Ordungsamtseinsätze in der Trimbornstraße 28“</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3342/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135794#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -34,7 +48,7 @@
 <title>Neue Vorlage 3089/2026: Ergebnisse der europaweiten Markterkundung der Hallen 75-77 in Köln-Kalk</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3089/2026"/>
-<summary>Mitteilung Ausschuss · Stand: offen</summary>
+<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135465#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -97,7 +111,7 @@
 <title>Neue Vorlage 3342/2026: Beantwortung einer schriftlichen Anfrage der AfD-Fraktion aus der Sitzung der Bezirksvertretung Kalk vom 30.04.2026 (AN/0610/2026) betreffend „Ordungsamtseinsätze in der Trimbornstraße 28“</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3342/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133453#vorlage</id>
@@ -105,6 +119,13 @@
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1023/2026"/>
 <summary>Anfrage nach § 4 BV8 (AfD) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135758#vorlage</id>
+<title>Neue Vorlage 3266/2026: Informationsveranstaltung zur Sozialen Erhaltungssatzung Kalk Mitte am 19.01.2027</title>
+<updated>2026-11-20T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3266/2026"/>
+<summary>Mitteilung BV · Stand: offen</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135794#vorlage</id>
@@ -686,26 +707,5 @@
 <updated>2026-06-18T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1081/2026"/>
 <summary>Gem. Änderungsantrag BV8 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133550#beratung-2026-06-18-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „ungeändert beschlossen“ – AN/1081/2026 Anhörung der Bezirksvertretung 8 (Kalk) zu den Ergebnissen der frühzeitigen Öffentlichkeitsbeteiligung und Beschluss über die Vorgaben zur Ausarbeitung des Bebauungsplan-Entwurfes (vorhabenbezogener Bebauungsplan) Nr. 70453/02 Arbeitstitel: Kalker Ha</title>
-<updated>2026-06-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/1081/2026"/>
-<summary>Antrag / Anfrage am 2026-06-18; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133416#beratung-2026-06-18-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – AN/0995/2026 Überprüfung von Baustelleneinrichtungen</title>
-<updated>2026-06-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/0995/2026"/>
-<summary>Antrag / Anfrage am 2026-06-18; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133411#beratung-2026-06-18-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „endgültig abgelehnt“ – AN/0993/2026 Ersetzungsantrag zum Beschluss über die Vorgaben zur Ausarbeitung des Bebauungsplan-Entwurfes (vorhabenbezogener Bebauungsplan) Nr. 70453/02 Arbeitstitel: Kalker Hauptstraße/Barcelona-Allee in Köln-Kalk</title>
-<updated>2026-06-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/0993/2026"/>
-<summary>Entscheidung am 2026-06-18; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
