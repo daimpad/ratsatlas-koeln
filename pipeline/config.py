@@ -48,6 +48,9 @@ DB = BUILD / "allris.sqlite"
 OPARL_SYSTEM = os.environ.get("RATSATLAS_OPARL_SYSTEM", "https://buergerinfo.stadt-koeln.de/oparl/system")
 OPARL_BODY = os.environ.get("RATSATLAS_OPARL_BODY",
                             "https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln")
+# Weboberfläche des Ratsinformationssystems (SessionNet, ASP-Fassung) für die einmalige Probe (pipeline/risprobe.py,
+# Entscheidung 04.12.2026 (1)); keine Umgebungsvariable, Tests lenken sie auf den lokalen Testserver um
+RIS_BASIS = "https://ratsinformation.stadt-koeln.de"
 # Zustand des inkrementellen Abrufs (letzte Änderungszeitpunkte je Liste) und Abrufstatistik je Lauf
 ZUSTAND = RAW / "zustand_abruf.json"
 ABRUFSTATISTIK = EXPORT / "abrufstatistik.tsv"

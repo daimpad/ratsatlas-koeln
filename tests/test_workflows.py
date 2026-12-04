@@ -38,15 +38,15 @@ def test_abhilfen_als_variablen_sicherungen_nicht():
                                           "RATSATLAS_KUERZER_ANNEHMEN")}
     for gesperrt in ("RATSATLAS_ZEITFENSTER", "RATSATLAS_LIMIT", "RATSATLAS_MAX_OBJEKTE"):
         assert gesperrt not in text
-    # Abstand: keine Repository-Variable, nur feste Werte im Abruf- und im Dokumentschritt (je ein eigener Prozess, ohne
-    # Angabe gälte dort die Vorgabe von 2 s), nicht unter 20 s (Entscheidung 15.11.2026: vermutete Drosselung nach etwa
-    # einer Minute mit 2 s Abstand)
+    # Abstand: keine Repository-Variable, nur feste Werte im Abruf-, im Dokumentschritt und in der Probe der
+    # Weboberfläche (je ein eigener Prozess, ohne Angabe gälte dort die Vorgabe von 2 s), nicht unter 20 s (Entscheidung
+    # 15.11.2026: vermutete Drosselung nach etwa einer Minute mit 2 s Abstand; Probe: Entscheidung 04.12.2026 (1))
     assert "vars.RATSATLAS_ABSTAND" not in text
     werte = re.findall(r'^\s+RATSATLAS_ABSTAND: "?([0-9.]+)"?$', text, re.M)
-    assert len(werte) == 2 and all(float(w) >= 20 for w in werte)
+    assert len(werte) == 3 and all(float(w) >= 20 for w in werte)
     mit_abstand = [re.search(r"^\s+run: python -m pipeline (\S+)$", s, re.M)
                    for s in text.split("\n      - ") if re.search(r'^\s+RATSATLAS_ABSTAND: "?[0-9.]+"?$', s, re.M)]
-    assert sorted(m.group(1) for m in mit_abstand if m) == ["dokumente", "fetch"] and all(mit_abstand)
+    assert sorted(m.group(1) for m in mit_abstand if m) == ["dokumente", "fetch", "risprobe"] and all(mit_abstand)
 
 
 def test_dokumentschritt_gesperrt_und_ohne_anhalten():
@@ -65,6 +65,28 @@ def test_dokumentschritt_gesperrt_und_ohne_anhalten():
     assert limit and 125 <= int(limit.group(1)) < int(job.group(1))
     kopf = text.split("\nname:")[0]
     assert "RATSATLAS_PDF_FREIGEGEBEN" in kopf and "RATSATLAS_PDF_MAX" in kopf
+
+
+def test_probe_der_weboberflaeche_gesperrt_einmalig_und_ohne_anhalten():
+    """Die einmalige Probe der Weboberfläche (pipeline/risprobe.py, Entscheidung 04.12.2026 (1)) folgt direkt auf die
+    Sicherung nach dem Dokumentschritt, bekommt genau die Freigaben und den Kontakt als Repository-Variablen (dazu den
+    festen Abstand, test_abhilfen_als_variablen_sicherungen_nicht), hat wie der Dokumentschritt kein eigenes `if`
+    (läuft nicht nach einem roten Abrufschritt), hält die Veröffentlichung nicht an und hat ein kurzes eigenes
+    Zeitlimit; der Kopf erklärt die neue Variable."""
+    text = _pages()
+    schritte = _schritte(text)
+    k = next(n for n, s in enumerate(schritte) if "run: python -m pipeline risprobe" in s)
+    assert schritte[k - 1].startswith("name: Abrufzustand nach den Dokumenten sichern")
+    assert schritte[k + 1].startswith("name: Abrufzustand nach der Probe der Weboberfläche sichern")
+    schritt = schritte[k]
+    assert "id: risprobe" in schritt
+    variablen = set(re.findall(r"^\s+(RATSATLAS_\w+): \$\{\{ vars\.(\w+) \}\}$", schritt, re.M))
+    assert variablen == {(v, v) for v in ("RATSATLAS_STADT_INFORMIERT", "RATSATLAS_KONTAKT", "RATSATLAS_RIS_PROBE")}
+    assert re.search(r"^\s+continue-on-error: true$", schritt, re.M) and not re.search(r"^\s+if:", schritt, re.M)
+    limit = re.search(r"^\s+timeout-minutes: (\d+)$", schritt, re.M)
+    assert limit and 5 <= int(limit.group(1)) <= 15
+    assert text.count("python -m pipeline risprobe") == 1
+    assert "RATSATLAS_RIS_PROBE" in text.split("\nname:")[0]
 
 
 def _with_block(schritt):
@@ -104,7 +126,9 @@ def test_job_zeitlimit_und_keine_abbrueche_durch_neue_laeufe():
     job = re.search(r"^  build:\n(?:    .*\n)*?    timeout-minutes: (\d+)", text, re.M)
     dok = re.search(r"^\s+timeout-minutes: (\d+)$",
                     next(s for s in _schritte(text) if "run: python -m pipeline dokumente" in s), re.M)
-    assert job and dok and int(job.group(1)) >= fenster + int(dok.group(1)) + 20
+    probe = re.search(r"^\s+timeout-minutes: (\d+)$",
+                      next(s for s in _schritte(text) if "run: python -m pipeline risprobe" in s), re.M)
+    assert job and dok and probe and int(job.group(1)) >= fenster + int(dok.group(1)) + int(probe.group(1)) + 20
 
 
 def test_leere_abhilfe_variablen_ohne_wirkung(monkeypatch):
@@ -155,9 +179,14 @@ def test_abrufzustand_gleich_nach_dem_abruf_gesichert():
     # den Pfaden in dieser Reihenfolge (dazu Kompression und Salz); eine andere Liste oder Reihenfolge fände den
     # gesicherten Zustand nicht wieder. Unter `with:` nur diese Schlüssel (etwa kein enableCrossOsArchive)
     pfade = ["data/raw/", "data/export/abrufstatistik.tsv"]                # data/raw/: zustand_abruf.json, STAND.json
-    w_r, w_s, w_z = (_with_block(x) for x in (wiederherstellen, sichern, zweite))
-    assert w_r["path"] == w_s["path"] == w_z["path"] == pfade
-    assert set(w_r) == {"path", "key", "restore-keys"} and set(w_s) == set(w_z) == {"path", "key"}
+    dritte = schritte[i + 7]   # nach der einmaligen Probe der Weboberfläche (Entscheidung 04.12.2026 (1))
+    assert dritte.startswith("name: Abrufzustand nach der Probe der Weboberfläche sichern")
+    assert re.search(r"^\s+if: always\(\) && steps\.risprobe\.outcome != 'skipped' && "
+                     r"vars\.RATSATLAS_STADT_INFORMIERT == 'ja' && vars\.RATSATLAS_RIS_PROBE == 'ja'$", dritte, re.M)
+    w_r, w_s, w_z, w_d = (_with_block(x) for x in (wiederherstellen, sichern, zweite, dritte))
+    assert w_r["path"] == w_s["path"] == w_z["path"] == w_d["path"] == pfade
+    assert set(w_r) == {"path", "key", "restore-keys"} and set(w_s) == set(w_z) == set(w_d) == {"path", "key"}
+    assert w_d["key"] == "raw-${{ github.run_id }}-${{ github.run_attempt }}-risprobe"
     assert w_s["key"] == "raw-${{ github.run_id }}-${{ github.run_attempt }}"
     assert w_z["key"] == "raw-${{ github.run_id }}-${{ github.run_attempt }}-dokumente"
     assert w_r["key"] == w_s["key"] and w_r["restore-keys"] == "raw-"
@@ -302,9 +331,11 @@ def _waechter_pruefen(text):
     # der Dokumentschritt (ohne eigenes `if`, läuft nur nach Erfolg aller Schritte davor) und die beiden Sicherungen,
     # die auch nach einem Fehler laufen: an übersprungenem Abruf bzw. übersprungenen Dokumenten
     assert "dokumente" in ids and not re.search(r"^\s+if:", ids["dokumente"], re.M)
+    # ebenso die Probe der Weboberfläche (Entscheidung 04.12.2026 (1)) und ihre Sicherung
+    assert "risprobe" in ids and not re.search(r"^\s+if:", ids["risprobe"], re.M)
     haengen = {i for s in schritte[w + 1:] if "uses: actions/cache/save@" in s
                for i in re.findall(r"steps\.(\w+)\.outcome != 'skipped'", s)}
-    assert haengen == {"abruf", "dokumente"}
+    assert haengen == {"abruf", "dokumente", "risprobe"}
     job = text.split("\n  deploy:\n")[1]
     assert re.search(r"^    needs: build$", job, re.M)
     assert not STATUSFUNKTION.search(job)
@@ -487,7 +518,10 @@ def test_feldabdeckung_gleich_nach_dem_fortschritt(tmp_path):
     assert "timeout-minutes: 10" in _ohne_kommentare(feld)
     assert "run: python -m pipeline dokumente" in schritte[i + 4] and "id: dokumente" in schritte[i + 4]
     assert schritte[i + 5].startswith("name: Abrufzustand nach den Dokumenten sichern")
-    assert schritte[i + 6].startswith("name: Gibt es Daten zum Veröffentlichen?")
+    # danach die einmalige Probe der Weboberfläche und ihre Sicherung (test_probe_der_weboberflaeche_…)
+    assert "run: python -m pipeline risprobe" in schritte[i + 6]
+    assert schritte[i + 7].startswith("name: Abrufzustand nach der Probe der Weboberfläche sichern")
+    assert schritte[i + 8].startswith("name: Gibt es Daten zum Veröffentlichen?")
     assert text.count("python tools/feldabdeckung.py") == 1
     zusammenfassung = tmp_path / "summary.md"
     erg = subprocess.run([sys.executable, str(config.ROOT / "tools" / "feldabdeckung.py"), "--raw",
