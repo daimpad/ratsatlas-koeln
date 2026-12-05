@@ -763,7 +763,9 @@ def _sample(db, out, ortsteil, n=50, seed=2026):
 
 # Höchstzahlen je Karte; die Seite zeigt drei Sitzungen, nachdem der Browser vergangene nach dem Tag der
 # Besucher:innen herausgefiltert hat. AKTUELL_SITZUNGEN zählt erst ab dem Tag nach dem Stichtag (_aktuell)
-AKTUELL_SITZUNGEN, AKTUELL_VORLAGEN = 6, 5
+# AKTUELL_VORLAGEN seit der Entscheidung 05.12.2026 (1) 3 wie in Bonn (vorher 5); alle neuen Vorlagen der letzten 30 Tage
+# zeigt neu-eingereicht/ (pipeline/aktuellseiten.py)
+AKTUELL_SITZUNGEN, AKTUELL_VORLAGEN = 6, 3
 # Felder je Karte, sonst keine (kein Sitzungsname, keine Frist, keine Namen von Personen); check._aktuell meldet jedes
 # andere Feld. `hinweis` (Entscheidung 20.11.2026 (7) (b)) ist nur „verschoben“ (hinweis_sitzung, aus dem Namen
 # abgeleitet, nicht der Name selbst) und fehlt ohne Hinweis
