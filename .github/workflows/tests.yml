@@ -243,8 +243,8 @@ jobs:
           echo "::error::Die Themenseite unter 127.0.0.1:8791 antwortet nicht"
           exit 1
       # Übersicht (zehn Kacheln) und „Verkehr und Mobilität“ in 1440 × 900, 1024 × 768, iPhone 13 und 320 × 256: axe in
-      # jedem Zustand, Bedienung mit Tastatur und Zeiger, stehende Bahnnamen, Legende außerhalb des Bildes, Tabellen mit
-      # Spaltennamen auf dem Telefon; die übrigen neun Themenseiten in 1440 × 900 (Laden, axe, Skriptfehler)
+      # jedem Zustand, Bedienung mit Tastatur und Zeiger, stehende Bahnnamen, Legende außerhalb des Bildes, Vorlagen als
+      # kompakte Zeilen, klebende Navigation mit Filter; die übrigen neun Themenseiten in 1440 × 900 (Laden, axe, Skriptfehler)
       - name: Themenseiten im Browser
         if: ${{ !cancelled() && steps.themen_seite.outcome == 'success' }}
         env:
