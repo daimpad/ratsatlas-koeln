@@ -95,7 +95,10 @@ def test_aktuell_im_export(oparl):
     _einfuegen(oparl)
     index = _aufbau()
     a = index["aktuell"]
-    assert set(a) == {"sitzungen", "vorlagen"}
+    assert set(a) == {"sitzungen", "vorlagen", "heute", "stichtag"}
+    # Tage für die Unterseiten (Entscheidung 05.12.2026 (1)): Kölner Tag des Abrufs der Vorlagen und Stichtag der
+    # Sitzungen (hier derselbe Tag)
+    assert (a["heute"], a["stichtag"]) == (HEUTE, HEUTE)
     # kommende Sitzungen ab dem Kölner Tag des Abrufs: ohne vergangene und abgesagte, nach Tag und Uhrzeit, ohne Uhrzeit
     # hinter denen mit Uhrzeit am selben Tag, alle am Stichtag und höchstens 6 danach
     s = a["sitzungen"]
@@ -188,6 +191,39 @@ def test_check_meldet_felder_ausserhalb_der_festen_liste(oparl, capsys):
     for text in ("Erika", "Venloer", "Testsitzung", "2026-12-11"):
         assert text not in out and text not in " ".join(befunde)
     assert set(export.AKTUELL_FELDER) == {"sitzungen", "vorlagen"}
+    # die Tage `heute` und `stichtag` sind keine Karten (kein Befund „außerhalb“), müssen aber Tage sein
+    assert not [b for b in befunde if "Tage (export.AKTUELL_TAGE)" in b], befunde
+
+
+def test_check_meldet_tage_ohne_datumsform(oparl, capsys):
+    """`heute` und `stichtag` in index.json „aktuell“ (export.AKTUELL_TAGE, Entscheidung 05.12.2026 (1)) tragen nur
+    einen Kölner Tag JJJJ-MM-TT; jeder andere Wert ist ein Befund, nur mit dem Schlüsselnamen."""
+    _einfuegen(oparl)
+    index = _aufbau()
+    pfad = config.EXPORT / config.STADT / "index.json"
+    db = sqlite3.connect(config.DB)
+    assert check.datenschutz(db)["befunde"] == []
+    index["aktuell"]["heute"] = "Erika Mustermann"
+    index["aktuell"]["stichtag"] = {"name": "Erika Mustermann"}
+    pfad.write_text(json.dumps(index, ensure_ascii=False))
+    capsys.readouterr()
+    befunde = check.datenschutz(db)["befunde"]
+    db.close()
+    out = capsys.readouterr().out
+    assert [b for b in befunde if b.endswith("Tage (export.AKTUELL_TAGE) ohne die Form JJJJ-MM-TT: 2, Schlüssel heute, "
+                                             "stichtag")], befunde
+    assert not [b for b in befunde if "Karten außerhalb" in b], befunde
+    assert "Erika" not in out and "Erika" not in " ".join(befunde)
+
+
+def test_tage_neben_den_karten():
+    """export.aktuell_tage: `heute` immer, `stichtag` (export.stichtag) nur bei aktueller Liste der Sitzungen."""
+    assert export.AKTUELL_TAGE == ("heute", "stichtag")
+    assert export.aktuell_tage("2026-11-19", WINTERABEND) == {"heute": "2026-11-19", "stichtag": "2026-11-19"}
+    assert export.aktuell_tage("2026-11-19", {"meetings": "2026-11-21T22:30:00+00:00"})["stichtag"] == "2026-11-21"
+    assert export.aktuell_tage("2026-11-19", {"abruf_ausgesetzt": {"meetings": {"seit": OK}}}) == {"heute": "2026-11-19"}
+    assert export.aktuell_tage("2026-11-19", {"abruf_fehler": {"zeit": OK, "meldung": "abgebrochen"}}) == \
+        {"heute": "2026-11-19"}
 
 
 def _vorschau():
@@ -216,7 +252,8 @@ def test_karte_fehlt_bei_ausgesetzter_liste_im_export(oparl):
     # mehr, export._abruf_ausgesetzt; vorher stand dort die Uhrzeit des Testlaufs, der Test hing also vom Tag ab)
     a = _aufbau(lambda s: s.update(meetings="2026-11-18T22:30:00+00:00",
                                    abruf_ausgesetzt={"meetings": {"seit": "2026-11-19T22:40:00+00:00"}}))["aktuell"]
-    assert set(a) == {"vorlagen"}
+    # ohne Stichtag der Sitzungen: naechste-sitzungen/ nennt dann die nicht aktualisierte Liste (pipeline/aktuellseiten.py)
+    assert set(a) == {"vorlagen", "heute"} and a["heute"] == HEUTE
 
 
 def test_sitzungen_nach_eigenem_stand_bei_ausgesetzten_vorlagen(oparl):
@@ -226,7 +263,9 @@ def test_sitzungen_nach_eigenem_stand_bei_ausgesetzten_vorlagen(oparl):
     _einfuegen(oparl)
     a = _aufbau(lambda s: s.update(papers="2026-11-10T22:30:00+00:00",
                                    abruf_ausgesetzt={"papers": {"seit": "2026-11-11T22:40:00+00:00"}}))["aktuell"]
-    assert set(a) == {"sitzungen"}
+    assert set(a) == {"sitzungen", "heute", "stichtag"}
+    # `heute` bleibt der alte Tag der Vorlagen, der Stichtag folgt den Sitzungen (export.stichtag)
+    assert (a["heute"], a["stichtag"]) == ("2026-11-10", HEUTE)
     assert ([(x["source_object"].rsplit("/", 1)[1], x["date"], x["time"]) for x in a["sitzungen"]]
             == ERWARTET_SITZUNGEN)
 

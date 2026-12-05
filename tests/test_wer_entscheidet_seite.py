@@ -623,10 +623,13 @@ def test_was_ist_neu():
     und Ämtern im veröffentlichten HTML, kein „folgt“."""
     neu = _abschnitt(INDEX, "neu")
     eintraege = re.findall(r"^\s*<li( data-funktion=\"\w+\")?>(.*?)</li>$", neu, re.M)
-    assert len(eintraege) == 9 and eintraege[8][1].startswith("Bonner Zusatzthemen")
+    assert len(eintraege) == 10 and eintraege[9][1].startswith("Bonner Zusatzthemen")
+    # Übernahme aus Bonn #249 (Entscheidung 05.12.2026 (1)): „Aktuell in Köln“ zuerst, Unterseiten
+    assert eintraege[8] == ("", "„Los geht's“ beginnt mit „Aktuell in Köln“; eigene Seiten mit allen neuen Vorlagen der "
+                                "letzten 30 Tage und allen Sitzungen der nächsten 8 Wochen.")
     # Themenseiten mit eigenem Eintrag nur mit Freigabe (seo.freigabe_mit_seiten), nie unter den Bonner Zusatzthemen
     assert eintraege[7][0] == ' data-funktion="themenseiten"' and eintraege[7][1].startswith("Themenseiten (Menü „Themen“)")
-    assert "Themenseiten" not in eintraege[8][1]
+    assert "Themenseiten" not in eintraege[9][1]
     assert eintraege[4] == ("", "Im Kalender (termine.ics) stehen Sitzungen, die laut Sitzungsnamen abgesagt sind, als abgesagt, "
                                 "mit dem Zusatz „(laut Sitzungsnamen abgesagt)“.")
     assert eintraege[5][0] == ' data-funktion="gremien"' and eintraege[5][1].startswith("„Wer entscheidet“ mit den Reitern „Gremien“")

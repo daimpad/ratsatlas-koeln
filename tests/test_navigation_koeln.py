@@ -274,10 +274,18 @@ def test_startfenster_karten_aus_index_json():
     assert '<button type="button" class="akt-open" data-open-ref="9001/2026" data-area="ortsteil:probedorf">' in html
     assert '<div class="akt-open"><span class="akt-title akt-clamp">[Test] Ohne Gebiet</span>' in html
     assert html.count("akt-chip-ort") == 1 and ">Vorlage<" in html   # ohne Art: „Vorlage“
-    assert "Alle kommenden Sitzungen" in html and 'data-open-termine' in html
     assert aus["hinweis"] == ""
-    # ohne zeit.json kein Link auf die Termine
-    assert "data-open-termine" not in _start({"meta": META, "aktuell": AKTUELL}, zeit=False)["html"]
+    # unter jeder Karte ein Link auf ihre Unterseite (Übernahme aus Bonn #249, Entscheidung 05.12.2026 (1)); der Knopf
+    # „Alle kommenden Sitzungen“ ist ersetzt, die Fläche bleibt über das Menü „Mitmachen“ erreichbar
+    assert ('<a class="btn btn-soft akt-cta" href="naechste-sitzungen/">Alle Sitzungen der nächsten 8&nbsp;Wochen'
+            '<span aria-hidden="true">&nbsp;→</span></a></section>') in html
+    assert ('<a class="btn btn-soft akt-cta" href="neu-eingereicht/">Alle neuen Vorlagen der letzten 30&nbsp;Tage'
+            '<span aria-hidden="true">&nbsp;→</span></a></section>') in html
+    assert "Alle kommenden Sitzungen" not in html and "data-open-termine" not in APP
+    assert "data-open-termine" not in INDEX and 'id="cta-termine"' in INDEX
+    # jeder Link nur unter seiner Karte
+    nur_vorlagen = _start({"meta": META, "aktuell": {"vorlagen": AKTUELL["vorlagen"]}})["html"]
+    assert "neu-eingereicht/" in nur_vorlagen and "naechste-sitzungen/" not in nur_vorlagen
 
 
 def test_startfenster_auf_dem_telefon_eingeklappt():
@@ -302,6 +310,19 @@ def test_startfenster_karte_fehlt_ohne_liste():
     assert vorbei["html"] == "" and vorbei["listen"] is None
     assert _start({"meta": {**META, "vorschau": True}})["html"] == ""
     assert _start({"meta": META, "aktuell": {"sitzungen": [], "vorlagen": []}})["html"] == ""
+
+
+def test_startfenster_reihenfolge_aktuell_zuerst():
+    """Übernahme aus Bonn #249 (Entscheidung 05.12.2026 (1)): „Los geht's“ beginnt mit dem Hinweis zum Datenstand und
+    „Aktuell in Köln“, danach Leitsatz, „Zurück zu Köln“, Tour und der Link auf die Einfache Sprache (nur mit Freigabe
+    „einfache_sprache“, wie im Menü „Über“), zuletzt die Grenzen."""
+    intro = _teil(APP, r"^  const INTRO = \(offen\) => `.*?`;\n")
+    teile = ["${standHinweis()}${aktuellHtml(offen)}", 'class="intro-lead"', "ZURUECK_KOELN", "data-tour>",
+             'href="einfach/">Der Ratsatlas in Einfacher Sprache</a>', "${LIMITS}"]
+    stellen = [intro.index(t) for t in teile]
+    assert stellen == sorted(stellen), stellen
+    assert "${funktionen.einfache_sprache ? '<p class=\"intro-einfach\"><a href=\"einfach/\">" in intro
+    assert intro.count("aktuellHtml(") == 1 and intro.count("standHinweis(") == 1
 
 
 def test_startfenster_hinweis_bei_nicht_aktuellen_daten():
@@ -573,7 +594,7 @@ console.log(JSON.stringify({ fokus: document.activeElement && document.activeEle
 
 def test_schliessen_gibt_den_fokus_auch_auf_dem_telefon_zurueck():
     """Prüfung von Pull Request 3: Auf dem Telefon schließt das Öffnen von „Kommende Sitzungen“ die Fläche, aus der es
-    kam (etwa „Los geht's“ mit „Alle kommenden Sitzungen“ oder der Vorgang). Beim Schließen geht diese Fläche wieder auf
+    kam (etwa der Vorgang; bis 05.12.2026 auch „Los geht's“ mit „Alle kommenden Sitzungen“). Beim Schließen geht diese Fläche wieder auf
     und der Fokus auf den Auslöser (vorher lag er auf <body>, weil die geschlossene Fläche nur visibility: hidden ist).
     Kam der Auslöser aus einer Überlagerung („Mitmachen in Köln“ baut sich beim Öffnen neu auf), geht der Fokus auf
     „Menü“. Auf breiten Bildschirmen bleibt alles, wie es ist."""

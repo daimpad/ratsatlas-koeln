@@ -57,12 +57,15 @@
     <p class="hint">Abweichungen zwischen Regel und Ablauf sind Befunde, keine Bewertung.</p></details>`;
   // Startfenster „Los geht's“ im Vorgang, solange keine Vorlage gewählt ist; die Tour steht in site/tour.js. Dazu
   // (Entscheidung 20.11.2026 (7) (c) 3 und 5): „Zurück zu Köln“ aus einem Gebiet, ein Hinweis, wenn die Daten nicht
-  // aktuell sind, und „Aktuell in Köln“
-  const INTRO = (offen) => `<div class="intro">
+  // aktuell sind, und „Aktuell in Köln“. Reihenfolge seit der Übernahme aus Bonn (#249, Entscheidung 05.12.2026 (1)):
+  // zuerst der Hinweis zum Datenstand und „Aktuell in Köln“, danach Leitsatz, Tour und Einfache Sprache (nur mit
+  // Freigabe „einfache_sprache“), dann die Grenzen
+  const INTRO = (offen) => `${standHinweis()}${aktuellHtml(offen)}<div class="intro">
     <p class="intro-lead">Was Rat, Ausschüsse und Bezirksvertretungen der Stadt Köln beraten – wo, wann und wer.</p>
     ${area && area.kind !== STADT ? ZURUECK_KOELN : ""}
     <button type="button" class="btn btn-cta tour-cta" data-tour><span class="tour-cta-dot" aria-hidden="true"></span>Tour durch alle Funktionen</button>
-    </div>${standHinweis()}${aktuellHtml(offen)}${LIMITS}`;
+    ${funktionen.einfache_sprache ? '<p class="intro-einfach"><a href="einfach/">Der Ratsatlas in Einfacher Sprache</a></p>' : ""}
+    </div>${LIMITS}`;
   const ZURUECK_KOELN = '<p class="zurueck"><button type="button" class="link-btn" data-zurueck-koeln><span aria-hidden="true">← </span>Zurück zu Köln</button></p>';
 
   const $ = (s) => document.querySelector(s);
@@ -152,6 +155,9 @@
   }
   // „Aktuell in Köln“ im Startfenster (index.json aktuell, pipeline/export._aktuell; Entscheidung 20.11.2026 (7) (c) 3):
   // Karten nur für die Listen, die index.json nennt (eine ausgesetzte oder nicht aktualisierte Liste fehlt dort schon).
+  // Unter jeder Karte ein Link auf ihre Unterseite (pipeline/aktuellseiten.py; Übernahme aus Bonn #249, Entscheidung
+  // 05.12.2026 (1)): „Alle Sitzungen der nächsten 8 Wochen“ ersetzt den Knopf „Alle kommenden Sitzungen“; die Fläche
+  // „Kommende Sitzungen“ bleibt über das Menü „Mitmachen“ erreichbar.
   // Vergangene Sitzungen blendet der Browser nach dem heutigen Tag in Köln aus (heute(), bei jedem Aufbau neu; der
   // Stichtag des Exports ist der Abend des nächtlichen Laufs), ebenso abgesagte (OParl cancelled oder Hinweis
   // „abgesagt“ aus dem Sitzungsnamen; die Pipeline lässt beide schon weg); danach höchstens AKTUELL_SITZUNGEN. Auf dem
@@ -194,8 +200,9 @@
     const kopf = (id, icon, titel, zusatz = "") => `<h3 class="akt-h" id="${id}"><span class="akt-icon"><svg class="icon" aria-hidden="true"><use href="#${icon}"/></svg></span>${titel}${zusatz ? ` <span class="akt-zusatz">· ${zusatz}</span>` : ""}</h3>`;
     return `<details class="aktuell" id="aktuell"${offen || !MOBILE.matches ? " open" : ""}><summary>Aktuell in Köln${stand ? ` <span class="akt-stand">Stand der Daten: ${fmtDate(stand)}</span>` : ""}</summary>
       ${s ? `<section class="akt-card akt-card-sitzungen" aria-labelledby="akt-sitzungen-h">${kopf("akt-sitzungen-h", "i-calendar", "Kommende Sitzungen")}<ul class="akt-list">${s}</ul>
-        ${zeit ? '<p class="akt-more"><button type="button" class="link-btn" data-open-termine>Alle kommenden Sitzungen</button></p>' : ""}</section>` : ""}
-      ${v ? `<section class="akt-card akt-card-neu" aria-labelledby="akt-neu-h">${kopf("akt-neu-h", "i-doc", "Neu eingereicht", "ganz Köln")}<ul class="akt-list">${v}</ul></section>` : ""}</details>`;
+        <a class="btn btn-soft akt-cta" href="naechste-sitzungen/">Alle Sitzungen der nächsten 8&nbsp;Wochen<span aria-hidden="true">&nbsp;→</span></a></section>` : ""}
+      ${v ? `<section class="akt-card akt-card-neu" aria-labelledby="akt-neu-h">${kopf("akt-neu-h", "i-doc", "Neu eingereicht", "ganz Köln")}<ul class="akt-list">${v}</ul>
+        <a class="btn btn-soft akt-cta" href="neu-eingereicht/">Alle neuen Vorlagen der letzten 30&nbsp;Tage<span aria-hidden="true">&nbsp;→</span></a></section>` : ""}</details>`;
   }
   // Beginn der Daten (zeit.json data_start: ältestes Datum einer Vorlage) für Angaben wie „seit …“; ohne lesbaren
   // Wert (Vorschau ohne Vorlagen) null, dann neutral „seit Beginn der Daten“ (Runde 19b statt des Bonner Datenbeginns)
@@ -334,7 +341,7 @@
     const mega = { "panel-auswertung": $("#stats").hidden ? "mega-entscheiden" : "mega-themen", "panel-termine": "mega-mitmachen",
       "panel-mitmachen": "mega-mitmachen", "panel-gremien": "mega-entscheiden" }[id];
     // Telefon (nur eine Fläche zugleich): Lag das öffnende Element in Liste, Vorgang oder Zeitleiste, die beim Öffnen
-    // zugegangen sind (etwa „Alle kommenden Sitzungen“ in „Los geht's“ oder „Alle Wege, sich einzubringen“ im Vorgang),
+    // zugegangen sind (etwa „Alle Wege, sich einzubringen“ im Vorgang; bis 05.12.2026 auch „Alle kommenden Sitzungen“),
     // geht diese Fläche wieder auf, damit der Fokus dorthin zurückkehrt, wo er war (Prüfung von Pull Request 3). Nicht
     // bei Überlagerungen als Herkunft: „Mitmachen in Köln“ baut ihren Inhalt beim Öffnen neu auf
     const o = opener[id];
@@ -2499,7 +2506,6 @@
     const ref = e.target.closest("[data-open-ref]");
     if (ref && ref.dataset.area) { openGlobal(ref.dataset.openRef, ref.dataset.area).then(() => $("#detail h3")?.focus()); return; }
     if (ref) { const p = papers.find((x) => x.reference === ref.dataset.openRef); if (p) select(p); else window.risKarte.open(ref.dataset.openRef); return; }
-    if (e.target.closest("[data-open-termine]") && zeit) { setPanel("panel-termine", true); showTermine(); focusPanel("panel-termine"); return; }
     if (e.target.closest("[data-zurueck-liste]")) { zurListe(); return; }
     if (e.target.closest("[data-mitmachen-oeffnen]") && vorhanden("panel-mitmachen")) { setPanel("panel-mitmachen", true); focusPanel("panel-mitmachen"); return; }
     const erk = e.target.closest(".erkl-btn");

@@ -261,18 +261,27 @@ async function tastatur(browser, profil) {
     adresse: location.href }));
   pruefen(profil, "Wortmarke/Seitentitel: „Los geht's“ ohne neues Laden", heim.titel === "Los geht's" && heim.fokus === "detail-heading"
     && heim.adresse.startsWith(BASIS), heim);
-  // „Alle kommenden Sitzungen“ in „Los geht's“ → Esc: Fokus zurück auf den Auslöser; auf dem Telefon geht das Startfenster
-  // dafür wieder auf (Prüfung von Pull Request 3: vorher lag der Fokus dort auf <body>)
+  // Seit der Übernahme aus Bonn (#249, Entscheidung 05.12.2026 (1)) stehen unter den Karten von „Aktuell in Köln“ Links
+  // auf die Unterseiten statt „Alle kommenden Sitzungen“; die Fläche „Kommende Sitzungen“ bleibt über das Menü
+  // „Mitmachen“ erreichbar, Esc gibt den Fokus dorthin zurück (oben, „Kommende Sitzungen“). Hier: beide Links mit der
+  // Tastatur erreichbar, mit sichtbarem Fokus, Enter lädt die Unterseite; auf dem Telefon das Startfenster dafür aufklappen
   if (telefon(profil)) await page.click("#aktuell > summary");
-  await page.focus("#aktuell [data-open-termine]");
-  await page.keyboard.press("Enter");
-  await page.waitForSelector("#panel-termine:not([hidden])");
-  await page.waitForTimeout(250);
-  await page.keyboard.press("Escape");
-  await page.waitForTimeout(300);
-  const t = await page.evaluate(() => ({ ausloeser: document.activeElement.hasAttribute("data-open-termine"),
-    start: !document.getElementById("panel-detail").hidden && document.getElementById("detail-heading").textContent === "Los geht's" }));
-  pruefen(profil, "„Alle kommenden Sitzungen“ → Esc: „Los geht's“ offen, Fokus auf dem Auslöser", t.ausloeser && t.start, t);
+  const links = await page.$$eval("#aktuell a.akt-cta", (as) => as.map((a) => [a.getAttribute("href"), a.textContent.replace(/\s+/g, " ").trim()]));
+  pruefen(profil, "Links unter den Karten auf die Unterseiten, ohne „Alle kommenden Sitzungen“", JSON.stringify(links) === JSON.stringify([
+    ["naechste-sitzungen/", "Alle Sitzungen der nächsten 8 Wochen →"], ["neu-eingereicht/", "Alle neuen Vorlagen der letzten 30 Tage →"]])
+    && !(await page.$("[data-open-termine]")), links);
+  // mit Tab vom Kopf „Aktuell in Köln“ aus (Tastatur, damit :focus-visible gilt)
+  await page.focus("#aktuell > summary");
+  let fl = null;
+  for (let i = 0; i < 25 && links.length; i++) {
+    await page.keyboard.press("Tab");
+    if (await page.evaluate(() => document.activeElement.matches('#aktuell a.akt-cta[href="naechste-sitzungen/"]'))) { fl = await fokus(page); break; }
+  }
+  if (fl) await page.keyboard.press("Enter");
+  await page.waitForURL(/naechste-sitzungen\/$/, { timeout: 15000 }).catch(() => {});
+  const h1 = await page.evaluate(() => document.querySelector("h1")?.textContent || "");
+  pruefen(profil, "„Alle Sitzungen der nächsten 8 Wochen“ mit der Tastatur: sichtbarer Fokus, Enter lädt die Unterseite",
+    fl && fl.sichtbar && fl.rahmen && fl.tag === "a" && h1 === "Nächste Sitzungen", { fl, h1 });
   pruefen(profil, "keine Skriptfehler (Tastatur)", fehler.length === 0, fehler);
   await ctx.close();
 }
@@ -320,6 +329,58 @@ async function startfenster(browser, profil, index) {
     zurueck: Boolean(document.querySelector("#detail [data-zurueck-liste]")) }));
   pruefen(profil, "„Neu eingereicht“ öffnet Gebiet und Vorgang, Fokus auf dem Titel", g.gebiet === ziel.area && g.fokus === "H3" && g.zurueck, { ...g, ziel });
   pruefen(profil, "keine Skriptfehler (Startfenster)", s.fehler.length === 0, s.fehler);
+  await s.ctx.close();
+}
+
+// Übernahme aus Bonn #249 (Entscheidung 05.12.2026 (1)): Startfenster mit fester Uhrzeit am Morgen nach dem Datenstand
+// (page.clock.setFixedTime; index.json aktuell.heute) in der Reihenfolge „Aktuell in Köln“, Leitsatz, Tour, Einfache
+// Sprache, Grenzen; die Unterseiten naechste-sitzungen/ und neu-eingereicht/ geladen, ohne seitliches Scrollen
+// (scrollWidth ≤ innerWidth), ohne „folgt“ und ohne Frist, mit axe; ein Titel aus neu-eingereicht/ öffnet seinen Vorgang
+// in der Karte
+async function unterseiten(browser, profil, index) {
+  const heuteDaten = index.aktuell && index.aktuell.heute;
+  const morgen = heuteDaten ? new Date(plusTage(heuteDaten, 1) + "T09:00:00Z") : null;
+  const s = await neueSeite(browser, profil, {}, morgen);
+  await s.page.goto(BASIS, { waitUntil: "load" });
+  await geladen(s.page);
+  await s.page.waitForTimeout(300);
+  const einfachAn = Boolean((index.meta.funktionen || {}).einfache_sprache);
+  const st = await s.page.evaluate(() => {
+    const d = document.getElementById("detail"), kinder = [...d.children].map((e) => e.id || e.className.split(" ")[0] || e.tagName);
+    const lage = (sel) => { const e = d.querySelector(sel); return e ? [...d.querySelectorAll("*")].indexOf(e) : -1; };
+    return { kinder, aktuell: lage("#aktuell"), lead: lage(".intro-lead"), tour: lage("[data-tour]"), einfach: lage('a[href="einfach/"]'),
+      grenzen: lage("details.acc"), heute: new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()) };
+  });
+  pruefen(profil, "Startfenster (feste Uhrzeit): „Aktuell in Köln“ zuerst, dann Leitsatz, Tour, Einfache Sprache, Grenzen",
+    (st.kinder[0] === "aktuell" || (st.kinder[0] === "stand-hinweis" && st.kinder[1] === "aktuell")) && st.aktuell < st.lead && st.lead < st.tour && (einfachAn ? st.tour < st.einfach && st.einfach < st.grenzen : st.einfach === -1)
+    && st.tour < st.grenzen && st.heute === (heuteDaten ? plusTage(heuteDaten, 1) : st.heute), st);
+  await axe(s.page, profil, "Startfenster mit fester Uhrzeit");
+  pruefen(profil, "keine Skriptfehler (Startfenster, feste Uhrzeit)", s.fehler.length === 0, s.fehler);
+  for (const [pfad, titel, karten] of [["naechste-sitzungen/", "Nächste Sitzungen", ".akts-card-sitzungen"], ["neu-eingereicht/", "Neu eingereicht", ".akts-card-neu"]]) {
+    const r = await s.page.goto(BASIS + pfad, { waitUntil: "load" });
+    await s.page.waitForTimeout(200);
+    const u = await s.page.evaluate((k) => ({ h1: document.querySelector("h1")?.textContent, karten: document.querySelectorAll(k).length,
+      breite: document.documentElement.scrollWidth, fenster: window.innerWidth, text: document.body.innerText,
+      zu: [...document.querySelectorAll("details.meta-acc")].map((x) => [x.querySelector("summary").textContent, x.open]) }), karten);
+    pruefen(profil, `${pfad}: geladen, Karten, kein seitliches Scrollen, Grenzen und Quellen eingeklappt`,
+      r && r.status() === 200 && u.h1 === titel && u.karten > 0 && u.breite <= u.fenster
+      && JSON.stringify(u.zu) === '[["Grenzen",false],["Quellen",false]]', { status: r && r.status(), h1: u.h1, karten: u.karten, breite: u.breite, fenster: u.fenster, zu: u.zu });
+    pruefen(profil, `${pfad}: ohne „folgt“ und ohne Frist`, !FOLGT.test(u.text) && !/Frist/.test(u.text));
+    await s.page.evaluate(() => document.querySelectorAll("details.meta-acc").forEach((x) => { x.open = true; }));
+    const offen = await s.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    pruefen(profil, `${pfad}: aufgeklappt ohne seitliches Scrollen`, offen);
+    await axe(s.page, profil, pfad);
+  }
+  // ein Titel aus neu-eingereicht/ öffnet Gebiet und Vorgang in der Karte (?gebiet=…#Drucksache)
+  const link = await s.page.$("a.akts-titel");
+  if (link) {
+    const titel = await link.evaluate((a) => a.textContent);
+    await link.click();
+    const offen = await s.page.waitForFunction((t) => document.querySelector("#detail h3")?.textContent === t, titel, { timeout: 20000 })
+      .then(() => true).catch(() => false);
+    pruefen(profil, "neu-eingereicht/: Titel öffnet den Vorgang in der Karte", offen, { titel });
+  } else pruefen(profil, "neu-eingereicht/: Titel mit Link vorhanden", false);
+  pruefen(profil, "keine Skriptfehler (Unterseiten)", s.fehler.length === 0, s.fehler);
   await s.ctx.close();
 }
 
@@ -1228,6 +1289,7 @@ async function begriffe(browser, profil) {
       await leisteUndMenues(browser, profil);
       await tastatur(browser, profil);
       await startfenster(browser, profil, index);
+      await einzeln(profil, "Unterseiten (#249)", () => unterseiten(browser, profil, index));
       await termine(browser, profil, heute);
       await gebietUndVorgang(browser, profil, gebiet);
       await vorschau(browser, profil);

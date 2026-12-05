@@ -66,7 +66,8 @@ const run = async (p, name, rows) => {
         await p.click('#tab-wer-aemter'); await p.waitForTimeout(200); await axe('aemter');
       } else rows.push(['gremien', 'nicht geöffnet', '', '', 'Fläche „Gremien und Ämter“ trotz Freigabe nicht geöffnet', '']);
     }
-    for (const s of ['gebiete/', 'begriffe/', 'einfach/', 'rss/', 'datenschutz.html', 'ortsteil/ehrenfeld/', '404.html']) {
+    // naechste-sitzungen/ und neu-eingereicht/: Unterseiten zu „Aktuell in Köln“ (Entscheidung 05.12.2026 (1))
+    for (const s of ['gebiete/', 'begriffe/', 'einfach/', 'rss/', 'naechste-sitzungen/', 'neu-eingereicht/', 'datenschutz.html', 'ortsteil/ehrenfeld/', '404.html']) {
       const r = await p.goto(B + s, { waitUntil: 'networkidle' }); if (r && r.status() < 400) await axe(s); else rows.push([s, 'nicht gefunden', '', '', '', '']);
     }
     // Tastatur: Tab-Reihenfolge der ersten 25 Fokusziele auf der Startseite; Befund bei Fokus auf body oder ohne
