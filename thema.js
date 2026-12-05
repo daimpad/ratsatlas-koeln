@@ -307,3 +307,73 @@ document.querySelectorAll(".pb-rahmen[data-start]").forEach((el) => {
   if (filter && schalter.length) filter.hidden = false;
   anwenden();
 })();
+
+// Klebende Navigation „Auf dieser Seite“ (pipeline/dossier.py, body; Übernahme aus daimpad/ratsatlas-bonn #252,
+// Entscheidung 05.12.2026 (2)): Filter über alle Vorlagen der Seite und Hervorhebung des Abschnitts oder Strangs im
+// Blick. Der Filter vergleicht Kopf (Datum, Drucksache, Art, Stand) und Titel jeder Zeile ohne Groß- und Kleinschreibung,
+// ß wie ss und Umlaute wie ihre Grundbuchstaben (ä wie a); nicht treffende Zeilen werden ausgeblendet, eingeklappte
+// Stränge und Gruppen nach Stadtbezirk mit Treffern aufgeklappt (beim nächsten Suchwort wieder zu). Ohne Skript bleibt
+// die Navigation eine Liste von Sprungzielen; das Filterfeld erscheint nur mit Skript.
+(() => {
+  const nav = document.querySelector(".thema-nav");
+  if (!nav) return;
+  const feld = nav.querySelector(".tn-filter");
+  const eingabe = nav.querySelector("#tn-suche");
+  const treffer = nav.querySelector(".tn-treffer");
+  const zeilen = [...document.querySelectorAll("li.vl")];
+  const norm = (t) => t.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+  const texte = zeilen.map((li) => norm(`${li.querySelector(".vl-kopf")?.textContent || ""} ${li.querySelector(".vl-titel")?.textContent || ""}`));
+  if (feld && eingabe && treffer && zeilen.length) {
+    feld.hidden = false;
+    let offen = [];
+    const filtern = () => {
+      const q = norm(eingabe.value.trim());
+      offen.forEach((d) => { d.open = false; });
+      offen = [];
+      let n = 0;
+      zeilen.forEach((li, i) => {
+        const ja = !q || texte[i].includes(q);
+        li.hidden = !ja;
+        if (!ja) return;
+        n++;
+        if (!q) return;
+        for (let d = li.closest("details"); d; d = d.parentElement.closest("details")) {
+          if (!d.open) { d.open = true; offen.push(d); }
+        }
+      });
+      treffer.textContent = q ? `${n} von ${zeilen.length} Vorlagen` : "";
+    };
+    eingabe.addEventListener("input", filtern);
+    if (eingabe.value) filtern();   // Wert nach „Zurück“ im Browser
+  }
+  const leiste = nav.querySelector(".tn-liste");
+  const links = new Map([...nav.querySelectorAll(".tn-liste a[href^='#']")].map((a) => [a.getAttribute("href").slice(1), a]));
+  const ziele = [...links.keys()].map((k) => document.getElementById(k)).filter(Boolean)
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+  if (!ziele.length) return;
+  // aktiv ist das letzte Ziel, dessen Überschrift oberhalb eines Drittels der Fensterhöhe steht; auf schmalen
+  // Bildschirmen rückt die Chip-Leiste den aktiven Eintrag ins Bild (nur waagerecht, die Seite rollt nicht)
+  let geplant = false;
+  let zuletzt = null;
+  const markiere = () => {
+    geplant = false;
+    const grenze = window.innerHeight / 3;
+    let aktiv = null;
+    for (const z of ziele) { if (z.getBoundingClientRect().top <= grenze) aktiv = z.id; }
+    if (aktiv === zuletzt) return;
+    zuletzt = aktiv;
+    links.forEach((a, k) => {
+      const ja = k === aktiv;
+      a.classList.toggle("akt", ja);
+      if (ja) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+    const a = aktiv && links.get(aktiv);
+    if (a && leiste && leiste.scrollWidth > leiste.clientWidth + 1 && getComputedStyle(leiste).overflowX !== "visible") {
+      const l = leiste.getBoundingClientRect(), r = a.getBoundingClientRect();
+      if (r.left < l.left || r.right > l.right) leiste.scrollLeft += r.left - l.left - 12;
+    }
+  };
+  window.addEventListener("scroll", () => { if (!geplant) { geplant = true; requestAnimationFrame(markiere); } }, { passive: true });
+  window.addEventListener("resize", () => { zuletzt = null; markiere(); });
+  markiere();
+})();
