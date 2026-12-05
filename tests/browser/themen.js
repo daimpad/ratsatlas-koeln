@@ -5,21 +5,27 @@
 // (wirkt nur mit Testdaten; .github/workflows/tests.yml, „Seite mit Themenseiten bauen (Testdaten)“). Geprüft werden:
 // - Übersicht thema/: lädt ohne Skriptfehler, zehn Kacheln in der Reihenfolge von THEMEN (Einzahl nur bei einem Thema),
 //   ganze Kachel klickbar, Symbol für Screenreader ausgeblendet, Karte „Themenseiten“ im Menü „Themen“ der Startseite;
-// - die übrigen neun Themenseiten (nur 1440×900): laden mit Status 200, Kopfband mit Titel, Sprungleiste mit #vorlagen
-//   (#fachausschuss nur mit Tor-Ausschuss, also nicht bei „Sicherheit und Ordnung“), keine waagerechte Verschiebung,
-//   axe, keine Skriptfehler, keine Anfrage an andere Hosts;
-// - Themenseite: lädt ohne Skriptfehler, Kopfband mit „Alle Themen“, Sprungleiste (h2) mit genau den Zielen
-//   #fachausschuss, #sitzungen, #mitwirken, #vorlagen (per Tastatur angesprungen), keine waagerechte Verschiebung der
-//   Seite, Akkordeons per Tastatur, Zeitleiste: Punkt und Sitzung per Tastatur (Enter, Esc, Fokus zurück, Ansage,
+// - die übrigen neun Themenseiten (nur 1440×900): laden mit Status 200, Kopfband mit Titel, Navigation mit #vorlagen
+//   (#fachausschuss nur mit Tor-Ausschuss, also nicht bei „Sicherheit und Ordnung“), Vorlagen als kompakte Zeilen,
+//   Filterfeld sichtbar, keine waagerechte Verschiebung, axe, keine Skriptfehler, keine Anfrage an andere Hosts;
+// - Themenseite: lädt ohne Skriptfehler, Kopfband mit „Alle Themen“, Navigation „Auf dieser Seite“ (h2) mit den Zielen
+//   #fachausschuss, #sitzungen, #mitwirken, #vorlagen und danach den Strängen (per Tastatur angesprungen, Ziel nicht
+//   unter der klebenden Navigation), keine waagerechte Verschiebung der Seite, Akkordeons per Tastatur, Zeitleiste: Punkt und Sitzung per Tastatur (Enter, Esc, Fokus zurück, Ansage,
 //   Seitenlink #auswahl=…) und per Klick, Sammelmarke per Tastatur (Liste, „Angaben“, „Zurück zur Liste“, Esc), jedes
 //   Ziel im Bild am eigenen Mittelpunkt treffbar (nichts verdeckt es), Detailfeld nach Klick oder Tipp im Fenster (auch
 //   bei 320 × 256), Schalter mit aria-pressed und &straenge=…, Zustand aus dem Seitenlink beim Laden; Bahnnamen als stehende Spalte außerhalb des verschiebbaren Rahmens (bleiben beim Verschieben stehen, Zeilen
-//   passen zu den Bahnen im Bild), Legende als HTML außerhalb des Bildes, Tabellenzellen mit data-l und auf dem Telefon
-//   mit sichtbaren Spaltennamen; keine Links auf ?thema=; Links in die Karte (Gremien und Ämter, Vorlagen des
+//   passen zu den Bahnen im Bild), Legende als HTML außerhalb des Bildes, Vorlagen als kompakte Zeilen (Kopf mit
+//   Datum, Drucksache als Text ohne Umbruch, Art und Stand-Chip, Titel 17 px halbfett, höchstens etwa 62 Zeichen je Zeile,
+//   „Mehr“ per Tastatur mit Beratung und Grund; keine Tabelle); keine Links auf ?thema=; Links in die Karte (Gremien und Ämter, Vorlagen des
 //   Gremiums, Mitmachen in Köln, Ebene Fahrradstraßen) öffnen das Erwartete (nur bei 1440×900);
+// - klebende Navigation (Entscheidung 05.12.2026 (2)): ab 1260 px als Leiste links neben dem Text (überdeckt weder
+//   Textspalte noch Zeitleiste), darunter oben klebend als waagerecht wischbare Chip-Leiste mit den Strängen zuerst
+//   (bei 320 × 256 nicht klebend), bleibt beim Rollen sichtbar, Hervorhebung des Strangs im Blick (aria-current);
+//   Filter per Tastatur (Trefferzahl, nicht treffende Zeilen ausgeblendet, eingeklappte Stränge mit Treffern
+//   aufgeklappt, ß wie ss und Umlaute wie Grundbuchstaben, Leeren stellt alles wieder her);
 // - nach jeder Bedienung liegt der Fokus nicht auf body und ist sichtbar;
-// - axe-core (WCAG 2.1 A/AA) in jedem Zustand: Übersicht, Themenseite, Akkordeons offen, Detailfeld offen (Punkt und
-//   Sitzung), Schalter umgeschaltet;
+// - axe-core (WCAG 2.1 A/AA) in jedem Zustand: Übersicht, Themenseite, Akkordeons offen, „Mehr“ offen, Filter aktiv,
+//   Detailfeld offen (Punkt und Sitzung), Schalter umgeschaltet;
 // - keine Anfrage an andere Hosts: Jeder Browserkontext bricht sie ab (ctx.route, auch aus neuen Fenstern), und die
 //   Prüfung zählt sie auf den Themenseiten als Befund.
 // Aufruf (Seite mit Themenseiten, z. B. RATSATLAS_THEMEN_PRUEFUNG=<alle zehn Schlüssel, kommagetrennt> nach
@@ -48,6 +54,8 @@ const THEMEN = [PILOT, "thema/bauen-und-stadtentwicklung/", "thema/umwelt-gruen-
   "thema/wirtschaft-und-finanzen/", "thema/sicherheit-und-ordnung/", "thema/beteiligung-integration-und-internationales/"];
 const OHNE_TOR = ["thema/sicherheit-und-ordnung/"];   // ohne Fachausschuss: kein Abschnitt „Wer berät mit“
 const SPRUNGZIELE = ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"];
+const NAV = "nav.thema-nav";
+const STAND_KLASSEN = ["st-ent", "st-ber", "st-zur", "st-neu"];
 // Legende; die Einträge der Sammelmarken nur, wenn das Bild welche zeigt, die Nummer im Punkt nur mit einzelnen
 // Punkten (pipeline/prozessbild.py, legende)
 const legende = (einzeln, punkte, sitzungen) => ["entschieden", "zurückgezogen", "beraten, ohne abschließende Entscheidung", "offen",
@@ -151,7 +159,7 @@ async function uebersicht(browser, profil) {
   await s.ctx.close();
 }
 
-// Themenseite: Aufbau, Zeitleiste, Legende, Tabellen, Akkordeons
+// Themenseite: Aufbau, Zeitleiste, Legende, Zeilen der Vorlagen, Akkordeons
 async function themenseite(browser, profil) {
   const s = await neueSeite(browser, profil);
   const { page } = s;
@@ -162,34 +170,42 @@ async function themenseite(browser, profil) {
     titel: document.title, h1: document.querySelector(".thema-kopf h1")?.textContent.trim(),
     alle: document.querySelector(".thema-kopf a.thema-alle")?.href || "",
     symbol: document.querySelector(".thema-kopf .kachel-symbol")?.getAttribute("aria-hidden"),
-    sprungH2: document.querySelector("nav.thema-sprung > h2#sprung-h")?.textContent.trim(),
-    sprung: [...document.querySelectorAll("nav.thema-sprung a")].map((x) => x.getAttribute("href")),
-    ziele: [...document.querySelectorAll("nav.thema-sprung a")].map((x) => document.getElementById(x.getAttribute("href").slice(1))?.tagName.toLowerCase() || null),
+    sprungH2: document.querySelector("nav.thema-nav > h2#sprung-h")?.textContent.trim(),
+    sprung: [...document.querySelectorAll("nav.thema-nav .tn-liste a")].map((x) => x.getAttribute("href")),
+    ziele: [...document.querySelectorAll("nav.thema-nav .tn-liste a")].map((x) => document.getElementById(x.getAttribute("href").slice(1))?.tagName.toLowerCase() || null),
+    straenge: [...document.querySelectorAll("main h2#vorlagen ~ h3[id]")].map((h) => `#${h.id}`),
     thema: [...document.querySelectorAll("a[href]")].filter((x) => /[?&]thema=/.test(x.getAttribute("href"))).length,
     personen: /Vorsitz|Mitglieder mit Namen|Frist für Anträge|21 Tage|zwei Wochen/.test(document.querySelector("main").textContent) }));
   pruefen(profil, "Kopfband: Titel, Symbol ausgeblendet, „Alle Themen“ zur Übersicht", a.h1 && a.titel.startsWith(a.h1)
     && a.symbol === "true" && a.alle === BASIS + UEBERSICHT, { h1: a.h1, alle: a.alle });
-  pruefen(profil, "Sprungleiste: h2 und genau die Ziele #fachausschuss, #sitzungen, #mitwirken, #vorlagen (je h2)",
-    a.sprungH2 === "Auf dieser Seite" && JSON.stringify(a.sprung) === JSON.stringify(SPRUNGZIELE.map((z) => `#${z}`))
-    && a.ziele.every((t) => t === "h2"), { sprung: a.sprung, ziele: a.ziele });
+  pruefen(profil, "Navigation „Auf dieser Seite“: h2, die Ziele #fachausschuss, #sitzungen, #mitwirken, #vorlagen (je h2), dann alle Stränge (je h3)",
+    a.sprungH2 === "Auf dieser Seite" && a.straenge.length > 0
+    && JSON.stringify(a.sprung) === JSON.stringify([...SPRUNGZIELE.map((z) => `#${z}`), ...a.straenge])
+    && a.ziele.every((t, i) => t === (i < SPRUNGZIELE.length ? "h2" : "h3")), { sprung: a.sprung, ziele: a.ziele });
   pruefen(profil, "keine Links auf ?thema=, kein Vorsitz und keine berechneten Fristen", a.thema === 0 && !a.personen, { thema: a.thema, personen: a.personen });
   let v = await ohneVerschiebung(page);
   pruefen(profil, "Themenseite: keine waagerechte Verschiebung", v.breite <= v.fenster, v);
   await axe(page, profil, "Themenseite");
   await foto(page, `themen-seite-${profil}`);
 
-  // Sprungleiste und Stränge per Tastatur: Enter springt zum Ziel, der Fokus liegt danach sichtbar auf der Überschrift
-  // (tabindex="-1"; sonst läge er auf body)
+  // Navigation und Stränge per Tastatur: Enter springt zum Ziel, der Fokus liegt danach sichtbar auf der Überschrift
+  // (tabindex="-1"; sonst läge er auf body); die Überschrift liegt nicht unter der klebenden Navigation
   const strang = await page.$eval("main h2#vorlagen + p a[href^='#']", (x) => x.getAttribute("href").slice(1)).catch(() => null);
-  for (const [z, von] of [...SPRUNGZIELE.map((x) => [x, `nav.thema-sprung a[href="#${x}"]`]), ...(strang ? [[strang, `main h2#vorlagen + p a[href="#${strang}"]`]] : [])]) {
+  const letzter = a.straenge.length ? a.straenge[a.straenge.length - 1].slice(1) : null;
+  for (const [z, von] of [...SPRUNGZIELE.map((x) => [x, `${NAV} a[href="#${x}"]`]), ...(strang ? [[strang, `main h2#vorlagen + p a[href="#${strang}"]`]] : []),
+    ...(letzter ? [[letzter, `${NAV} a[href="#${letzter}"]`]] : [])]) {
     await page.focus(von);
     await page.keyboard.press("Enter");
     await page.waitForFunction((id) => location.hash === `#${id}`, z, { timeout: 5000 }).catch(() => {});
-    const lage = await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect();
-      return { hash: location.hash, oben: Math.round(r.top), fenster: innerHeight }; }, z);
+    const lage = await page.evaluate(([id, nav]) => { const r = document.getElementById(id).getBoundingClientRect();
+      const n = document.querySelector(nav), cs = getComputedStyle(n), nr = n.getBoundingClientRect();
+      // überdeckt die Navigation die Überschrift? (klebend oben oder fest links mit waagerechter Überschneidung)
+      const deckt = (cs.position === "sticky" || cs.position === "fixed") && nr.bottom > r.top + 1 && nr.top < r.bottom
+        && nr.right > r.left + 1 && nr.left < r.right;
+      return { hash: location.hash, oben: Math.round(r.top), fenster: innerHeight, deckt, nav: cs.position }; }, [z, NAV]);
     const f = await fokus(page);
-    pruefen(profil, `Sprung zu #${z} per Tastatur: Ziel oben im Fenster, Fokus sichtbar auf der Überschrift`, lage.hash === `#${z}`
-      && lage.oben >= -2 && lage.oben < lage.fenster && f.ziel === z && fokusOk(f), { ...lage, fokus: f });
+    pruefen(profil, `Sprung zu #${z} per Tastatur: Ziel oben im Fenster, nicht unter der Navigation, Fokus sichtbar auf der Überschrift`, lage.hash === `#${z}`
+      && lage.oben >= -2 && lage.oben < lage.fenster && !lage.deckt && f.ziel === z && fokusOk(f), { ...lage, fokus: f });
   }
   await page.evaluate(() => { history.replaceState(null, "", location.pathname); window.scrollTo(0, 0); });
 
@@ -249,43 +265,78 @@ async function themenseite(browser, profil) {
     && lg.zeichen && !lg.imSvg, lg);
   await foto(page, `themen-zeitleiste-${profil}`, ".pb-zeitleiste");
 
-  // Tabellen: jede Zelle mit data-l; auf dem Telefon Kopf ausgeblendet und Spaltenname vor dem Inhalt
-  const tel = await telefon(page);
-  // Lange Stränge stehen eingeklappt (Thema.einklappen_ab): gemessen wird die erste sichtbare Tabelle; ist keine
-  // sichtbar, wird das erste Akkordeon mit Tabelle dafür geöffnet und danach wieder geschlossen
+  // Vorlagen als kompakte Zeilen (Entscheidung 05.12.2026 (2)): keine Tabelle; Kopf mit Datum, Drucksache, Art und
+  // Stand-Chip, darunter der Titel (17 px, auf dem Telefon 16 px, halbfett, höchstens etwa 62 Zeichen je Zeile), dann
+  // die Links und „Mehr“; großzügiger Abstand zwischen den Vorlagen. Lange Stränge stehen eingeklappt
+  // (Thema.einklappen_ab): ist keine Zeile sichtbar, wird das erste Akkordeon mit Zeilen geöffnet und danach geschlossen.
+  // Sichtbar heißt checkVisibility(): Der Inhalt eines geschlossenen <details> hat in Chromium Rechtecke
+  // (content-visibility: hidden), ist aber weder sichtbar noch fokussierbar
   const geoeffnet = await page.evaluate(() => {
-    if ([...document.querySelectorAll("table.vorlagen")].some((t) => t.getClientRects().length)) return false;
-    const d = document.querySelector("table.vorlagen")?.closest("details");
+    if ([...document.querySelectorAll("li.vl")].some((t) => t.checkVisibility())) return false;
+    const d = document.querySelector("li.vl")?.closest("details");
     if (d) d.open = true;
     return Boolean(d);
   });
-  const tb = await page.evaluate(() => {
-    const zellen = [...document.querySelectorAll("table.vorlagen td")];
-    const tabelle = [...document.querySelectorAll("table.vorlagen")].find((t) => t.getClientRects().length);
-    const erste = tabelle?.querySelector("tbody tr");
+  const zl2 = await page.evaluate((klassen) => {
+    const alle = [...document.querySelectorAll("li.vl")];
+    const sichtbar = alle.filter((li) => li.checkVisibility());
+    const li = sichtbar[0];
+    const titel = li?.querySelector(".vl-titel"), cs = titel ? getComputedStyle(titel) : null;
+    const chip = li?.querySelector(".vl-stand");
     // Drucksache in einer Zeile (Durchsicht vom 25.11.2026: „…/20“ und „26“ standen untereinander)
-    const ds = tabelle ? [...tabelle.querySelectorAll('td[data-l="Drucksache"]')] : [];
-    return { zellen: zellen.length, ohne: zellen.filter((td) => !td.dataset.l).length, sichtbar: Boolean(tabelle),
-      kopf: tabelle ? getComputedStyle(tabelle.querySelector("thead")).display : null,
-      vorher: erste ? [...erste.querySelectorAll("td")].map((td) => [td.dataset.l, getComputedStyle(td, "::before").content]) : [],
-      drucksache: ds.length, umbruch: ds.filter((td) => { const a = td.querySelector("a") || td;
-        const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1
-          || td.scrollWidth > td.clientWidth + 1; }).length };
-  });
-  pruefen(profil, tel ? "Tabellen (Telefon): Kopf ausgeblendet, Spaltenname je Zelle sichtbar" : "Tabellen: Kopf sichtbar, jede Zelle mit data-l",
-    tb.zellen > 0 && tb.ohne === 0 && tb.sichtbar && (tel ? tb.kopf === "none" && tb.vorher.length === 4 && tb.vorher.every(([l, c]) => c === `"${l}: "`)
-      : tb.kopf !== "none" && tb.vorher.every(([, c]) => c === "none" || c === "normal")), tb);
-  pruefen(profil, "Tabellen: Drucksache ohne Umbruch und ohne Überlauf", tb.drucksache > 0 && tb.umbruch === 0,
-    { drucksache: tb.drucksache, umbruch: tb.umbruch });
-  if (tel) await foto(page, `themen-tabelle-${profil}`, "table.vorlagen");
-  if (geoeffnet) await page.evaluate(() => { document.querySelector("table.vorlagen").closest("details").open = false; });
+    const umbruch = sichtbar.filter((z) => { const a = z.querySelector(".vl-ref");
+      const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1; }).length;
+    const aufbau = alle.filter((z) => !(z.querySelector(":scope > .vl-kopf > .vl-ref") && z.querySelector(":scope > .vl-titel")
+      && z.querySelector(":scope > .vl-links > details.vl-mehr > summary"))).length;
+    // Drucksache als Text, „Karte“ als einziger Link in die Karte (Antwort des Auftraggebers vom 05.12.2026)
+    const refLink = alle.filter((z) => z.querySelector(".vl-ref a")).length;
+    const karteDoppelt = alle.filter((z) => [...z.querySelectorAll("a[href*='?gebiet=']")].length > 1).length;
+    const ohneChip = alle.filter((z) => { const c = z.querySelector(".vl-stand"); return !c || ![...c.classList].some((k) => klassen.includes(k)); }).length;
+    const breit = sichtbar.filter((z) => z.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length;
+    const fs = cs ? parseFloat(cs.fontSize) : 0;
+    return { zeilen: alle.length, sichtbar: sichtbar.length, tabellen: document.querySelectorAll("main table.vorlagen, main #vorlagen ~ table").length,
+      aufbau, refLink, karteDoppelt, ohneChip, umbruch, breit, fs, fw: cs ? Number(cs.fontWeight) : 0,
+      // höchstens etwa 62 Zeichen: max-width 62ch, gemessen als Breite des Titels in Einheiten der Schriftgröße
+      maxWidth: cs ? cs.maxWidth : "", titelBreite: titel ? Math.round(titel.getBoundingClientRect().width) : 0,
+      zeichen: titel ? (() => { const m = document.createElement("span"); m.style.cssText = "position:absolute;visibility:hidden;width:62ch";
+        titel.append(m); const w = m.getBoundingClientRect().width; m.remove(); return Math.round(w); })() : 0,
+      abstand: li ? parseFloat(getComputedStyle(li).paddingTop) + parseFloat(getComputedStyle(li).paddingBottom) : 0,
+      chip: chip ? [getComputedStyle(chip).backgroundColor, getComputedStyle(chip).color, chip.className] : null };
+  }, STAND_KLASSEN);
+  const tel = await telefon(page);
+  pruefen(profil, "Vorlagen als kompakte Zeilen: keine Tabelle, jede Zeile mit Kopf, Titel, Links und „Mehr“, Stand-Chip mit Farbe, Drucksache als Text, ein Link in die Karte",
+    zl2.zeilen > 0 && zl2.sichtbar > 0 && zl2.tabellen === 0 && zl2.aufbau === 0 && zl2.refLink === 0 && zl2.karteDoppelt === 0
+    && zl2.ohneChip === 0 && zl2.chip
+    && zl2.chip[0] !== "rgba(0, 0, 0, 0)", zl2);
+  pruefen(profil, `Zeilen: Titel ${tel ? 16 : 17} px halbfett, höchstens etwa 62 Zeichen breit, Abstand zwischen den Vorlagen, Drucksache ohne Umbruch, nichts ragt hinaus`,
+    zl2.fs === (tel ? 16 : 17) && zl2.fw >= 600 && Math.abs(parseFloat(zl2.maxWidth) - zl2.zeichen) <= 1 && zl2.titelBreite <= zl2.zeichen + 1
+    && zl2.abstand >= 32 && zl2.umbruch === 0 && zl2.breit === 0,
+    { fs: zl2.fs, fw: zl2.fw, maxWidth: zl2.maxWidth, zeichen62: zl2.zeichen, titelBreite: zl2.titelBreite, abstand: zl2.abstand, umbruch: zl2.umbruch, breit: zl2.breit });
+  // „Mehr“ per Tastatur: Enter öffnet, darin Beratung (Ergebnis wörtlich) oder der Hinweis ohne Beratung und der Grund
+  await page.evaluate(() => { const li = [...document.querySelectorAll("li.vl")].find((x) => x.checkVisibility());
+    li.querySelector("details.vl-mehr > summary").dataset.pruefMehr = "1"; });
+  await page.focus('summary[data-pruef-mehr="1"]');
+  await page.keyboard.press("Enter");
+  const mehr = await page.evaluate(() => { const d = document.activeElement.closest("details.vl-mehr");
+    return d ? { offen: d.open, text: d.innerText.replace(/\s+/g, " ").slice(0, 200) } : null; });
+  pruefen(profil, "„Mehr“ per Tastatur geöffnet: Beratung und Grund der Zuordnung, Fokus sichtbar",
+    mehr && mehr.offen && /Grund der Zuordnung:/.test(mehr.text) && /Letzte Beratung:|Als Nächstes:|Keine Beratung/.test(mehr.text)
+    && fokusOk(await fokus(page)), mehr);
+  await axe(page, profil, "„Mehr“ offen");
+  if (profil === "1440" || profil === "iphone13") {
+    await page.evaluate(() => document.activeElement.closest("li.vl").scrollIntoView({ block: "center" }));
+    await foto(page, `themen-zeilen-mehr-${profil}`);
+  }
+  await page.keyboard.press("Enter");
+  if (geoeffnet) await page.evaluate(() => { document.querySelector("li.vl").closest("details").open = false; });
 
   // Akkordeons per Tastatur: Enter öffnet, der Fokus bleibt sichtbar auf summary
-  const akk = await page.$$eval("main details > summary", (ss) => ss.map((x, i) => { x.dataset.pruefNr = String(i); return x.textContent.trim().replace(/\s+/g, " ").slice(0, 40); }));
+  // ohne die vielen „Mehr“ der Zeilen (oben geprüft)
+  const akk = await page.$$eval("main details:not(.vl-mehr) > summary", (ss) => ss.map((x, i) => { x.dataset.pruefNr = String(i); return x.textContent.trim().replace(/\s+/g, " ").slice(0, 40); }));
   const auf = [];
   for (let i = 0; i < akk.length; i++) {
     const sel = `summary[data-pruef-nr="${i}"]`;
-    if (!(await page.$eval(sel, (x) => x.getClientRects().length > 0))) continue;   // in einem zugeklappten Akkordeon
+    if (!(await page.$eval(sel, (x) => x.checkVisibility()))) continue;   // in einem zugeklappten Akkordeon
     await page.focus(sel);
     await page.keyboard.press("Enter");
     const z = await page.$eval(sel, (x) => x.parentElement.open);
@@ -303,6 +354,100 @@ async function themenseite(browser, profil) {
   pruefen(profil, "Akkordeon per Tastatur geschlossen", !(await page.$eval('summary[data-pruef-nr="0"]', (x) => x.parentElement.open)) && fokusOk(await fokus(page)));
   pruefen(profil, "Themenseite: keine Skriptfehler", s.fehler.length === 0, s.fehler);
   pruefen(profil, "Themenseite: keine Anfrage an andere Hosts", s.fremd.length === 0, s.fremd.slice(0, 5));
+  await s.ctx.close();
+}
+
+// Klebende Navigation „Auf dieser Seite“ und Filter (Entscheidung 05.12.2026 (2))
+const navLage = (page) => page.evaluate((nav) => {
+  const n = document.querySelector(nav), r = n.getBoundingClientRect(), cs = getComputedStyle(n);
+  const seite = document.querySelector("main.page, .page").getBoundingClientRect();
+  const zl = document.querySelector(".pb-zeitleiste")?.getBoundingClientRect();
+  const leiste = n.querySelector(".tn-liste");
+  const lis = [...leiste.children].filter((li) => li.getClientRects().length);
+  const erster = lis.slice().sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left || a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+  return { position: cs.position, oben: Math.round(r.top), unten: Math.round(r.bottom), links: Math.round(r.left), rechts: Math.round(r.right),
+    seiteLinks: Math.round(seite.left), zlLinks: zl ? Math.round(zl.left) : null, sichtbar: r.height > 0 && r.bottom > 0 && r.top < innerHeight,
+    wischbar: getComputedStyle(leiste).overflowX, zeilen: new Set(lis.map((li) => Math.round(li.getBoundingClientRect().top))).size,
+    ersterStrang: erster ? erster.classList.contains("tn-strang") : false, fenster: [innerWidth, innerHeight] };
+}, NAV);
+
+async function navigation(browser, profil) {
+  const s = await neueSeite(browser, profil);
+  const { page } = s;
+  await page.goto(BASIS + PILOT, { waitUntil: "load" });
+  await page.waitForFunction(() => !document.querySelector(".tn-filter")?.hidden, null, { timeout: 10000 }).catch(() => {});
+  const breit = await page.evaluate(() => innerWidth >= 1260);
+  const niedrig = await page.evaluate(() => innerHeight < 480);
+  // Lage: ab 1260 px fest links neben der Textspalte (überdeckt weder sie noch die Zeitleiste), darunter oben klebend
+  // als einzeilige, waagerecht wischbare Chip-Leiste mit den Strängen zuerst; bei geringer Höhe nicht klebend
+  let l = await navLage(page);
+  if (breit) {
+    pruefen(profil, "Navigation: ab 1260 px fest links neben der Textspalte, ohne Überdeckung von Text und Zeitleiste",
+      l.position === "fixed" && l.rechts <= l.seiteLinks - 8 && (l.zlLinks === null || l.rechts <= l.zlLinks - 8) && l.links >= 0, l);
+  } else {
+    pruefen(profil, `Navigation: Chip-Leiste einzeilig und wischbar, Stränge zuerst, ${niedrig ? "nicht klebend (geringe Höhe)" : "klebend"}`,
+      l.position === (niedrig ? "static" : "sticky") && l.zeilen === 1 && l.wischbar === "auto" && l.ersterStrang, l);
+  }
+  // beim Rollen bis in die Vorlagen bleibt sie sichtbar (oben bzw. links); der Strang im Blick ist hervorgehoben
+  const ziel = await page.$eval(`${NAV} .tn-strang a`, (a) => a.getAttribute("href").slice(1));
+  // die Überschrift knapp oberhalb eines Drittels der Fensterhöhe (Regel in site/thema.js): dieser Strang ist im Blick
+  await page.evaluate((id) => { const h = document.getElementById(id); window.scrollTo(0, h.getBoundingClientRect().top + scrollY - innerHeight / 3 + 5); }, ziel);
+  await page.waitForTimeout(250);
+  l = await navLage(page);
+  const akt = await page.evaluate((nav) => [...document.querySelectorAll(`${nav} a[aria-current="location"]`)].map((a) => ({
+    href: a.getAttribute("href"), klasse: a.classList.contains("akt"), sichtbar: (() => { const r = a.getBoundingClientRect(),
+      p = a.closest(".tn-liste").getBoundingClientRect(); return r.left >= p.left - 1 && r.right <= p.right + 1; })() })), NAV);
+  if (!niedrig) {
+    pruefen(profil, "Navigation bleibt beim Rollen sichtbar", l.sichtbar && (breit ? l.oben >= 0 && l.oben < 40 : l.oben <= 1), l);
+  }
+  pruefen(profil, "Navigation: Strang im Blick hervorgehoben (aria-current, in der Leiste sichtbar)",
+    akt.length === 1 && akt[0].href === `#${ziel}` && akt[0].klasse && akt[0].sichtbar, { ziel, akt });
+  await page.evaluate(() => window.scrollTo(0, 0));
+
+  // Filter per Tastatur: Feld nur mit Skript sichtbar, Tab erreicht es, Treffer zählen, Zeilen ausblenden
+  const alle = await page.$$eval("li.vl", (ls) => ls.length);
+  const probe = await page.evaluate(() => {
+    // ein Wort aus einem Titel einer eingeklappten Zeile (sonst irgendeiner), dazu Varianten für ß/ss und Umlaute
+    const zeilen = [...document.querySelectorAll("li.vl")];
+    const zu = zeilen.find((li) => li.closest("details") && !li.closest("details").open) || zeilen[0];
+    const wort = (zu.querySelector(".vl-titel").textContent.match(/[A-Za-zÄÖÜäöüß]{6,}/g) || []).find((w) => !/Testdaten/.test(w)) || "";
+    const umlaut = zeilen.map((li) => li.querySelector(".vl-titel").textContent).join(" ").match(/[A-Za-zß]*[äöüÄÖÜß][A-Za-zäöüß]*/);
+    return { wort, eingeklappt: Boolean(zu.closest("details") && !zu.closest("details").open), umlaut: umlaut ? umlaut[0] : null };
+  });
+  await page.focus("#tn-suche");
+  await page.keyboard.type(probe.wort.toLowerCase());
+  await page.waitForTimeout(100);
+  const f1 = await page.evaluate(() => {
+    const sichtbar = [...document.querySelectorAll("li.vl")].filter((li) => !li.hidden);
+    return { sichtbar: sichtbar.length, treffer: document.querySelector(".tn-treffer").textContent,
+      zuMitTreffer: sichtbar.filter((li) => li.closest("details") && !li.closest("details").open).length,
+      unsichtbar: sichtbar.filter((li) => !li.checkVisibility()).length };
+  });
+  pruefen(profil, "Filter per Tastatur: Trefferzahl, nicht treffende Zeilen ausgeblendet, Stränge mit Treffern aufgeklappt",
+    f1.sichtbar > 0 && f1.sichtbar < alle && f1.treffer === `${f1.sichtbar} von ${alle} Vorlagen` && f1.zuMitTreffer === 0 && f1.unsichtbar === 0
+    && fokusOk(await fokus(page)), { probe, ...f1, alle });
+  let v = await ohneVerschiebung(page);
+  pruefen(profil, "Filter aktiv: keine waagerechte Verschiebung", v.breite <= v.fenster, v);
+  await axe(page, profil, "Filter aktiv");
+  if (probe.umlaut) {
+    const grund = probe.umlaut.toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    await page.fill("#tn-suche", grund);
+    const n = await page.evaluate(() => [...document.querySelectorAll("li.vl")].filter((li) => !li.hidden).length);
+    pruefen(profil, "Filter: ß wie ss und Umlaute wie Grundbuchstaben", n > 0, { wort: probe.umlaut, eingabe: grund, n });
+  }
+  await page.fill("#tn-suche", "");
+  const f2 = await page.evaluate(() => ({ sichtbar: [...document.querySelectorAll("li.vl")].filter((li) => !li.hidden).length,
+    treffer: document.querySelector(".tn-treffer").textContent, offen: [...document.querySelectorAll("details:not(.vl-mehr)")].filter((d) => d.open && d.querySelector("li.vl")).length }));
+  pruefen(profil, "Filter leeren: alle Zeilen wieder sichtbar, aufgeklappte Stränge wieder zu, keine Trefferzahl",
+    f2.sichtbar === alle && f2.treffer === "" && f2.offen === 0, f2);
+  // Tab vom Filterfeld führt in die Leiste der Navigation (Reihenfolge wie im Quelltext)
+  await page.focus("#tn-suche");
+  await page.keyboard.press("Tab");
+  const t = await page.evaluate((nav) => ({ inNav: Boolean(document.activeElement.closest(nav)), href: document.activeElement.getAttribute("href") }), NAV);
+  pruefen(profil, "Tab vom Filterfeld in die Navigation, Fokus sichtbar", t.inNav && t.href && fokusOk(await fokus(page)), t);
+  v = await ohneVerschiebung(page);
+  pruefen(profil, "Navigation: keine waagerechte Verschiebung (scrollWidth ≤ innerWidth)", v.breite <= v.fenster, v);
+  pruefen(profil, "Navigation: keine Skriptfehler", s.fehler.length === 0, s.fehler);
   await s.ctx.close();
 }
 
@@ -597,13 +742,14 @@ async function weitereThemen(browser, profil) {
     const a = await s.page.evaluate(() => ({
       h1: document.querySelector(".thema-kopf h1")?.textContent.trim(), titel: document.title,
       alle: document.querySelector(".thema-kopf a.thema-alle")?.href || "",
-      sprung: [...document.querySelectorAll("nav.thema-sprung a")].map((x) => x.getAttribute("href")),
-      vorlagen: document.querySelectorAll("table.vorlagen tbody tr").length,
+      sprung: [...document.querySelectorAll("nav.thema-nav .tn-liste a")].map((x) => x.getAttribute("href")),
+      vorlagen: document.querySelectorAll("li.vl").length, tabellen: document.querySelectorAll("table.vorlagen").length,
+      filter: Boolean(document.querySelector(".tn-filter:not([hidden]) #tn-suche")),
       thema: [...document.querySelectorAll("a[href]")].filter((x) => /[?&]thema=/.test(x.getAttribute("href"))).length }));
     const tor = !OHNE_TOR.includes(pfad);
-    pruefen(profil, `${pfad}: Kopfband, Sprungleiste (mit #fachausschuss nur mit Tor), Vorlagen, keine Links auf ?thema=`,
+    pruefen(profil, `${pfad}: Kopfband, Navigation (mit #fachausschuss nur mit Tor), Vorlagen als Zeilen, Filter, keine Links auf ?thema=`,
       a.h1 && a.titel.startsWith(a.h1) && a.alle === BASIS + UEBERSICHT && a.sprung.includes("#vorlagen")
-      && a.sprung.includes("#fachausschuss") === tor && a.vorlagen > 0 && a.thema === 0, a);
+      && a.sprung.includes("#fachausschuss") === tor && a.vorlagen > 0 && a.tabellen === 0 && a.filter && a.thema === 0, a);
     const v = await ohneVerschiebung(s.page);
     pruefen(profil, `${pfad}: keine waagerechte Verschiebung`, v.breite <= v.fenster, v);
     await axe(s.page, profil, pfad);
@@ -627,6 +773,7 @@ async function weitereThemen(browser, profil) {
       for (const profil of Object.keys(PROFILE)) {
         await einzeln(profil, "Übersicht", () => uebersicht(browser, profil));
         await einzeln(profil, "Themenseite", () => themenseite(browser, profil));
+        await einzeln(profil, "Navigation", () => navigation(browser, profil));
         await einzeln(profil, "Zeitleiste", () => zeitleiste(browser, profil));
       }
       await einzeln("1440", "Links in die Karte", () => kartenLinks(browser, "1440"));

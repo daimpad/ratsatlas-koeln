@@ -656,34 +656,52 @@ def _map(root, gebiet, ref):
     return f"{root}?gebiet={quote(gebiet, safe=':')}#{quote(ref)}" if gebiet else None
 
 
-def _ref(root, r):
-    """Drucksache als Link auf den Vorgang in der Karte (in Köln gibt es keine Seite je Vorgang)."""
-    url = _map(root, r.get("gebiet"), r["reference"])
-    return f'<a href="{escape(url)}">{escape(r["reference"])}</a>' if url else escape(r["reference"])
+# Farbe des Stand-Chips je abgeleitetem Stand (process.STAENDE; Kölner Antwort „Farben A“ vom 05.12.2026): entschieden
+# grün, in Beratung gelb, zurückgezogen grau, alle übrigen (offen, beraten ohne Entscheidung, ohne Beratungsfolge)
+# violett. Nur Darstellung; der Text bleibt der Stand. Die Farben des Prozessbilds (prozessbild.PUNKT_FARBEN) bleiben.
+STAND_KLASSE = {"entschieden": "st-ent", "in Beratung": "st-ber", "zurückgezogen": "st-zur"}
+
+
+def _stand_klasse(stand):
+    return STAND_KLASSE.get(stand or "", "st-neu")
 
 
 def _row(root, r):
+    """Eine Vorlage als kompakte Zeile (Übernahme aus daimpad/ratsatlas-bonn #252, Entscheidung 05.12.2026 (2)): Kopf
+    mit Datum, Drucksache, Art und Stand als farbigem Chip, darunter der Titel (maskiert wie im Export), dann „Karte“
+    (Vorgang in der Karte, _map), „Original“ (Ratsinformationssystem) und „Mehr“ (aufklappbar: letzte Beratung mit
+    Ergebnis wörtlich aus der Quelle, nächste Beratung, Grund der Zuordnung). Die Drucksache ist reiner Text (Antwort des
+    Auftraggebers vom 05.12.2026: „Karte“ ist der einzige Link in die Karte, ein Tab-Stopp weniger je Zeile). Keine
+    Seiten je Vorgang (gibt es in Köln nicht)."""
     lb, nb = r.get("letzte_beratung"), r.get("naechste_beratung")
+    ref = escape(r["reference"])
     verlauf = []
     if lb:
-        verlauf.append(f'{escape(lb["gremium"] or "")} {_date(lb["date"])}: {escape(lb["result"])}')
+        verlauf.append(f'Letzte Beratung: {escape(lb["gremium"] or "")} am {_date(lb["date"])}, Ergebnis: '
+                       f'<q>{escape(lb["result"])}</q>')
     if nb:
-        verlauf.append(f'als Nächstes: {escape(nb["gremium"] or "")} am {_date(nb["date"])}')
-    return (f'      <tr><td data-l="Datum">{_date(r["date"])}</td><td data-l="Drucksache">{_ref(root, r)}</td>'
-            f'<td data-l="Titel">{escape(r["name"] or "")}<br><small>{escape(r["paper_type"] or "")}'
-            + (f' · <a href="{escape(r["web"])}">Original</a>' if r.get("web") else "")
-            + f' · Grund: {escape(r["grund"])}</small></td>'
-            f'<td data-l="Stand">{escape(r["stand"] or "")}' + (f'<br><small>{"<br>".join(verlauf)}</small>' if verlauf else "")
-            + "</td></tr>")
+        verlauf.append(f'Als Nächstes: {escape(nb["gremium"] or "")} am {_date(nb["date"])}')
+    if not lb and not nb:
+        verlauf.append("Keine Beratung mit Ergebnis und keine kommende Beratung eingetragen.")
+    url = _map(root, r.get("gebiet"), r["reference"])
+    links = ((f'<a href="{escape(url)}">Karte<span class="visually-hidden"> zu {ref}</span></a>' if url else "")
+             + (f'<a href="{escape(r["web"])}">Original<span class="visually-hidden"> zu {ref}</span></a>'
+                if r.get("web") else ""))
+    mehr = "".join(f"<p>{v}</p>" for v in verlauf) + f'<p>Grund der Zuordnung: {escape(r["grund"])}</p>'
+    stand = escape(r["stand"] or "")
+    return (f'      <li class="vl"><p class="vl-kopf"><span>{_date(r["date"])}</span>'
+            f'<span class="vl-ref">{ref}</span><span>{escape(r["paper_type"] or "")}</span>'
+            + (f'<span class="vl-stand {_stand_klasse(r["stand"])}">{stand}</span>' if stand else "")
+            + f'</p><p class="vl-titel">{escape(r["name"] or "")}</p>'
+            f'<div class="vl-links">{links}<details class="vl-mehr"><summary>Mehr<span class="visually-hidden"> zu '
+            f'{ref}</span></summary>{mehr}</details></div></li>')
 
 
 def _tabelle(rows):
-    return f"""    <table class="vorlagen">
-      <thead><tr><th scope="col">Datum</th><th scope="col">Drucksache</th><th scope="col">Titel</th><th scope="col">Stand</th></tr></thead>
-      <tbody>
+    """Vorlagen eines Strangs (oder einer Gruppe nach Stadtbezirk) als Liste kompakter Zeilen (statt einer Tabelle)."""
+    return f"""    <ol class="vliste">
 {rows}
-      </tbody>
-    </table>"""
+    </ol>"""
 
 
 def _nach_bezirk(root, vorlagen):
@@ -692,7 +710,7 @@ def _nach_bezirk(root, vorlagen):
     for r in vorlagen:
         gruppen.setdefault(r["bezirk"], []).append(r)
     folge = sorted(gruppen, key=lambda b: (b in STADTBEZIRK_GRUPPEN, b == STADTBEZIRK_GRUPPEN[1], b))
-    teile = [f"    <details>\n      <summary>{escape(b)} ({len(gruppen[b])})</summary>\n"
+    teile = [f"    <details class=\"vl-gruppe\">\n      <summary>{escape(b)} ({len(gruppen[b])})</summary>\n"
              + _tabelle("\n".join(_row(root, r) for r in gruppen[b])) + "\n    </details>" for b in folge]
     return "\n".join(teile)
 
@@ -850,10 +868,17 @@ def body(t, d, root, karten=()):
 {akkordeon.mehr("Wie zugeordnet?", regel, klasse="hh-mehr meta-acc regel-acc")}""" + tabelle)
     inhalt = " · ".join(f'<a href="#{s["key"]}">{escape(s["titel"])}</a>' for s in d["straenge"])
     ziele = ([("fachausschuss", "Wer berät mit")] if d.get("wer_beraet_mit") else []) \
-        + [("sitzungen", "Nächste Sitzungen"), ("mitwirken", "Mitwirken"), ("vorlagen", "Vorlagen nach Strang")]
-    # Ziele der Sprungleiste und der Stränge mit tabindex="-1": Der Sprung setzt den Fokus auf die Überschrift (sonst
-    # läge er danach auf body)
-    sprung = " · ".join(f'<a href="#{k}">{x}</a>' for k, x in ziele)
+        + [("sitzungen", "Nächste Sitzungen"), ("mitwirken", "Mitwirken")]
+    # Klebende Navigation „Auf dieser Seite“ (Übernahme aus daimpad/ratsatlas-bonn #252, Entscheidung 05.12.2026 (2)):
+    # Abschnitte der Seite, „Vorlagen nach Strang“ als Trenner (in Köln ein Link auf #vorlagen, wie vorher in der
+    # Sprungleiste), dann die Stränge mit Zahl; das Filterfeld erscheint nur mit Skript (site/thema.js). Ziele mit
+    # tabindex="-1": Der Sprung setzt den Fokus auf die Überschrift (sonst läge er danach auf body).
+    nav = ("".join(f'<li class="tn-weitere"><a href="#{k}">{x}</a></li>' for k, x in ziele)
+           + '<li class="tn-trenner"><a href="#vorlagen">Vorlagen nach Strang</a></li>'
+           + "".join(f'<li class="tn-strang"><a href="#{s["key"]}">{escape(s["titel"])} <span class="tn-zahl">'
+                     f'{len(s["vorlagen"])}<span class="visually-hidden"> '
+                     f'{"Vorlage" if len(s["vorlagen"]) == 1 else "Vorlagen"}</span></span></a></li>'
+                     for s in d["straenge"]))
     nicht = "".join(f"<li>{x}</li>" for x in t.nicht_gezeigt)
     # Akkordeon „Begriffe auf dieser Seite“: Vorlagenarten, Stände und Ergebnisse der Seite
     texte = [x for s in d["straenge"] for r in s["vorlagen"]
@@ -872,10 +897,12 @@ def body(t, d, root, karten=()):
       <h1>{escape(t.titel)}</h1>
     </div>
     <p class="lead">{escape(t.lead.format(seit=_date(d["meta"]["seit"])))}</p>
-    <nav class="thema-sprung" aria-labelledby="sprung-h"><h2 id="sprung-h">Auf dieser Seite</h2><p>{sprung}</p></nav>
+    <nav class="thema-sprung thema-nav" aria-labelledby="sprung-h"><h2 id="sprung-h">Auf dieser Seite</h2>
+      <p class="tn-filter" hidden><label for="tn-suche">Vorlagen filtern</label><input id="tn-suche" type="search" placeholder="Titel oder Drucksache" autocomplete="off" aria-describedby="tn-treffer"><span class="tn-treffer" id="tn-treffer" aria-live="polite"></span></p>
+      <ul class="tn-liste">{nav}</ul></nav>
 {prozessbild.abschnitt(t, d, root, karten)}
 {_wer_beraet_mit(d, root)}{_sitzungen(t, d)}{mitwirken.abschnitt(root)}    <h2 id="vorlagen" tabindex="-1">Vorlagen nach Strang</h2>
-    <p>{inhalt}</p>
+    <p class="vl-inhalt">{inhalt}</p>
 {akkordeon.mehr("Wie die Vorlagen zugeordnet sind", zuordnung)}{chr(10).join(straenge)}
 {begriffe}{akkordeon.mehr("Was diese Seite nicht zeigt", f"<ul>{nicht}</ul>")}{akkordeon.mehr("Quellen und Methode", _quellen(t, root))}"""
 

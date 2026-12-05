@@ -168,7 +168,7 @@ def test_daten_und_seite_ohne_tor(tmp_path):
     assert 'id="fachausschuss"' not in html and "Wer berät mit" not in html and "?gremium_filter=" not in html
     assert "?thema=" not in html and "Fach­ausschu" not in html
     assert html.count('<span class="pb-bahn">') == 3
-    nav = re.search(r'<nav class="thema-sprung".*?</nav>', html).group(0)
+    nav = re.search(r'<nav class="thema-sprung thema-nav".*?</nav>', html, re.S).group(0)
     assert "fachausschuss" not in nav
     assert "kachel-sitzung" not in dossier._kachel(T, d)
     assert prozessbild.hoehe(T) == prozessbild.hoehe(themenseiten.JE_SCHLUESSEL["verkehr"]) - prozessbild.BAHN
