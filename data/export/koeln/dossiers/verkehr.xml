@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/verkehr</id>
 <title>Ratsatlas Köln – Verkehr und Mobilität</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Verkehr und Mobilität (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-04T00:00:00Z</updated>
+<updated>2026-12-05T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/verkehr.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/verkehr-und-mobilitaet/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136217#vorlage</id>
+<title>Neue Vorlage AN/2019/2026: Tempo 30 Kierberger Straße und weiterführende Maßnahmen</title>
+<updated>2026-12-05T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:zollstock#AN/2019/2026"/>
+<summary>Änderungsantrag BV2 (FDP/KSG) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135809#vorlage</id>
 <title>Neue Vorlage AN/1837/2026: Gemeinsamer Antrag der SPD-Fraktion und der CDU-Fraktion "Verbesserung der Verkehrssicherheit an der Kreuzung Frankfurter Straße und Poststraße"</title>
@@ -699,13 +706,6 @@
 <title>Mobilitätsausschuss: „Kenntnis genommen“ – 2974/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Einsatz Anzeigen-App, Freihaltung von Fahrrad- und Fußgängerüberwegen, Erhöhung Bußgelder, Az.: [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2974/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135259#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „Kenntnis genommen“ – 2942/2026 Wiederherstellung der Straßenverbindung über die Brücke Am Flachsrosterweg in Köln-Höhenhaus</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg#2942/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 </feed>

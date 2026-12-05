@@ -38,7 +38,7 @@
  },
  "dct:modified": {
   "@type": "xsd:date",
-  "@value": "2026-12-04"
+  "@value": "2026-12-05"
  },
  "dct:temporal": {
   "@type": "dct:PeriodOfTime",
