@@ -799,18 +799,26 @@ def _export(tmp_path, monkeypatch, gd=None, ebenen=False, freigabe=True, t=None,
     return base
 
 
-class _Tabellen(HTMLParser):
+class _Zeilen(HTMLParser):
+    """Kompakte Zeilen der Vorlagen (Entscheidung 05.12.2026 (2)): je li.vl die Klassen der Bausteine in ihrer
+    Reihenfolge, dazu Tabellen der Seite außerhalb des Prozessbilds."""
     def __init__(self):
         super().__init__()
-        self.in_vorlagen, self.zellen, self.ohne_l = False, 0, 0
+        self.zeilen, self.tabellen, self._in = [], 0, 0
 
     def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
+        k = (dict(attrs).get("class") or "").split()
         if tag == "table":
-            self.in_vorlagen = "vorlagen" in (a.get("class") or "")
-        if tag == "td" and self.in_vorlagen:
-            self.zellen += 1
-            self.ohne_l += not a.get("data-l")
+            self.tabellen += 1
+        if tag == "li" and "vl" in k:
+            self.zeilen.append([])
+            self._in = 1
+        elif self._in and any(x.startswith(("vl-", "st-")) for x in k):
+            self.zeilen[-1].append(" ".join(k))
+
+    def handle_endtag(self, tag):
+        if tag == "li":
+            self._in = 0
 
 
 def _seite(tmp_path, monkeypatch, t=None, **k):
@@ -822,7 +830,7 @@ def _seite(tmp_path, monkeypatch, t=None, **k):
 
 def test_seite_aufbau_wie_bonn(tmp_path, monkeypatch):
     site, html, _ = _seite(tmp_path, monkeypatch)
-    folge = ['class="thema-kopf"', "<h1>Verkehr und Mobilität</h1>", 'class="lead"', '<nav class="thema-sprung"',
+    folge = ['class="thema-kopf"', "<h1>Verkehr und Mobilität</h1>", 'class="lead"', '<nav class="thema-sprung thema-nav"',
              "<h2>Auf einen Blick</h2>", "So ist das Bild gezeichnet", 'class="pb-filter"', '<h3 class="pb-filter-text">',
              'class="pb-bahnen"', 'class="pb-rahmen', 'class="pb-legende-bild"', 'id="pb-detail"', 'id="pb-daten"',
              'class="pb-liste"', 'class="pb-karten"', "<h3>Stand der Vorlagen je Strang</h3>",
@@ -834,9 +842,15 @@ def test_seite_aufbau_wie_bonn(tmp_path, monkeypatch):
     stellen = [html.find(x) for x in folge]
     assert -1 not in stellen, [x for x, i in zip(folge, stellen) if i < 0]
     assert stellen == sorted(stellen), [x for x, a, b in zip(folge, stellen, stellen[1:]) if a > b]
-    nav = re.search(r'<nav class="thema-sprung" aria-labelledby="sprung-h"><h2 id="sprung-h">Auf dieser Seite</h2>'
-                    r'<p>(.*?)</p></nav>', html).group(1)
-    assert re.findall(r'href="#([^"]+)"', nav) == ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"]
+    # klebende Navigation „Auf dieser Seite“ (05.12.2026 (2)): die frühere Sprungleiste, dann die Stränge mit Zahl
+    nav = re.search(r'<nav class="thema-sprung thema-nav" aria-labelledby="sprung-h"><h2 id="sprung-h">Auf dieser '
+                    r'Seite</h2>(.*?)</nav>', html, re.S).group(1)
+    straenge = [k for k, _, _ in T.straenge if f'id="{k}"' in html]
+    assert re.findall(r'href="#([^"]+)"', nav) == ["fachausschuss", "sitzungen", "mitwirken", "vorlagen", *straenge]
+    assert '<p class="tn-filter" hidden><label for="tn-suche">Vorlagen filtern</label><input id="tn-suche" type="search"' in nav
+    assert '<li class="tn-trenner"><a href="#vorlagen">Vorlagen nach Strang</a></li>' in nav
+    assert re.search(r'<li class="tn-strang"><a href="#bus_bahn">Bus und Bahn <span class="tn-zahl">\d+<span '
+                     r'class="visually-hidden"> Vorlagen?</span></span></a></li>', nav)
     # Sprungziele fokussierbar (tabindex="-1"): Nach dem Sprung liegt der Fokus auf der Überschrift, nicht auf body
     # (tests/browser/themen.js); ebenso die Stränge, auf die „Vorlagen nach Strang“ verweist
     for ziel in [*re.findall(r'href="#([^"]+)"', nav), *[k for k, _, _ in T.straenge if f'id="{k}"' in html]]:
@@ -846,9 +860,14 @@ def test_seite_aufbau_wie_bonn(tmp_path, monkeypatch):
     assert 'content="https://koeln.ratsatlas.de/og-image.png"' in html and "-zeitleiste." not in html
     assert '<a class="thema-alle" href="../../thema/">Alle Themen</a>' in html
     assert 'class="kachel-symbol" viewBox="0 0 24 24"' in html and 'aria-hidden="true" focusable="false"' in html
-    t = _Tabellen()
+    # Vorlagen als kompakte Zeilen statt Tabelle: Kopf (Datum, Drucksache, Art, Stand-Chip), Titel, Links mit „Mehr“
+    t = _Zeilen()
     t.feed(html)
-    assert t.zellen > 0 and t.ohne_l == 0
+    assert t.tabellen == 0 and 'class="vorlagen"' not in html and "data-l=" not in html
+    chips = {f"vl-stand {k}" for k in ("st-ent", "st-ber", "st-zur", "st-neu")}
+    assert t.zeilen and all(z[:2] == ["vl-kopf", "vl-ref"] and z[2] in chips
+                            and z[3:] == ["vl-titel", "vl-links", "vl-mehr"] for z in t.zeilen), t.zeilen[:3]
+    assert html.count('<details class="vl-mehr"><summary>Mehr<span class="visually-hidden"> zu ') == len(t.zeilen)
     assert "<summary>Innenstadt (2)</summary>" in html and "<summary>ohne Ortsbezug (1)</summary>" in html
     assert html.count('klasse="hh-mehr meta-acc regel-acc"') == 0 and html.count('class="hh-mehr meta-acc regel-acc"') == 6
     assert "Frist" not in html and "21 Tage" not in html and "Federführend:" not in html and "federführend:" not in html
@@ -1385,11 +1404,103 @@ def test_lange_straenge_eingeklappt():
 
 
 def test_drucksache_bricht_nicht_um():
-    """Durchsicht vom 25.11.2026: Drucksachen wie AN/1234/2026 brechen in der Tabelle nicht mitten in der Jahreszahl um."""
+    """Durchsicht vom 25.11.2026: Drucksachen wie AN/1234/2026 brechen nicht mitten in der Jahreszahl um (seit dem
+    05.12.2026 im Kopf der kompakten Zeile, .vl-ref)."""
     css = (ROOT / "site" / "page.css").read_text(encoding="utf-8")
-    regel = re.search(r'\.page table\.vorlagen td\[data-l="Drucksache"\] \{([^}]*)\}', css)
-    assert regel and "white-space: nowrap" in regel.group(1)
-    assert re.search(r"\.page table\.vorlagen th:nth-child\(2\) \{ width: 9\.5em; \}", css)
+    regel = re.search(r"\n\.vl-ref \{([^}]*)\}", css)
+    assert regel and "white-space: nowrap" in regel.group(1) and "hyphens: none" in regel.group(1)
+    assert "table.vorlagen" not in css
+
+
+def test_stand_chips_farben_a():
+    """Kölner Antwort „Farben A“ (05.12.2026 (2)): entschieden grün, in Beratung gelb, zurückgezogen grau, alle übrigen
+    Stände violett; jeder Stand aus process.STAENDE hat eine Klasse."""
+    from pipeline import process
+    farbe = {s: dossier._stand_klasse(s) for s in process.STAENDE}
+    assert farbe == {"entschieden": "st-ent", "zurückgezogen": "st-zur", "beraten, ohne Entscheidung": "st-neu",
+                     "in Beratung": "st-ber", "offen": "st-neu", "ohne Beratungsfolge": "st-neu"}
+    assert dossier._stand_klasse(None) == "st-neu"
+
+
+def _hex(c):
+    return [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+
+
+def _kontrast(a, b):
+    def hell(c):
+        r, g, b_ = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in _hex(c)]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b_
+    h = sorted((hell(a), hell(b)), reverse=True)
+    return (h[0] + 0.05) / (h[1] + 0.05)
+
+
+def test_stand_chips_kontrast():
+    """Text auf jedem Stand-Chip mindestens 4,5:1 (WCAG 2.1 AA, 1.4.3; Schrift 12 px halbfett zählt als normaler Text);
+    die Farben stehen in site/page.css. Grün, gelb, grau und violett."""
+    css = (ROOT / "site" / "page.css").read_text(encoding="utf-8")
+    werte = {}
+    for k in ("st-ent", "st-ber", "st-zur", "st-neu"):
+        m = re.search(rf"\.vl-stand\.{k} \{{ background: (#[0-9a-f]{{6}}); color: (#[0-9a-f]{{6}}); \}}", css)
+        assert m, k
+        werte[k] = _kontrast(m.group(1), m.group(2))
+    assert all(v >= 4.5 for v in werte.values()), werte
+    assert _kontrast("#7c3aed", "#ffffff") >= 4.5 and _kontrast("#ede6fe", "#5b21b6") >= 4.5   # Strang im Blick
+
+
+def test_kompakte_zeile():
+    """Zeile einer Vorlage (05.12.2026 (2)): Kopf mit Datum, Drucksache (Link in die Karte wie bisher), Art und
+    Stand-Chip; Titel; „Karte“, „Original“ und „Mehr“ mit letzter Beratung (Ergebnis wörtlich), nächster Beratung und
+    Grund; ohne Gebiet kein Link in die Karte, ohne Original kein Link ins Ratsinformationssystem."""
+    r = {"reference": "AN/0001/2026", "date": "2026-03-02", "paper_type": "Antrag", "name": "Radweg an der Probestraße",
+         "stand": "in Beratung", "web": "https://example.invalid/vorlage", "gebiet": "ortsteil:probestadt",
+         "grund": "Titel: „Radweg“", "letzte_beratung": {"gremium": "Mobilitätsausschuss", "date": "2026-04-01",
+                                                          "result": "vertagt"},
+         "naechste_beratung": {"gremium": "Rat", "date": "2026-12-10"}}
+    z = dossier._row("../../", r)
+    karte = "../../?gebiet=ortsteil:probestadt#AN/0001/2026"
+    assert z.startswith('      <li class="vl"><p class="vl-kopf"><span>02.03.2026</span><span class="vl-ref">'
+                        f'<a href="{karte}">AN/0001/2026</a></span><span>Antrag</span>'
+                        '<span class="vl-stand st-ber">in Beratung</span></p>'
+                        '<p class="vl-titel">Radweg an der Probestraße</p>')
+    assert f'<a href="{karte}">Karte<span class="visually-hidden"> zu AN/0001/2026</span></a>' in z
+    assert '<a href="https://example.invalid/vorlage">Original<span class="visually-hidden"> zu AN/0001/2026</span></a>' in z
+    assert ("<p>Letzte Beratung: Mobilitätsausschuss am 01.04.2026, Ergebnis: <q>vertagt</q></p>"
+            "<p>Als Nächstes: Rat am 10.12.2026</p><p>Grund der Zuordnung: Titel: „Radweg“</p></details></div></li>") in z
+    ohne = dossier._row("../../", {**r, "gebiet": None, "web": None, "letzte_beratung": None, "naechste_beratung": None})
+    assert ">Karte<" not in ohne and ">Original<" not in ohne and '<span class="vl-ref">AN/0001/2026</span>' in ohne
+    assert "Keine Beratung mit Ergebnis und keine kommende Beratung eingetragen." in ohne
+
+
+def test_filter_und_navigation_im_skript():
+    """Filter (nur mit Skript, ß wie ss, Umlaute wie Grundbuchstaben, Trefferzahl, eingeklappte Stränge und Gruppen mit
+    Treffern auf) und Hervorhebung des Strangs im Blick (aria-current) in site/thema.js; ohne Skript ist das Feld
+    verborgen (hidden, auch gegen display: flex in page.css)."""
+    js = (ROOT / "site" / "thema.js").read_text(encoding="utf-8")
+    teil = js[js.index('document.querySelector(".thema-nav")'):]
+    assert 'replace(/ß/g, "ss").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")' in teil
+    assert "feld.hidden = false" in teil and "li.hidden = !ja" in teil and 'closest("details")' in teil
+    assert "von ${zeilen.length} Vorlagen" in teil and 'setAttribute("aria-current", "location")' in teil
+    css = (ROOT / "site" / "page.css").read_text(encoding="utf-8")
+    assert ".tn-filter[hidden] { display: none; }" in css and ".page .vl[hidden] { display: none; }" in css
+    assert re.search(r"@media \(min-width: 1260px\) \{\n  \.thema-nav \{ position: fixed;", css)
+    assert re.search(r"@media \(max-width: 1259px\) and \(min-height: 480px\) \{\n  \.thema-nav \{ position: sticky;", css)
+    assert ".page h2[id], .page h3[id] { scroll-margin-top:" in css
+
+
+def test_eingeklappt_und_nach_bezirk_als_zeilen():
+    """Einklappen A (05.12.2026 (2)): Stränge ab einklappen_ab ganz eingeklappt, „weitere“ nach Stadtbezirk; in beiden
+    Fällen Listen kompakter Zeilen in <details>."""
+    ps = {f"p{i}": vorlage(f"{i}/2026", f"Radweg an der Probestraße {i}", stationen=[station(*BV, "2026-04-01")])
+          for i in range(1, 9)}
+    d = dossier.daten(T, ps, {k: "ortsteil:probestadt" for k in ps}, gremien_daten(), {}, [{"start": "2025-11-01"}])
+    html = dossier.body(T, d, "../../")
+    teil = html[html.index('<h3 id="rad_fuss"'):]
+    assert re.search(r'<details>\n      <summary>8 Vorlagen anzeigen</summary>\n    <ol class="vliste">\n      <li class="vl">',
+                     teil)
+    rows = [{"reference": "1/2026", "date": "2026-01-01", "paper_type": "Mitteilung", "name": "x", "stand": "offen",
+             "grund": "g", "bezirk": "Innenstadt"}]
+    assert dossier._nach_bezirk("../../", rows).startswith(
+        '    <details class="vl-gruppe">\n      <summary>Innenstadt (1)</summary>\n    <ol class="vliste">')
 
 
 def test_sammelmarke_zweiter_knopf_zum_schliessen():
@@ -1520,8 +1631,8 @@ def test_mehrere_fachausschuesse_seite_links_und_kachel(tmp_path, monkeypatch):
         assert f'href="../../?wer=gremien&amp;kennung={key}"' in wer and f'href="../../?gremium_filter={key}"' in wer
     assert '<span class="visually-hidden"> ([Testdaten] Ausschuss 1)</span>' in wer and wer.count('href="../../?wer=gremien"') == 1
     assert "Vorlagen dieses Themas beraten außerdem" in wer
-    nav = re.search(r'<nav class="thema-sprung".*?</nav>', html).group(0)
-    assert re.findall(r'href="#([^"]+)"', nav) == ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"]
+    nav = re.search(r'<nav class="thema-sprung thema-nav".*?</nav>', html, re.S).group(0)
+    assert re.findall(r'href="#([^"]+)"', nav)[:4] == ["fachausschuss", "sitzungen", "mitwirken", "vorlagen"]
     assert '<span class="pb-bahn">Fach\u00adausschüsse</span>' in html
     assert ('<a class="pb-knopf pb-knopf-leise" href="../../?gremium_filter=mob-1a2b3c4d">Vorlagen des '
             "Mobilitätsausschusses: Mobilitätsausschuss</a>") in html
@@ -1557,8 +1668,9 @@ def test_ohne_fachausschuss_kein_tor_kein_abschnitt_keine_bahn(tmp_path, monkeyp
     site, html, base = _seite(tmp_path, monkeypatch, t=KEINER, gd=gd)
     assert 'id="fachausschuss"' not in html and "Wer berät mit" not in html and "?gremium_filter=" not in html
     assert html.count('<span class="pb-bahn">') == 3 and "Fach\u00adausschu" not in html
-    nav = re.search(r'<nav class="thema-sprung".*?</nav>', html).group(0)
-    assert re.findall(r'href="#([^"]+)"', nav) == ["sitzungen", "mitwirken", "vorlagen"]
+    nav = re.search(r'<nav class="thema-sprung thema-nav".*?</nav>', html, re.S).group(0)
+    assert re.findall(r'href="#([^"]+)"', nav)[:3] == ["sitzungen", "mitwirken", "vorlagen"]
+    assert "fachausschuss" not in nav
     assert "Die Zuordnung folgt festen Regeln: Wörter im Titel und Folgevorlagen" in html
     doc = json.loads((base / "dossiers" / "verkehr.json").read_text(encoding="utf-8"))
     assert "kachel-sitzung" not in dossier._kachel(KEINER, doc)
