@@ -330,7 +330,9 @@ async function cspDesktop(browser, gebiet) {
   const bezirk = await page.evaluate(async () => (await (await fetch("data/export/koeln/index.json")).json()).bezirke[0].slug);
   const status = {};
   const funktionen = await page.evaluate(async () => (await (await fetch("data/export/koeln/index.json")).json()).meta.funktionen || {});
-  const unterseiten = ["gebiete/", "begriffe/", "rss/", "technik/", "datenschutz.html", `ortsteil/${slug}/`, `stadtbezirk/${bezirk}/`, "404.html"];
+  // naechste-sitzungen/ und neu-eingereicht/ seit der Übernahme aus Bonn #249 (Entscheidung 05.12.2026 (1))
+  const unterseiten = ["gebiete/", "begriffe/", "rss/", "technik/", "naechste-sitzungen/", "neu-eingereicht/", "datenschutz.html",
+    `ortsteil/${slug}/`, `stadtbezirk/${bezirk}/`, "404.html"];
   if (funktionen.einfache_sprache) unterseiten.splice(2, 0, "einfach/");
   for (const s of unterseiten) {
     const r = await page.goto(BASIS + s, { waitUntil: "load" });

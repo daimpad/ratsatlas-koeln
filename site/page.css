@@ -470,3 +470,37 @@ i.hh-e9, tr.hh-e9 > th::before { background: #b0a48a; }
 .tk-liste li { margin: 4px 0; scroll-margin-top: 16px; }
 .tk-svg.hh-hoch { display: none; }
 @media (max-width: 600px) { .tk-svg.hh-breit { display: none; } .tk-svg.hh-hoch { display: block; } }
+/* Unterseiten neu-eingereicht/ und naechste-sitzungen/ (pipeline/aktuellseiten.py; Übernahme aus Bonn #249, Entscheidung
+   05.12.2026 (1)): Karten, Symbole, Chips und Datumskacheln wie im Block „Aktuell in Köln“ des Startfensters
+   (style.css .akt-…); Schrift auf Weiß mit Kontrast über 4,5 (--accent-ink, #0f5f59, --muted) */
+.akts-card { border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 12px 16px 6px; margin: 14px 0; }
+.akts-card-neu { border-left: 3px solid #0f766e; }
+.akts-card-sitzungen { border-left: 3px solid var(--accent-fill); }
+.page .akts-h { display: flex; align-items: center; gap: 10px; font-size: 16px; line-height: 1.35; margin: 0 0 6px; padding: 0; border: 0; }
+.akts-h-text { min-width: 0; }
+.akts-icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; flex: none;
+  background: rgba(124, 58, 237, 0.1); color: var(--accent-ink); }
+.akts-card-neu .akts-icon { background: rgba(15, 118, 110, 0.1); color: #0f766e; }
+.akts-svg { width: 17px; height: 17px; }
+.akts-zusatz { font-weight: 400; font-size: 14px; color: var(--muted); }
+.akts-liste { list-style: none; margin: 0; padding: 0; }
+.akts-liste > li { padding: 9px 0; border-top: 1px solid var(--line); }
+.akts-liste > li:first-child { border-top: 0; }
+.akts-titel { display: block; color: var(--text); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+a.akts-titel { text-decoration: none; }
+a.akts-titel:hover, a.akts-titel:focus-visible { color: var(--accent-ink); text-decoration: underline; }
+.akts-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 5px; }
+.akts-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12.5px; line-height: 1.6;
+  background: rgba(124, 58, 237, 0.08); color: var(--accent-ink); overflow-wrap: anywhere; }
+.akts-chip-ort { background: rgba(15, 118, 110, 0.1); color: #0f5f59; }
+.akts-ref { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+.akts-sitzung { display: flex; align-items: center; gap: 12px; }
+.akts-cal { flex: none; width: 46px; padding: 3px 0 4px; border-radius: 10px; text-align: center; font-size: 12px; line-height: 1.1;
+  background: rgba(124, 58, 237, 0.08); color: var(--accent-ink); }
+.akts-cal b { display: block; font-size: 18px; line-height: 1.15; }
+.akts-body { flex: 1; min-width: 0; }
+.akts-name { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.akts-meta { display: block; font-size: 13.5px; color: var(--muted); margin-top: 1px; }
+.akts-to { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+  color: var(--accent-ink); border: 1px solid var(--line); }
+.akts-to:hover, .akts-to:focus-visible { background: rgba(124, 58, 237, 0.08); }

@@ -525,10 +525,11 @@ def export_all():
     flaechen.write(out)
     # Übersichtskarte: Vorlagen der letzten zwölf Monate und auffälliges Thema je Gebiet
     gebietszahlen.annotate(index, areas, cache, stand or datetime.now(timezone.utc).isoformat())
-    # „Aktuell in Köln“ (Entscheidung 19.11.2026 (1) (E)): nur, wenn mindestens eine Karte Daten hat
+    # „Aktuell in Köln“ (Entscheidung 19.11.2026 (1) (E)): nur, wenn mindestens eine Karte Daten hat; daneben die Tage
+    # für die Unterseiten (aktuell_tage, Entscheidung 05.12.2026 (1))
     aktuell = _aktuell(cache, _heimat(areas), ortsname, sitzungen, heute, _stand())
     if aktuell:
-        index["aktuell"] = aktuell
+        index["aktuell"] = {**aktuell, **aktuell_tage(heute, _stand())}
     # ausgesetzte Listen (sessionnet, Entscheidung 13.11.2026) nur, wenn es welche gibt: sonst bleibt index.json gleich
     ausgesetzt = _abruf_ausgesetzt(_stand())
     _dump(out / "index.json", {"meta": _meta(db, stadt=config.STADT_NAME, seitenname=config.SEITENNAME,
@@ -762,7 +763,9 @@ def _sample(db, out, ortsteil, n=50, seed=2026):
 
 # Höchstzahlen je Karte; die Seite zeigt drei Sitzungen, nachdem der Browser vergangene nach dem Tag der
 # Besucher:innen herausgefiltert hat. AKTUELL_SITZUNGEN zählt erst ab dem Tag nach dem Stichtag (_aktuell)
-AKTUELL_SITZUNGEN, AKTUELL_VORLAGEN = 6, 5
+# AKTUELL_VORLAGEN seit der Entscheidung 05.12.2026 (1) 3 wie in Bonn (vorher 5); alle neuen Vorlagen der letzten 30 Tage
+# zeigt neu-eingereicht/ (pipeline/aktuellseiten.py)
+AKTUELL_SITZUNGEN, AKTUELL_VORLAGEN = 6, 3
 # Felder je Karte, sonst keine (kein Sitzungsname, keine Frist, keine Namen von Personen); check._aktuell meldet jedes
 # andere Feld. `hinweis` (Entscheidung 20.11.2026 (7) (b)) ist nur „verschoben“ (hinweis_sitzung, aus dem Namen
 # abgeleitet, nicht der Name selbst) und fehlt ohne Hinweis
@@ -770,6 +773,18 @@ AKTUELL_FELDER = {"sitzungen": ("date", "time", "gremium", "hinweis", "web", "so
                   "vorlagen": ("reference", "date", "paper_type", "name", "area", "ort", "source_object")}
 # Ort einer Vorlage ohne Ortsbezug, derselbe Wortlaut wie im Vorgang (site/app.js)
 ORT_OHNE = "stadtweit / ohne Ortsbezug"
+# Kölner Kalendertage neben den Karten in `aktuell` (Entscheidung 05.12.2026 (1), Unterseiten neu-eingereicht/ und
+# naechste-sitzungen/, pipeline/aktuellseiten.py): `heute` (Tag des Abrufs der Vorlagen, Ende des Zeitraums „Neu
+# eingereicht“) und `stichtag` (export.stichtag, Beginn des Zeitraums „Nächste Sitzungen“; nur, wenn die Liste der
+# Sitzungen aktuell ist, sitzungsliste_aktuell). Keine Karten; check._aktuell prüft die Form (JJJJ-MM-TT)
+AKTUELL_TAGE = ("heute", "stichtag")
+
+
+def aktuell_tage(heute, stand):
+    """Die Tage aus AKTUELL_TAGE für index.json `aktuell` (export_all, nur neben mindestens einer Karte): `heute` immer,
+    `stichtag` nur, wenn die Liste der Sitzungen beim letzten Abruf aktualisiert worden ist (sitzungsliste_aktuell;
+    sonst nennt naechste-sitzungen/ das statt einer Liste)."""
+    return {"heute": heute, **({"stichtag": stichtag(heute, stand)} if sitzungsliste_aktuell(stand) else {})}
 
 
 def _kalendertag(wert):
@@ -825,7 +840,8 @@ def _aktuell(cache, home, ortsname, meetings, heute, stand):
     nächste Sitzung in gremien.json); `vorlagen`, wenn „papers“ in
     _abruf_ausgesetzt steht oder _abruf_fehler gilt. Eine Karte ohne Eintrag fehlt ebenso (Entscheidung 19.11.2026 (1)
     (F): ein Block ohne Daten fehlt). Fehlen beide Karten, in der Kartenvorschau (STAND.json `vorschau`) und ohne
-    Vorlagen: None, index.json hat dann keinen Schlüssel `aktuell`."""
+    Vorlagen: None, index.json hat dann keinen Schlüssel `aktuell`. Die Tage `heute` und `stichtag` (AKTUELL_TAGE)
+    ergänzt export_all daneben (aktuell_tage)."""
     if stand.get("vorschau") or not cache:
         return None
     fehler, ausgesetzt = _abruf_fehler(stand), _abruf_ausgesetzt(stand)

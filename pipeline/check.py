@@ -700,16 +700,22 @@ def _aktuell(index, db, m, zahl, befunde, ohne):
     Titel und Gremien in `zahl`. Befunde in `befunde`, nur mit Zahl und
     Schlüsselname: eine Karte außerhalb von export.AKTUELL_FELDER, ein Feld außerhalb der festen Liste ihrer Karte
     (etwa ein Sitzungsname, eine Frist oder ein Feld mit Namen von Personen) und das Gebiet „gesamt“ bei einer
-    Vorlage (export._heimat)."""
-    from .export import AKTUELL_FELDER, gremium_aus_namen
+    Vorlage (export._heimat). Die Tage export.AKTUELL_TAGE (`heute`, `stichtag`; Entscheidung 05.12.2026 (1)) sind keine
+    Karten; ein solcher Wert, der kein Tag JJJJ-MM-TT ist, ist ein Befund (nur mit Schlüsselname)."""
+    from .export import AKTUELL_FELDER, AKTUELL_TAGE, gremium_aus_namen
     aktuell = index.get("aktuell") if isinstance(index, dict) else None
     aktuell = aktuell if isinstance(aktuell, dict) else {}
     vorlagen = [v for v in aktuell.get("vorlagen") or () if isinstance(v, dict)]
     sitzungen = [x for x in aktuell.get("sitzungen") or () if isinstance(x, dict)]
-    fremd = sorted(map(str, set(aktuell) - set(AKTUELL_FELDER)))
+    fremd = sorted(map(str, set(aktuell) - set(AKTUELL_FELDER) - set(AKTUELL_TAGE)))
     if fremd:
         befunde.append(f"Datenschutz: index.json „aktuell“ mit Karten außerhalb von export.AKTUELL_FELDER: "
                        f"{len(fremd)}, Schlüssel {', '.join(fremd[:5])}")
+    kein_tag = [k for k in AKTUELL_TAGE if k in aktuell and not (isinstance(aktuell[k], str)
+                                                                  and re.fullmatch(r"\d{4}-\d{2}-\d{2}", aktuell[k]))]
+    if kein_tag:
+        befunde.append(f"Datenschutz: index.json „aktuell“: Tage (export.AKTUELL_TAGE) ohne die Form JJJJ-MM-TT: "
+                       f"{len(kein_tag)}, Schlüssel {', '.join(kein_tag)}")
     for karte, eintraege in (("sitzungen", sitzungen), ("vorlagen", vorlagen)):
         felder = [set(map(str, e)) - set(AKTUELL_FELDER[karte]) for e in eintraege]
         if any(felder):

@@ -9,7 +9,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from . import begriffsseite, config, dossier, einfachseite, gebietsseiten, haushaltsseite, rssseite, technikseite, themenseiten
+from . import (aktuellseiten, begriffsseite, config, dossier, einfachseite, gebietsseiten, haushaltsseite, rssseite,
+               technikseite, themenseiten)
 
 DEFAULT_URL = "https://daimpad.github.io/ratsatlas-koeln/"  # Platzhalter in site/, wird durch SITE_URL ersetzt
 PAGES = ("index.html", "404.html", "datenschutz.html")
@@ -283,6 +284,8 @@ def write(site=Path("_site"), site_url=None):
         themen += einfachseite.write(site, site_url, gebietsseiten._page)
     if an("technik"):   # beschreibt die Workflows; für Köln nach Phase 5
         themen += technikseite.write(site, site_url, gebietsseiten._page)
+    # Unterseiten zu „Aktuell in Köln“ (Entscheidung 05.12.2026 (1)): nur mit index.json `aktuell`
+    themen += aktuellseiten.write(site, site_url, gebietsseiten._page)
     (site / "sitemap.xml").write_text(sitemap(site_url, [*themen, *areas]), encoding="utf-8")
     # zuletzt, über alle Seiten (auch die hier erzeugten): CSP ohne Quellen abgeschalteter Funktionen
     n = csp_alle(site)

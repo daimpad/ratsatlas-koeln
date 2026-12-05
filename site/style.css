@@ -642,7 +642,12 @@ button.akt-open:hover .akt-title { text-decoration: underline; }
 .akt-sitzung .akt-chip { margin-top: 4px; }
 .akt-chip-ort { background: rgba(15, 118, 110, 0.1); color: #0f5f59; }
 .akt-date { font-size: 12px; color: var(--text-muted); }
-.akt-more { margin: 2px 0 6px; font-size: 13px; }
+/* Links unter den Karten auf die Unterseiten naechste-sitzungen/ und neu-eingereicht/ (Übernahme aus Bonn #249,
+   Entscheidung 05.12.2026 (1)); Farben aus .btn-soft (Kontrast --accent-ink auf hellem Violett über 4,5) */
+.akt-cta { display: block; margin: 8px 0 6px; text-align: center; white-space: normal; }
+/* Einfache Sprache unter der Tour, knapp: auf dem Telefon bleibt die Schaltfläche „Karte“ neben „Los geht's“ frei
+   (tests/browser/navigation.js) */
+.intro .intro-einfach { margin: -4px 0 8px; font-size: 14px; line-height: 1.4; }
 .tour-cta { width: 100%; justify-content: center; gap: 10px; padding: 12px 16px; font-size: 15px; margin: 0 0 16px; animation: cta-pulse 2.4s var(--ease) infinite; }
 .tour-cta-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: dot-pulse 1.6s ease-out infinite; }
 @keyframes cta-pulse {

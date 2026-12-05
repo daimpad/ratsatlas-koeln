@@ -1,7 +1,7 @@
 """„Aktuell in Köln“ in index.json (Entscheidung 19.11.2026 (1) (E), Teil der Pipeline): `export._aktuell` wählt aus dem,
 was der Export schon hat, die kommenden Sitzungen (ohne vergangene und abgesagte, nach Tag und Uhrzeit; alle am
 Stichtag und höchstens 6 danach, Stichtag nach dem späteren Abruf von Vorlagen und Sitzungen) und die neu eingereichten
-Vorlagen (alle Arten, Datum bis zum Kölner Tag des Abrufs, höchstens 5, Titel maskiert wie in Liste und Suche). Eine
+Vorlagen (alle Arten, Datum bis zum Kölner Tag des Abrufs, höchstens 3, seit dem 05.12.2026 (1), vorher 5; Titel maskiert wie in Liste und Suche). Eine
 Karte fehlt, wenn ihre Liste ausgesetzt oder nicht aktualisiert ist oder der Abruf fehlschlug, `aktuell` ganz, wenn
 beide fehlen, in der Kartenvorschau und ohne Vorlagen. `check` prüft Titel und Gremien darin wie in suche.json und
 meldet jedes Feld außerhalb der festen Liste. Alle Vorlagen und Sitzungen sind erfunden (lokaler Testserver oder direkte
@@ -49,7 +49,8 @@ VORLAGEN = {
     "n6": ("1106/2026", "2026-11-16", "Mitteilung", "[Testdaten] Zweite Mitteilung ohne Ort", {}),
     "n7": ("1107/2026", "2026-11-15", "Mitteilung", "[Testdaten] Sechste Vorlage bis zum Tag des Abrufs", {}),
 }
-ERWARTET_VORLAGEN = ["1102/2026", "AN/0103/2026", "1104/2026", "1105/2026", "1106/2026"]
+# höchstens 3 seit der Entscheidung 05.12.2026 (1) (vorher 5); die Eingabe 1105/2026 steht danach nicht mehr darin
+ERWARTET_VORLAGEN = ["1102/2026", "AN/0103/2026", "1104/2026"]
 
 
 def _einfuegen(oparl):
@@ -95,7 +96,10 @@ def test_aktuell_im_export(oparl):
     _einfuegen(oparl)
     index = _aufbau()
     a = index["aktuell"]
-    assert set(a) == {"sitzungen", "vorlagen"}
+    assert set(a) == {"sitzungen", "vorlagen", "heute", "stichtag"}
+    # Tage für die Unterseiten (Entscheidung 05.12.2026 (1)): Kölner Tag des Abrufs der Vorlagen und Stichtag der
+    # Sitzungen (hier derselbe Tag)
+    assert (a["heute"], a["stichtag"]) == (HEUTE, HEUTE)
     # kommende Sitzungen ab dem Kölner Tag des Abrufs: ohne vergangene und abgesagte, nach Tag und Uhrzeit, ohne Uhrzeit
     # hinter denen mit Uhrzeit am selben Tag, alle am Stichtag und höchstens 6 danach
     s = a["sitzungen"]
@@ -104,7 +108,7 @@ def test_aktuell_im_export(oparl):
     assert {x["gremium"] for x in s} == {"Rat", "Bezirksvertretung 4 (Ehrenfeld)"}
     assert s[0]["web"] == "https://example.invalid/sitzung/h2"
     # neu eingereicht: alle Arten bis zum Kölner Tag des Abrufs, neueste zuerst, bei gleichem Tag die Drucksache
-    # absteigend, höchstens 5
+    # absteigend, höchstens 3
     v = a["vorlagen"]
     assert [x["reference"] for x in v] == ERWARTET_VORLAGEN
     assert all(set(x) == {"reference", "date", "paper_type", "name", "area", "ort", "source_object"} for x in v)
@@ -117,7 +121,7 @@ def test_aktuell_im_export(oparl):
     # Titel wie in Suche und Liste maskiert: die Hausnummer der Eingabe steht nirgends in index.json
     suche = {r[0]: r[1] for r in json.loads((config.EXPORT / config.STADT / "suche.json").read_text())["rows"]}
     assert all(x["name"] == suche[x["reference"]] for x in v)
-    assert "Venloer Straße 123" not in je["1105/2026"]["name"] and "[Hausnummer ausgelassen]" in je["1105/2026"]["name"]
+    assert "1105/2026" not in je and "[Hausnummer ausgelassen]" in suche["1105/2026"]
     text = (config.EXPORT / config.STADT / "index.json").read_text()
     assert "Venloer Straße 123" not in text and "Testsitzung" not in text and "frist" not in text
 
@@ -132,10 +136,18 @@ def test_check_meldet_ungekuerzten_titel_und_gremium(oparl, capsys):
     capsys.readouterr()
     erg = check.datenschutz(db)
     out = capsys.readouterr().out
-    assert erg["befunde"] == [] and erg["fehlend"] == [] and erg["untersucht"]["aktuell"] == 9 + 5
-    assert "Titel und Gremien in index.json („Aktuell in Köln“) untersucht: 14\n" in out
+    assert erg["befunde"] == [] and erg["fehlend"] == [] and erg["untersucht"]["aktuell"] == 9 + 3
+    assert "Titel und Gremien in index.json („Aktuell in Köln“) untersucht: 12\n" in out
 
-    v = next(x for x in index["aktuell"]["vorlagen"] if x["reference"] == "1105/2026")
+    # die Eingabe gehört seit der Höchstzahl 3 nicht mehr zu den jüngsten Vorlagen: hier mit ihrem Titel aus suche.json
+    # eingesetzt (wie export._aktuell sie schriebe), dann ungekürzt
+    suche = {r[0]: r[1] for r in json.loads((config.EXPORT / config.STADT / "suche.json").read_text())["rows"]}
+    v = {"reference": "1105/2026", "date": "2026-11-17", "paper_type": EINGABE, "name": suche["1105/2026"],
+         "area": "ohne:2026", "ort": export.ORT_OHNE, "source_object": f"{oparl.b}/papers/e5"}
+    index["aktuell"]["vorlagen"].append(v)
+    pfad.write_text(json.dumps(index, ensure_ascii=False))
+    assert check.datenschutz(db)["befunde"] == []
+    capsys.readouterr()
     v["name"] = TITEL_EINGABE
     pfad.write_text(json.dumps(index, ensure_ascii=False))
     erg = check.datenschutz(db)
@@ -188,6 +200,39 @@ def test_check_meldet_felder_ausserhalb_der_festen_liste(oparl, capsys):
     for text in ("Erika", "Venloer", "Testsitzung", "2026-12-11"):
         assert text not in out and text not in " ".join(befunde)
     assert set(export.AKTUELL_FELDER) == {"sitzungen", "vorlagen"}
+    # die Tage `heute` und `stichtag` sind keine Karten (kein Befund „außerhalb“), müssen aber Tage sein
+    assert not [b for b in befunde if "Tage (export.AKTUELL_TAGE)" in b], befunde
+
+
+def test_check_meldet_tage_ohne_datumsform(oparl, capsys):
+    """`heute` und `stichtag` in index.json „aktuell“ (export.AKTUELL_TAGE, Entscheidung 05.12.2026 (1)) tragen nur
+    einen Kölner Tag JJJJ-MM-TT; jeder andere Wert ist ein Befund, nur mit dem Schlüsselnamen."""
+    _einfuegen(oparl)
+    index = _aufbau()
+    pfad = config.EXPORT / config.STADT / "index.json"
+    db = sqlite3.connect(config.DB)
+    assert check.datenschutz(db)["befunde"] == []
+    index["aktuell"]["heute"] = "Erika Mustermann"
+    index["aktuell"]["stichtag"] = {"name": "Erika Mustermann"}
+    pfad.write_text(json.dumps(index, ensure_ascii=False))
+    capsys.readouterr()
+    befunde = check.datenschutz(db)["befunde"]
+    db.close()
+    out = capsys.readouterr().out
+    assert [b for b in befunde if b.endswith("Tage (export.AKTUELL_TAGE) ohne die Form JJJJ-MM-TT: 2, Schlüssel heute, "
+                                             "stichtag")], befunde
+    assert not [b for b in befunde if "Karten außerhalb" in b], befunde
+    assert "Erika" not in out and "Erika" not in " ".join(befunde)
+
+
+def test_tage_neben_den_karten():
+    """export.aktuell_tage: `heute` immer, `stichtag` (export.stichtag) nur bei aktueller Liste der Sitzungen."""
+    assert export.AKTUELL_TAGE == ("heute", "stichtag")
+    assert export.aktuell_tage("2026-11-19", WINTERABEND) == {"heute": "2026-11-19", "stichtag": "2026-11-19"}
+    assert export.aktuell_tage("2026-11-19", {"meetings": "2026-11-21T22:30:00+00:00"})["stichtag"] == "2026-11-21"
+    assert export.aktuell_tage("2026-11-19", {"abruf_ausgesetzt": {"meetings": {"seit": OK}}}) == {"heute": "2026-11-19"}
+    assert export.aktuell_tage("2026-11-19", {"abruf_fehler": {"zeit": OK, "meldung": "abgebrochen"}}) == \
+        {"heute": "2026-11-19"}
 
 
 def _vorschau():
@@ -216,7 +261,8 @@ def test_karte_fehlt_bei_ausgesetzter_liste_im_export(oparl):
     # mehr, export._abruf_ausgesetzt; vorher stand dort die Uhrzeit des Testlaufs, der Test hing also vom Tag ab)
     a = _aufbau(lambda s: s.update(meetings="2026-11-18T22:30:00+00:00",
                                    abruf_ausgesetzt={"meetings": {"seit": "2026-11-19T22:40:00+00:00"}}))["aktuell"]
-    assert set(a) == {"vorlagen"}
+    # ohne Stichtag der Sitzungen: naechste-sitzungen/ nennt dann die nicht aktualisierte Liste (pipeline/aktuellseiten.py)
+    assert set(a) == {"vorlagen", "heute"} and a["heute"] == HEUTE
 
 
 def test_sitzungen_nach_eigenem_stand_bei_ausgesetzten_vorlagen(oparl):
@@ -226,7 +272,9 @@ def test_sitzungen_nach_eigenem_stand_bei_ausgesetzten_vorlagen(oparl):
     _einfuegen(oparl)
     a = _aufbau(lambda s: s.update(papers="2026-11-10T22:30:00+00:00",
                                    abruf_ausgesetzt={"papers": {"seit": "2026-11-11T22:40:00+00:00"}}))["aktuell"]
-    assert set(a) == {"sitzungen"}
+    assert set(a) == {"sitzungen", "heute", "stichtag"}
+    # `heute` bleibt der alte Tag der Vorlagen, der Stichtag folgt den Sitzungen (export.stichtag)
+    assert (a["heute"], a["stichtag"]) == ("2026-11-10", HEUTE)
     assert ([(x["source_object"].rsplit("/", 1)[1], x["date"], x["time"]) for x in a["sitzungen"]]
             == ERWARTET_SITZUNGEN)
 
@@ -328,6 +376,5 @@ def test_hoechstzahlen_und_reihenfolge():
     sitzungen += [_sitzung("ohne", "2026-11-21", None), _sitzung("frueh", "2026-11-21", "09:00")]
     a = export._aktuell(cache, {}, {}, sitzungen, "2026-11-20", {})
     assert [x["source_object"] for x in a["sitzungen"]] == ["m/frueh", "m/1", "m/ohne", "m/2", "m/3", "m/4"]
-    assert len(a["vorlagen"]) == export.AKTUELL_VORLAGEN == 5 and export.AKTUELL_SITZUNGEN == 6
-    assert [x["reference"] for x in a["vorlagen"]] == ["0007/2026", "0003/2026", "0006/2026", "0002/2026",
-                                                       "0005/2026"]
+    assert len(a["vorlagen"]) == export.AKTUELL_VORLAGEN == 3 and export.AKTUELL_SITZUNGEN == 6
+    assert [x["reference"] for x in a["vorlagen"]] == ["0007/2026", "0003/2026", "0006/2026"]
