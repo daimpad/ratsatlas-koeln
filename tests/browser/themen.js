@@ -15,7 +15,7 @@
 //   Ziel im Bild am eigenen Mittelpunkt treffbar (nichts verdeckt es), Detailfeld nach Klick oder Tipp im Fenster (auch
 //   bei 320 × 256), Schalter mit aria-pressed und &straenge=…, Zustand aus dem Seitenlink beim Laden; Bahnnamen als stehende Spalte außerhalb des verschiebbaren Rahmens (bleiben beim Verschieben stehen, Zeilen
 //   passen zu den Bahnen im Bild), Legende als HTML außerhalb des Bildes, Vorlagen als kompakte Zeilen (Kopf mit
-//   Datum, Drucksache ohne Umbruch, Art und Stand-Chip, Titel 17 px halbfett, höchstens etwa 62 Zeichen je Zeile,
+//   Datum, Drucksache als Text ohne Umbruch, Art und Stand-Chip, Titel 17 px halbfett, höchstens etwa 62 Zeichen je Zeile,
 //   „Mehr“ per Tastatur mit Beratung und Grund; keine Tabelle); keine Links auf ?thema=; Links in die Karte (Gremien und Ämter, Vorlagen des
 //   Gremiums, Mitmachen in Köln, Ebene Fahrradstraßen) öffnen das Erwartete (nur bei 1440×900);
 // - klebende Navigation (Entscheidung 05.12.2026 (2)): ab 1260 px als Leiste links neben dem Text (überdeckt weder
@@ -284,15 +284,18 @@ async function themenseite(browser, profil) {
     const titel = li?.querySelector(".vl-titel"), cs = titel ? getComputedStyle(titel) : null;
     const chip = li?.querySelector(".vl-stand");
     // Drucksache in einer Zeile (Durchsicht vom 25.11.2026: „…/20“ und „26“ standen untereinander)
-    const umbruch = sichtbar.filter((z) => { const a = z.querySelector(".vl-ref a") || z.querySelector(".vl-ref");
+    const umbruch = sichtbar.filter((z) => { const a = z.querySelector(".vl-ref");
       const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1; }).length;
     const aufbau = alle.filter((z) => !(z.querySelector(":scope > .vl-kopf > .vl-ref") && z.querySelector(":scope > .vl-titel")
       && z.querySelector(":scope > .vl-links > details.vl-mehr > summary"))).length;
+    // Drucksache als Text, „Karte“ als einziger Link in die Karte (Antwort des Auftraggebers vom 05.12.2026)
+    const refLink = alle.filter((z) => z.querySelector(".vl-ref a")).length;
+    const karteDoppelt = alle.filter((z) => [...z.querySelectorAll("a[href*='?gebiet=']")].length > 1).length;
     const ohneChip = alle.filter((z) => { const c = z.querySelector(".vl-stand"); return !c || ![...c.classList].some((k) => klassen.includes(k)); }).length;
     const breit = sichtbar.filter((z) => z.getBoundingClientRect().right > document.documentElement.clientWidth + 0.5).length;
     const fs = cs ? parseFloat(cs.fontSize) : 0;
     return { zeilen: alle.length, sichtbar: sichtbar.length, tabellen: document.querySelectorAll("main table.vorlagen, main #vorlagen ~ table").length,
-      aufbau, ohneChip, umbruch, breit, fs, fw: cs ? Number(cs.fontWeight) : 0,
+      aufbau, refLink, karteDoppelt, ohneChip, umbruch, breit, fs, fw: cs ? Number(cs.fontWeight) : 0,
       // höchstens etwa 62 Zeichen: max-width 62ch, gemessen als Breite des Titels in Einheiten der Schriftgröße
       maxWidth: cs ? cs.maxWidth : "", titelBreite: titel ? Math.round(titel.getBoundingClientRect().width) : 0,
       zeichen: titel ? (() => { const m = document.createElement("span"); m.style.cssText = "position:absolute;visibility:hidden;width:62ch";
@@ -301,8 +304,9 @@ async function themenseite(browser, profil) {
       chip: chip ? [getComputedStyle(chip).backgroundColor, getComputedStyle(chip).color, chip.className] : null };
   }, STAND_KLASSEN);
   const tel = await telefon(page);
-  pruefen(profil, "Vorlagen als kompakte Zeilen: keine Tabelle, jede Zeile mit Kopf, Titel, Links und „Mehr“, Stand-Chip mit Farbe",
-    zl2.zeilen > 0 && zl2.sichtbar > 0 && zl2.tabellen === 0 && zl2.aufbau === 0 && zl2.ohneChip === 0 && zl2.chip
+  pruefen(profil, "Vorlagen als kompakte Zeilen: keine Tabelle, jede Zeile mit Kopf, Titel, Links und „Mehr“, Stand-Chip mit Farbe, Drucksache als Text, ein Link in die Karte",
+    zl2.zeilen > 0 && zl2.sichtbar > 0 && zl2.tabellen === 0 && zl2.aufbau === 0 && zl2.refLink === 0 && zl2.karteDoppelt === 0
+    && zl2.ohneChip === 0 && zl2.chip
     && zl2.chip[0] !== "rgba(0, 0, 0, 0)", zl2);
   pruefen(profil, `Zeilen: Titel ${tel ? 16 : 17} px halbfett, höchstens etwa 62 Zeichen breit, Abstand zwischen den Vorlagen, Drucksache ohne Umbruch, nichts ragt hinaus`,
     zl2.fs === (tel ? 16 : 17) && zl2.fw >= 600 && Math.abs(parseFloat(zl2.maxWidth) - zl2.zeichen) <= 1 && zl2.titelBreite <= zl2.zeichen + 1

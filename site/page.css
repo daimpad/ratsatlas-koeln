@@ -240,9 +240,9 @@ body:has(.kacheln) .page { background: transparent; box-shadow: none; padding: 8
 .page .vl[hidden] { display: none; }
 .page .vl p { margin: 0; }
 .vl-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); letter-spacing: 0.01em; }
-/* Drucksachen wie AN/1234/2026 nicht umbrechen (Abgleich mit dem Ratsinformationssystem) */
-.vl-ref { white-space: nowrap; overflow-wrap: normal; hyphens: none; }
-.vl-ref a { font-weight: 600; }
+/* Drucksache als Text (Antwort vom 05.12.2026: „Karte“ ist der Link in die Karte); Drucksachen wie AN/1234/2026 nicht
+   umbrechen (Abgleich mit dem Ratsinformationssystem) */
+.vl-ref { white-space: nowrap; overflow-wrap: normal; hyphens: none; font-weight: 600; color: var(--text); }
 .vl-stand { margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 11px; border-radius: 999px; }
 .vl-stand.st-ent { background: #dcfce7; color: #14532d; }
 .vl-stand.st-ber { background: #fef3c7; color: #713f12; }

@@ -656,12 +656,6 @@ def _map(root, gebiet, ref):
     return f"{root}?gebiet={quote(gebiet, safe=':')}#{quote(ref)}" if gebiet else None
 
 
-def _ref(root, r):
-    """Drucksache als Link auf den Vorgang in der Karte (in Köln gibt es keine Seite je Vorgang)."""
-    url = _map(root, r.get("gebiet"), r["reference"])
-    return f'<a href="{escape(url)}">{escape(r["reference"])}</a>' if url else escape(r["reference"])
-
-
 # Farbe des Stand-Chips je abgeleitetem Stand (process.STAENDE; Kölner Antwort „Farben A“ vom 05.12.2026): entschieden
 # grün, in Beratung gelb, zurückgezogen grau, alle übrigen (offen, beraten ohne Entscheidung, ohne Beratungsfolge)
 # violett. Nur Darstellung; der Text bleibt der Stand. Die Farben des Prozessbilds (prozessbild.PUNKT_FARBEN) bleiben.
@@ -676,8 +670,9 @@ def _row(root, r):
     """Eine Vorlage als kompakte Zeile (Übernahme aus daimpad/ratsatlas-bonn #252, Entscheidung 05.12.2026 (2)): Kopf
     mit Datum, Drucksache, Art und Stand als farbigem Chip, darunter der Titel (maskiert wie im Export), dann „Karte“
     (Vorgang in der Karte, _map), „Original“ (Ratsinformationssystem) und „Mehr“ (aufklappbar: letzte Beratung mit
-    Ergebnis wörtlich aus der Quelle, nächste Beratung, Grund der Zuordnung). Die Drucksache bleibt ein Link auf die
-    Karte (_ref), wie vorher in der Tabelle. Keine Seiten je Vorgang (gibt es in Köln nicht)."""
+    Ergebnis wörtlich aus der Quelle, nächste Beratung, Grund der Zuordnung). Die Drucksache ist reiner Text (Antwort des
+    Auftraggebers vom 05.12.2026: „Karte“ ist der einzige Link in die Karte, ein Tab-Stopp weniger je Zeile). Keine
+    Seiten je Vorgang (gibt es in Köln nicht)."""
     lb, nb = r.get("letzte_beratung"), r.get("naechste_beratung")
     ref = escape(r["reference"])
     verlauf = []
@@ -695,7 +690,7 @@ def _row(root, r):
     mehr = "".join(f"<p>{v}</p>" for v in verlauf) + f'<p>Grund der Zuordnung: {escape(r["grund"])}</p>'
     stand = escape(r["stand"] or "")
     return (f'      <li class="vl"><p class="vl-kopf"><span>{_date(r["date"])}</span>'
-            f'<span class="vl-ref">{_ref(root, r)}</span><span>{escape(r["paper_type"] or "")}</span>'
+            f'<span class="vl-ref">{ref}</span><span>{escape(r["paper_type"] or "")}</span>'
             + (f'<span class="vl-stand {_stand_klasse(r["stand"])}">{stand}</span>' if stand else "")
             + f'</p><p class="vl-titel">{escape(r["name"] or "")}</p>'
             f'<div class="vl-links">{links}<details class="vl-mehr"><summary>Mehr<span class="visually-hidden"> zu '

@@ -868,6 +868,7 @@ def test_seite_aufbau_wie_bonn(tmp_path, monkeypatch):
     assert t.zeilen and all(z[:2] == ["vl-kopf", "vl-ref"] and z[2] in chips
                             and z[3:] == ["vl-titel", "vl-links", "vl-mehr"] for z in t.zeilen), t.zeilen[:3]
     assert html.count('<details class="vl-mehr"><summary>Mehr<span class="visually-hidden"> zu ') == len(t.zeilen)
+    assert '<span class="vl-ref"><a' not in html   # Drucksache als Text (Antwort vom 05.12.2026)
     assert "<summary>Innenstadt (2)</summary>" in html and "<summary>ohne Ortsbezug (1)</summary>" in html
     assert html.count('klasse="hh-mehr meta-acc regel-acc"') == 0 and html.count('class="hh-mehr meta-acc regel-acc"') == 6
     assert "Frist" not in html and "21 Tage" not in html and "Federführend:" not in html and "federführend:" not in html
@@ -1448,9 +1449,10 @@ def test_stand_chips_kontrast():
 
 
 def test_kompakte_zeile():
-    """Zeile einer Vorlage (05.12.2026 (2)): Kopf mit Datum, Drucksache (Link in die Karte wie bisher), Art und
-    Stand-Chip; Titel; „Karte“, „Original“ und „Mehr“ mit letzter Beratung (Ergebnis wörtlich), nächster Beratung und
-    Grund; ohne Gebiet kein Link in die Karte, ohne Original kein Link ins Ratsinformationssystem."""
+    """Zeile einer Vorlage (05.12.2026 (2)): Kopf mit Datum, Drucksache (reiner Text, Antwort des Auftraggebers vom
+    05.12.2026; „Karte“ ist der einzige Link in die Karte), Art und Stand-Chip; Titel; „Karte“, „Original“ und „Mehr“
+    mit letzter Beratung (Ergebnis wörtlich), nächster Beratung und Grund; ohne Gebiet kein Link in die Karte, ohne
+    Original kein Link ins Ratsinformationssystem."""
     r = {"reference": "AN/0001/2026", "date": "2026-03-02", "paper_type": "Antrag", "name": "Radweg an der Probestraße",
          "stand": "in Beratung", "web": "https://example.invalid/vorlage", "gebiet": "ortsteil:probestadt",
          "grund": "Titel: „Radweg“", "letzte_beratung": {"gremium": "Mobilitätsausschuss", "date": "2026-04-01",
@@ -1459,10 +1461,11 @@ def test_kompakte_zeile():
     z = dossier._row("../../", r)
     karte = "../../?gebiet=ortsteil:probestadt#AN/0001/2026"
     assert z.startswith('      <li class="vl"><p class="vl-kopf"><span>02.03.2026</span><span class="vl-ref">'
-                        f'<a href="{karte}">AN/0001/2026</a></span><span>Antrag</span>'
+                        'AN/0001/2026</span><span>Antrag</span>'
                         '<span class="vl-stand st-ber">in Beratung</span></p>'
                         '<p class="vl-titel">Radweg an der Probestraße</p>')
     assert f'<a href="{karte}">Karte<span class="visually-hidden"> zu AN/0001/2026</span></a>' in z
+    assert z.count(f'href="{karte}"') == 1   # nur „Karte“ führt in die Karte
     assert '<a href="https://example.invalid/vorlage">Original<span class="visually-hidden"> zu AN/0001/2026</span></a>' in z
     assert ("<p>Letzte Beratung: Mobilitätsausschuss am 01.04.2026, Ergebnis: <q>vertagt</q></p>"
             "<p>Als Nächstes: Rat am 10.12.2026</p><p>Grund der Zuordnung: Titel: „Radweg“</p></details></div></li>") in z
