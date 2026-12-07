@@ -3,52 +3,108 @@
 <id>tag:ratsatlas-koeln,2026:feed/bezirk-rodenkirchen</id>
 <title>Ratsatlas Köln – Stadtbezirk Rodenkirchen, ohne genaueren Ort</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Stadtbezirk Rodenkirchen, ohne genaueren Ort</subtitle>
-<updated>2026-12-05T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/bezirk-rodenkirchen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136207#vorlage</id>
+<title>Neue Vorlage 3526/2026: Beantwortung einer schriftlichen Anfrage der CDU-Fraktion aus der Sitzung der Bezirksvertretung Rodenkirchen vom 22.06.2026 bezüglich der Zuteilung von Sportstätten an Sportvereine.</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3526/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136207#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 3526/2026 Beantwortung einer schriftlichen Anfrage der CDU-Fraktion aus der Sitzung der Bezirksvertretung Rodenkirchen vom 22.06.2026 bezüglich der Zuteilung von Sportstätten an Sportvereine.</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3526/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136206#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „vertagt“ – AN/2018/2026 Zusatzantrag gem. § 13 - zur Vorlage 1469/2026</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2018/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136205#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „ungeändert empfohlen“ – AN/2017/2026 Änderungsantrag gem. § 13 - zur Vorlage 0124/2026 - Fortschreibung der Schulentwicklungsplanung Köln 2026</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2017/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136171#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 3500/2026 Tiny Houses am Kalscheurer Weiher</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3500/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136167#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „geändert beschlossen“ – AN/2006/2026 Änderungantrag der CDU-Fraktion zu AN/2001/2026</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2006/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136155#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „zur weiteren Bearbeitung in die Verwaltung überwiesen“ – AN/2003/2026 Barrierefreie Grundschulplätze</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2003/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136167#vorlage</id>
 <title>Neue Vorlage AN/2006/2026: Änderungantrag der CDU-Fraktion zu AN/2001/2026</title>
 <updated>2026-12-05T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2006/2026"/>
-<summary>Änderungsantrag BV2 (CDU) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136207#vorlage</id>
-<title>Neue Vorlage 3526/2026: Beantwortung einer schriftlichen Anfrage der CDU-Fraktion aus der Sitzung der Bezirksvertretung Rodenkirchen vom 22.06.2026 bezüglich der Zuteilung von Sportstätten an Sportvereine.</title>
-<updated>2026-12-04T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3526/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+<summary>Änderungsantrag BV2 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136206#vorlage</id>
 <title>Neue Vorlage AN/2018/2026: Zusatzantrag gem. § 13 - zur Vorlage 1469/2026</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2018/2026"/>
-<summary>Änderungsantrag BV2 (SPD) · Stand: offen</summary>
+<summary>Änderungsantrag BV2 (SPD) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136205#vorlage</id>
 <title>Neue Vorlage AN/2017/2026: Änderungsantrag gem. § 13 - zur Vorlage 0124/2026 - Fortschreibung der Schulentwicklungsplanung Köln 2026</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2017/2026"/>
-<summary>Gem. Änderungsantrag BV2 · Stand: offen</summary>
+<summary>Gem. Änderungsantrag BV2 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136171#vorlage</id>
 <title>Neue Vorlage 3500/2026: Tiny Houses am Kalscheurer Weiher</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3500/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136155#vorlage</id>
 <title>Neue Vorlage AN/2003/2026: Barrierefreie Grundschulplätze</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/2003/2026"/>
-<summary>Anfrage nach § 4 BV2 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV2 (CDU) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135475#beratung-2026-11-23-Naturschutzbeirat%20bei%20der%20Unteren%20Naturschutzbeh%C3%B6rde</id>
+<title>Naturschutzbeirat bei der Unteren Naturschutzbehörde: „Kenntnis genommen“ – 3062/2026 Jahresbericht 2025 der Naturschutzwacht Bezirk Rodenkirchen West</title>
+<updated>2026-11-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3062/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135443#beratung-2026-11-23-Naturschutzbeirat%20bei%20der%20Unteren%20Naturschutzbeh%C3%B6rde</id>
+<title>Naturschutzbeirat bei der Unteren Naturschutzbehörde: „Kenntnis genommen“ – 3035/2026 Jahresbericht 2025 der Naturschutzwacht Bezirk Rodenkirchen Ost</title>
+<updated>2026-11-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3035/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135715#vorlage</id>
@@ -139,14 +195,14 @@
 <title>Neue Vorlage 3062/2026: Jahresbericht 2025 der Naturschutzwacht Bezirk Rodenkirchen West</title>
 <updated>2026-11-06T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3062/2026"/>
-<summary>Mitteilung BV · Stand: offen</summary>
+<summary>Mitteilung BV · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135443#vorlage</id>
 <title>Neue Vorlage 3035/2026: Jahresbericht 2025 der Naturschutzwacht Bezirk Rodenkirchen Ost</title>
 <updated>2026-11-06T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#3035/2026"/>
-<summary>Mitteilung BV · Stand: offen</summary>
+<summary>Mitteilung BV · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135491#vorlage</id>
@@ -651,61 +707,5 @@
 <updated>2026-03-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/0307/2026"/>
 <summary>Antrag / Anfrage am 2026-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130960#beratung-2026-03-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 0254/2026 Beantwortung einer Anfrage der AfD-Fraktion zur Kritischen Infrastruktur (KRITIS) im Gebiet der Bezirksvertretung Rodenkirchen</title>
-<updated>2026-03-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#0254/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/129570#beratung-2026-03-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2927/2025 Sachstandsmitteilung zu den von der Bezirksvertretung Rodenkirchen priorisierten Straßenbaumaßnahmen</title>
-<updated>2026-03-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#2927/2025"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/129247#beratung-2026-03-16-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2690/2025 Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung der Bezirksvertretung Rodenkirchen vom 16.09.2024 (AN/1175/2024) betreffend „Sachstand Abbau freilaufende Rechtsabbieger“</title>
-<updated>2026-03-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#2690/2025"/>
-<summary>Antrag / Anfrage am 2026-03-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131867#vorlage</id>
-<title>Neue Vorlage AN/0511/2026: Änderungsantrag der CDU-Fraktion, Ausweitung der Öffnungszeiten des Rodenkirchenbades während der Schließung des Agrippabades</title>
-<updated>2026-03-15T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/0511/2026"/>
-<summary>Änderungsantrag BV2 (CDU) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131833#vorlage</id>
-<title>Neue Vorlage AN/0502/2026: Änderungsantrag zur Vorlage „Grundsatzbeschluss und Leitlinien zum "Bau-Turbo" – Zustimmungsverfahren § 36a BauGB und Leitlinien zur Anwendung in Köln“</title>
-<updated>2026-03-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#AN/0502/2026"/>
-<summary>Änderungsantrag BV2 (Grüne) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131667#vorlage</id>
-<title>Neue Vorlage 0664/2026: Geschwindigkeitsmessungen in den Nachtstunden auf der Vorgebirgsstraße</title>
-<updated>2026-03-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#0664/2026"/>
-<summary>Stellungnahme zu einem Antrag (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131475#vorlage</id>
-<title>Neue Vorlage 0574/2026: Beantwortung einer mündlichen Anfrage der Fraktion Bündnis 90/Die Grünen und CDU-Fraktion aus der Sitzung der Bezirksvertretung Rodenkirchen am 08.09.2025 betr. "Stadtbahnkonzept Bonn 2026" (3352/2024)</title>
-<updated>2026-03-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#0574/2026"/>
-<summary>Beantwortung einer mündl. Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/129570#vorlage</id>
-<title>Neue Vorlage 2927/2025: Sachstandsmitteilung zu den von der Bezirksvertretung Rodenkirchen priorisierten Straßenbaumaßnahmen</title>
-<updated>2026-03-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:rodenkirchen#2927/2025"/>
-<summary>Mitteilung BV · Stand: entschieden</summary>
 </entry>
 </feed>

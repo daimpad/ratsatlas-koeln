@@ -3,11 +3,32 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-04T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136229#vorlage</id>
+<title>Neue Vorlage AN/2026/2026: Weiterführung des Förderprogramms Gemeinwesenarbeit für die Stadt Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:muelheim#AN/2026/2026"/>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136219#vorlage</id>
+<title>Neue Vorlage AN/2021/2026: Mögliche Auswirkungen rechtswidrig erteilter Aufenthaltstitel auf den Bezug städtischer Sozialleistungen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2021/2026"/>
+<summary>AfD Anfrage nach § 4 · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135671#vorlage</id>
+<title>Neue Vorlage 3204/2026: Seniorenvertretungswahl 2026 - Feststellung des amtlichen Wahlergebnisses und der gewählten Bewerber*innen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3204/2026"/>
+<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
 <title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
@@ -20,6 +41,20 @@
 <title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – AN/1966/2026 Geplante Geplante Unterkunft iin Köln-Langel, Cohnenhofstraße – Belegungskonzept, Betreuung und Gefahrenabwehr</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:merkenich#AN/1966/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135903#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – 3348/2026 Vergabe bezirksorientierter Mittel an Frauen gegen Erwerbslosigkeit e.V.</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3348/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135870#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1872/2026 Erhalt des Hitzetelefons der Stadt Köln</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1872/2026"/>
 <summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
@@ -163,6 +198,13 @@
 <summary>Antrag / Anfrage am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135758#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
+<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3266/2026 Informationsveranstaltung zur Sozialen Erhaltungssatzung Kalk Mitte am 19.01.2027</title>
+<updated>2026-11-26T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3266/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#beratung-2026-11-26-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
 <title>Ausschuss für Chancengerechtigkeit und Integration: „ungeändert empfohlen“ – AN/1812/2026 Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
 <updated>2026-11-26T00:00:00Z</updated>
@@ -258,14 +300,14 @@
 <title>Neue Vorlage 3348/2026: Vergabe bezirksorientierter Mittel an Frauen gegen Erwerbslosigkeit e.V.</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3348/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
+<summary>Beschlussvorlage Bezirksvertretung · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135870#vorlage</id>
 <title>Neue Vorlage AN/1872/2026: Erhalt des Hitzetelefons der Stadt Köln</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#AN/1872/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135867#vorlage</id>
@@ -307,7 +349,7 @@
 <title>Neue Vorlage 3266/2026: Informationsveranstaltung zur Sozialen Erhaltungssatzung Kalk Mitte am 19.01.2027</title>
 <updated>2026-11-20T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3266/2026"/>
-<summary>Mitteilung BV · Stand: offen</summary>
+<summary>Mitteilung BV · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134852#vorlage</id>
@@ -665,47 +707,5 @@
 <updated>2026-11-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1152/2026"/>
 <summary>Vorberatung (Fachausschuss) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131921#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
-<title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „vertagt“ – 0813/2026 Strategische Sozialplanung: Strategien und Maßnahmen - Umsetzung des Ratsbeschlusses 4069/2022 vom 21.03.2024</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0813/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/125274#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
-<title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „ungeändert beschlossen“ – 0117/2025 Neufassung der Geschäftsordnung für die Gremien der Seniorenpolitik der Stadt Köln (GOGrSP)</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0117/2025"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135657#vorlage</id>
-<title>Neue Vorlage 3191/2026: Ausweitung der Öffnungszeiten vom DKR im Gesundheitsamt am Neumarkt zum 09.01.2027</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3191/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135576#vorlage</id>
-<title>Neue Vorlage 3132/2026: Beantwortung einer Anfrage der VOLT-Fraktion bzgl. "Auswirkungen der Reform der Notfallversorgung auf Köln und Sachstand zur Ersthelfer-App (AN/1731/2026)"</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3132/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135424#vorlage</id>
-<title>Neue Vorlage 3025/2026: Sachstand zur Verteilung des Strukturförderfonds im Dezernat V</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3025/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135345#vorlage</id>
-<title>Neue Vorlage AN/1708/2026: "Strike-System" im Kampf gegen kriminelle Vermieter und die Miet-Mafia</title>
-<updated>2026-11-16T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/1708/2026"/>
-<summary>Antrag nach § 3 BV8 (Linke) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

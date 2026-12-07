@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-hahnwald</id>
 <title>Ratsatlas Köln – Hahnwald</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Hahnwald</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-hahnwald.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hahnwald"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136041#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „zur weiteren Bearbeitung in die Verwaltung überwiesen“ – AN/1949/2026 Radweg L300 (Industriestr.) zw. Emil-Hoffmann-Str. und Schillingsrotter Str.</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hahnwald#AN/1949/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134294#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
 <title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 2380/2026 Wohnungsbau-Turbo: Einschätzung zur Zustimmungsfähigkeit des Vorhabens "Am Stiftswäldchen 19 in Köln - Hahnwald"</title>
@@ -20,7 +27,7 @@
 <title>Neue Vorlage AN/1949/2026: Radweg L300 (Industriestr.) zw. Emil-Hoffmann-Str. und Schillingsrotter Str.</title>
 <updated>2026-11-28T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hahnwald#AN/1949/2026"/>
-<summary>Anfrage nach § 4 BV2 (Grüne) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV2 (Grüne) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134991#vorlage</id>
@@ -700,12 +707,5 @@
 <updated>2018-10-22T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hahnwald#2844/2018"/>
 <summary>Beschlussvorlage Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/77651#beratung-2018-09-17-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
-<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2744/2018 Schleichverkehr über die Adam-Riese-Straße in das Gewerbegebiet Rodenkirchen</title>
-<updated>2018-09-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hahnwald#2744/2018"/>
-<summary>Kenntnisnahme (Mitteilung) am 2018-09-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

@@ -3,11 +3,53 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-lindenthal</id>
 <title>Ratsatlas Köln – Lindenthal</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Lindenthal</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-lindenthal.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136223#vorlage</id>
+<title>Neue Vorlage AN/2024/2026: Ergänzungsantrag zu TOP 8.1.6: Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/2024/2026"/>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136223#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „ungeändert beschlossen“ – AN/2024/2026 Ergänzungsantrag zu TOP 8.1.6: Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/2024/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136194#vorlage</id>
+<title>Neue Vorlage 3517/2026: Beantwortung einer Anfrage nach § 4 der Geschäftsordnung – AN/1977/2026 – hier: Anfrage der CDU-Fraktion in der BV Köln-Lindenthal – Betreff: Mögliche Wohnbebauung an der Ignystraße in Köln-Weiden</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#3517/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136194#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „Kenntnis genommen“ – 3517/2026 Beantwortung einer Anfrage nach § 4 der Geschäftsordnung – AN/1977/2026 – hier: Anfrage der CDU-Fraktion in der BV Köln-Lindenthal – Betreff: Mögliche Wohnbebauung an der Ignystraße in Köln-Weiden</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#3517/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135864#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „ungeändert beschlossen“ – AN/1866/2026 Schulstraße Biggestraße</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/1866/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135856#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „geändert beschlossen“ – AN/1862/2026 Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/1862/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136085#vorlage</id>
 <title>Neue Vorlage AN/1978/2026: Entfall der Parkplätze auf einer Seite der Hans-Sachs-Straße in Köln-Lindenthal</title>
@@ -20,14 +62,14 @@
 <title>Neue Vorlage AN/1866/2026: Schulstraße Biggestraße</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/1866/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135856#vorlage</id>
 <title>Neue Vorlage AN/1862/2026: Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/1862/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135434#vorlage</id>
@@ -665,47 +707,5 @@
 <updated>2026-05-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#0880/2026"/>
 <summary>Entscheidung am 2026-05-04; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/129891#beratung-2026-05-04-Bezirksvertretung%203%20%28Lindenthal%29</id>
-<title>Bezirksvertretung 3 (Lindenthal): „ungeändert beschlossen“ – 3223/2025 Bürgereingabe nach § 24 GO – Sielsdorfer Straße in Köln-Lindenthal</title>
-<updated>2026-05-04T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#3223/2025"/>
-<summary>Entscheidung am 2026-05-04; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132203#vorlage</id>
-<title>Neue Vorlage 1041/2026: Städtebauliches Qualifizierungsverfahren "Oskar-Jäger-Straße südlich Low Line" - Aufgabenstellung</title>
-<updated>2026-04-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#1041/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132099#beratung-2026-04-27-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 0954/2026 Gymnasiale Nutzung des Standorts Lotharstr. 14-18, 50937 Köln Lindenthal, hier: Bedarfslage</title>
-<updated>2026-04-27T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#0954/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-04-27; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132513#vorlage</id>
-<title>Neue Vorlage AN/0687/2026: Ertüchtigung der Geländer der Brücke über die Innere Kanalstraße im Lentpark, Antrag B90/Die Grünen</title>
-<updated>2026-04-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/0687/2026"/>
-<summary>Antrag nach § 3 BV1 (Grüne) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132329#vorlage</id>
-<title>Neue Vorlage AN/0611/2026: Antrag Zugangspoller Stadtwald Friedrich-Schmidt-Straße</title>
-<updated>2026-04-20T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/0611/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132310#vorlage</id>
-<title>Neue Vorlage AN/0603/2026: Erweiterung Vorhaben bezogener Bebauungsplan „Stüttgenweg in Köln Lindenthal" (Vorlage 0818/2023)</title>
-<updated>2026-04-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#AN/0603/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: entschieden</summary>
 </entry>
 </feed>

@@ -3,38 +3,66 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-weidenpesch</id>
 <title>Ratsatlas Köln – Weidenpesch</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Weidenpesch</subtitle>
-<updated>2026-12-01T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-weidenpesch.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136127#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1994/2026 Überplanung des Geländes zwischen Neusser Straße und Bezirkssportanlage Weidenpesch</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1994/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135885#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1884/2026 Verbesserung der Barrierefreiheit an Straßenquerungen im Stadtbezirk Nippes – insbesondere in Mauenheim und Weidenpesch</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1884/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135872#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1874/2026 Rechtzeitige Umsetzung der Maßnahmen aus dem Verkehrsgutachten aus dem B-Planverfahren „Südliche Schmiedegasse (neue Gesamtschule Schmiedegasse)“</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1874/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135850#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/1857/2026 Photovoltaik für die Rettungswache Scheibenstraße</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1857/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136127#vorlage</id>
 <title>Neue Vorlage AN/1994/2026: Überplanung des Geländes zwischen Neusser Straße und Bezirkssportanlage Weidenpesch</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1994/2026"/>
-<summary>Änderungsantrag BV5 (SPD) · Stand: offen</summary>
+<summary>Änderungsantrag BV5 (SPD) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135885#vorlage</id>
 <title>Neue Vorlage AN/1884/2026: Verbesserung der Barrierefreiheit an Straßenquerungen im Stadtbezirk Nippes – insbesondere in Mauenheim und Weidenpesch</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1884/2026"/>
-<summary>Antrag nach § 3 BV5 (CDU) · Stand: offen</summary>
+<summary>Antrag nach § 3 BV5 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135872#vorlage</id>
 <title>Neue Vorlage AN/1874/2026: Rechtzeitige Umsetzung der Maßnahmen aus dem Verkehrsgutachten aus dem B-Planverfahren „Südliche Schmiedegasse (neue Gesamtschule Schmiedegasse)“</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1874/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135850#vorlage</id>
 <title>Neue Vorlage AN/1857/2026: Photovoltaik für die Rettungswache Scheibenstraße</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/1857/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV5 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135429#vorlage</id>
@@ -679,33 +707,5 @@
 <updated>2026-02-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#0463/2026"/>
 <summary>Beschlussvorlage Bezirksvertretung · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130469#vorlage</id>
-<title>Neue Vorlage 3608/2025: Generalinstandsetzung der Mönchsgasse zwischen Jesuitengasse und Simonskaul</title>
-<updated>2026-02-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#3608/2025"/>
-<summary>Haushaltsrechtl. Unterrichtung d. Rates · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130828#beratung-2026-01-29-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „ungeändert beschlossen“ – AN/0106/2026 Verkehrssicherheit Neusser Straße</title>
-<updated>2026-01-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/0106/2026"/>
-<summary>Entscheidung am 2026-01-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130816#vorlage</id>
-<title>Neue Vorlage AN/0101/2026: Außerkraftsetzung des Baubeschlusses zur Generalinstandsetzung der Merheimer Straße (Vorlagennr. 0454/2020)</title>
-<updated>2026-01-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/0101/2026"/>
-<summary>Antrag nach § 3 BV5 (AfD) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130816#beratung-2026-01-29-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „endgültig abgelehnt“ – AN/0101/2026 Außerkraftsetzung des Baubeschlusses zur Generalinstandsetzung der Merheimer Straße (Vorlagennr. 0454/2020)</title>
-<updated>2026-01-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weidenpesch#AN/0101/2026"/>
-<summary>Entscheidung am 2026-01-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

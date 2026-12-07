@@ -3,24 +3,38 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-longerich</id>
 <title>Ratsatlas Köln – Longerich</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Longerich</subtitle>
-<updated>2026-11-23T00:00:00Z</updated>
+<updated>2026-12-03T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-longerich.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135890#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „geändert beschlossen“ – AN/1887/2026 Vorstellung des aktuellen Planungsstands zur Modernisierung des S-Bahnhofs Köln-Longerich in der Bezirksvertretung Nippes</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1887/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135883#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/1883/2026 Auswirkungen der geplanten Neuordnung des S-Bahn-Netzes auf Köln-Longerich und den Stadtbezirk Nippes</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1883/2026"/>
+<summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135890#vorlage</id>
 <title>Neue Vorlage AN/1887/2026: Vorstellung des aktuellen Planungsstands zur Modernisierung des S-Bahnhofs Köln-Longerich in der Bezirksvertretung Nippes</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1887/2026"/>
-<summary>Antrag nach § 3 BV5 (CDU) · Stand: offen</summary>
+<summary>Antrag nach § 3 BV5 (CDU) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135883#vorlage</id>
 <title>Neue Vorlage AN/1883/2026: Auswirkungen der geplanten Neuordnung des S-Bahn-Netzes auf Köln-Longerich und den Stadtbezirk Nippes</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/1883/2026"/>
-<summary>Anfrage nach § 4 BV5 (CDU) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV5 (CDU) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135426#beratung-2026-11-05-Bezirksvertretung%205%20%28Nippes%29</id>
@@ -692,20 +706,6 @@
 <title>Bezirksvertretung 5 (Nippes): „geändert beschlossen“ – 2206/2024 Baubeschluss für die Sanierung der Longericher Straße im Bereich der DB-Unterführung Richtung Etzelstraße sowie Freigabe von investiven Auszahlungsermächtigungen - hier: Finanzstelle 6601-1201-0-6605, Generalinstandsetzung von Straßen</title>
 <updated>2024-09-19T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#2206/2024"/>
-<summary>Entscheidung am 2024-09-19; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/122166#beratung-2024-09-19-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „Kenntnis genommen“ – 1974/2024 Neubau eines Wohngebäudes im öffentlich geförderten Wohnungsbau auf dem städtischen Grundstück Lachemer Weg 11, 50737 Köln-Longerich</title>
-<updated>2024-09-19T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#1974/2024"/>
-<summary>Kenntnisnahme (Mitteilung) am 2024-09-19; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/114002#beratung-2024-09-19-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „zurückgestellt“ – AN/0452/2023 Grethenstraße in Longerich</title>
-<updated>2024-09-19T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:longerich#AN/0452/2023"/>
 <summary>Entscheidung am 2024-09-19; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

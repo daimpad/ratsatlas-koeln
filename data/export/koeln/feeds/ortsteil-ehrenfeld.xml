@@ -3,11 +3,53 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-ehrenfeld</id>
 <title>Ratsatlas Köln – Ehrenfeld</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Ehrenfeld</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-ehrenfeld.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136025#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1941/2026 Anfrage der SPD-Fraktion, betr.: Sachstand zum AN/1610/2021 Die Unterführung Vogelsanger Straße/Wilhelm-Mauser Straße an die Kanalisation</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1941/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135964#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „ungeändert beschlossen“ – AN/1916/2026 Gemeinsamer Antrag, betr.: Errichtung eines „2-in-1“-Regenbogen-Zebrastreifens im Bezirkszentrum Ehrenfeld – regulärer Fußgängerüberweg mit Regenbogen-Gestaltung auf der Venloer Straße</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1916/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135625#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „Kenntnis genommen“ – 3168/2026 Bebauungsplanverfahren „Oskar-Jäger-Straße südlich Low Line“ in Köln-Ehrenfeld/Braunsfeld. Ergebnis des städtebaulichen Qualifizierungsverfahrens</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#3168/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134518#vorlage</id>
+<title>Neue Vorlage AN/1366/2026: Antrag der Volt/FDP-Fraktion, betr.: Kreuzung Ehrenfeldgürtel / Hüttenstraße / Bartholomäus-Schink-Straße</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1366/2026"/>
+<summary>Gem. Antrag nach § 3 BV4 · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134518#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „ungeändert beschlossen“ – AN/1366/2026 Antrag der Volt/FDP-Fraktion, betr.: Kreuzung Ehrenfeldgürtel / Hüttenstraße / Bartholomäus-Schink-Straße</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1366/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133665#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „Sache ist erledigt“ – AN/1138/2026 Anfrage der Fraktion Die Linke, betr.: Problematik Café IMPI</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1138/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135823#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
 <title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 3316/2026 Beantwortung einer mündlichen Nachfrage zur Mitteilung 2279/2026 zum Erhalt und zur Sicherung des Kugelgasbehälters auf dem Max Becker-Areal in Köln-Ehrenfeld</title>
@@ -27,14 +69,14 @@
 <title>Neue Vorlage AN/1916/2026: Gemeinsamer Antrag, betr.: Errichtung eines „2-in-1“-Regenbogen-Zebrastreifens im Bezirkszentrum Ehrenfeld – regulärer Fußgängerüberweg mit Regenbogen-Gestaltung auf der Venloer Straße</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1916/2026"/>
-<summary>Gem. Antrag nach § 3 BV4 · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 BV4 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136025#vorlage</id>
 <title>Neue Vorlage AN/1941/2026: Anfrage der SPD-Fraktion, betr.: Sachstand zum AN/1610/2021 Die Unterführung Vogelsanger Straße/Wilhelm-Mauser Straße an die Kanalisation</title>
 <updated>2026-11-27T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1941/2026"/>
-<summary>Anfrage nach § 4 BV4 (SPD) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV4 (SPD) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135823#vorlage</id>
@@ -83,7 +125,7 @@
 <title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1366/2026 Antrag der Volt/FDP-Fraktion, betr.: Kreuzung Ehrenfeldgürtel / Hüttenstraße / Bartholomäus-Schink-Straße</title>
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1366/2026"/>
-<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134184#beratung-2026-11-16-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
@@ -132,7 +174,7 @@
 <title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1138/2026 Anfrage der Fraktion Die Linke, betr.: Problematik Café IMPI</title>
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1138/2026"/>
-<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: offen</summary>
+<summary>Antrag / Anfrage am 2026-11-16; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133556#beratung-2026-11-16-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
@@ -349,7 +391,7 @@
 <title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1366/2026 Antrag der Volt/FDP-Fraktion, betr.: Kreuzung Ehrenfeldgürtel / Hüttenstraße / Bartholomäus-Schink-Straße</title>
 <updated>2026-09-21T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1366/2026"/>
-<summary>Antrag / Anfrage am 2026-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Antrag / Anfrage am 2026-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134458#beratung-2026-09-21-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
@@ -440,7 +482,7 @@
 <title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1138/2026 Anfrage der Fraktion Die Linke, betr.: Problematik Café IMPI</title>
 <updated>2026-09-21T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1138/2026"/>
-<summary>Antrag / Anfrage am 2026-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: offen</summary>
+<summary>Antrag / Anfrage am 2026-09-21; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133556#beratung-2026-09-21-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
@@ -518,13 +560,6 @@
 <updated>2026-09-11T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2342/2026"/>
 <summary>Beschlussvorlage Bezirksvertretung · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134518#vorlage</id>
-<title>Neue Vorlage AN/1366/2026: Antrag der Volt/FDP-Fraktion, betr.: Kreuzung Ehrenfeldgürtel / Hüttenstraße / Bartholomäus-Schink-Straße</title>
-<updated>2026-09-09T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1366/2026"/>
-<summary>Gem. Antrag nach § 3 BV4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134368#vorlage</id>
@@ -672,40 +707,5 @@
 <updated>2026-06-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#1568/2025"/>
 <summary>Vorberatung (Fachausschuss) am 2026-06-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133770#vorlage</id>
-<title>Neue Vorlage AN/1190/2026: Gemeinsamer Änderungsantrag zu TOP 8.3</title>
-<updated>2026-06-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1190/2026"/>
-<summary>Gem. Änderungsantrag BV4 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133770#beratung-2026-06-29-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „ungeändert beschlossen“ – AN/1190/2026 Gemeinsamer Änderungsantrag zu TOP 8.3</title>
-<updated>2026-06-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1190/2026"/>
-<summary>Antrag / Anfrage am 2026-06-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133681#beratung-2026-06-29-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1145/2026 Anfrage der SPD-Fraktion, betr.: Entfernte Verkehrszeichen 283 "Absolutes Halteverbot" in der Herbrandstraße</title>
-<updated>2026-06-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1145/2026"/>
-<summary>Antrag / Anfrage am 2026-06-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133665#beratung-2026-06-29-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1138/2026 Anfrage der Fraktion Die Linke, betr.: Problematik Café IMPI</title>
-<updated>2026-06-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1138/2026"/>
-<summary>Antrag / Anfrage am 2026-06-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133556#beratung-2026-06-29-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
-<title>Bezirksvertretung 4 (Ehrenfeld): „vertagt“ – AN/1084/2026 Antrag der CDU-Fraktion, betr.: Schutz und Ausstattung der Rolltreppen der U-Bahnzugänge in Ehrenfeld</title>
-<updated>2026-06-29T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#AN/1084/2026"/>
-<summary>Antrag / Anfrage am 2026-06-29; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 </feed>
