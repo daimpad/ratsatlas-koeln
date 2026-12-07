@@ -37,11 +37,23 @@ Versuch.
    bestandenem Selbsttest) Status, Trefferart und ob „Dezernat, Dienststelle“ erkannt wurde. Eine Weiterleitung wird
    nicht verfolgt (Code und Form des Ziels vermerkt).
 
-Wertung von Abbrüchen: Weiterleitung, zu groß, ungültige Adresse, Ende des Zeitfensters und HTTP-Codes außer 401, 403
-und 429 sind nur ein Ergebnis der Probe. Alle übrigen (Zeitüberschreitung, Verbindungsabbruch, abgeschnittene Antwort,
-401/403/429, aufgegeben nach 5xx, Proxy, TLS) wirken wie im Dokumentschritt im gemeinsamen Zustand: `letzter_abbruch`
-(12-Stunden-Regel), bei möglicher Sperre (sessionnet.moegliche_sperre) `sperre_verdacht`, ein Retry-After als
-`nicht_vor`.
+Wertung von Abbrüchen (Entscheidung 07.12.2026 (1), Antwort A): Jeder Abbruch ist nur ein Ergebnis der Probe und
+zählt nicht für die Sperre des Abrufs. Er steht nur im eigenen Eintrag `ris_probe` (`robots` bzw. `datei` mit `http`
+und Art als `ergebnis`), dazu `zaehlt_fuer_sperre: false`; der gemeinsame Zustand bleibt unberührt (kein
+`letzter_abbruch`, kein `sperre_verdacht`, kein `nicht_vor`). Zeitüberschreitung, Verbindungsabbruch, abgeschnittene
+Antwort, 401/403/429, aufgegeben nach 5xx, Proxy und TLS erscheinen zusätzlich als Warnung im Log („nur Ergebnis der
+Probe, zählt nicht für die Sperre des Abrufs“); Weiterleitung, zu groß, ungültige Adresse, Ende des Zeitfensters und
+andere HTTP-Codes nur in der Logzeile. Anlass: In der Nacht zum 5.12.2026 zählte ein Abbruch der Probe (Art `sperre`
+auf robots.txt) nach der früheren Regel als Nacht mit möglicher Sperre des OParl-Abrufs.
+
+Einmalige Berichtigung (sperre_berichtigen, Entscheidung 07.12.2026 (1)): Der OParl-Abruf (sessionnet.fetch_all) ruft
+sie nach dem Prüfen des Zustands und vor seiner Pausenregel auf, ohne Anfrage. Steht in `ris_probe` ein Abbruch, den
+die frühere Regel als Nacht mit möglicher Sperre zählte (Art nach sessionnet.moegliche_sperre, nicht in NUR_ERGEBNIS;
+nur Einträge ohne `zaehlt_fuer_sperre`), und noch kein Merker `sperre_berichtigt`, sinkt `sperre_verdacht.naechte` um
+1 (nicht unter 0; bei 0 entfällt `sperre_verdacht`; `zuletzt`, `art`, `code` und `meldung` bleiben). War die Zählung
+seit der Probe schon durch einen vollständigen Abruf zurückgesetzt (`abruf_ok` in STAND.json nach `ris_probe.zeit`),
+bleibt sie unverändert. In jedem Fall wird `ris_probe.sperre_berichtigt` mit dem Zeitpunkt gesetzt: Die Berichtigung
+wirkt genau einmal.
 
 Ergebnis: im Zustand unter `ris_probe` (Zeit, Anfragen, Selbsttest, Formen der Adressen nach dokumente.adressform –
 Ziffernfolgen als „N“, aus der Query nur die Namen –, Ergebnis von robots.txt und der Datei) und als eine Zeile im Log
@@ -49,6 +61,7 @@ ohne Nummern der Datei. Der Dokumentschritt bleibt unverändert (keine Adresse w
 """
 import os
 import re
+import types
 import urllib.parse
 import urllib.robotparser
 
@@ -65,7 +78,8 @@ RESTZEIT = 600                   # Sekunden, die das Zeitfenster vor der ersten 
 RE_DATEINAME = re.compile(r"([0-9]{1,12})\.pdf", re.I)
 # Medientyp aus Content-Type (ohne Parameter)
 RE_MEDIENTYP = re.compile(r"[a-z0-9!#$&^_.+-]{1,64}/[a-z0-9!#$&^_.+-]{1,64}")
-# Abbrüche, die nur ein Ergebnis der Probe sind (kein letzter_abbruch, keine Nacht mit möglicher Sperre)
+# Abbrüche ohne Warnung im Log (auch die übrigen zählen seit 07.12.2026 (1) nicht mehr für die Sperre des Abrufs; die
+# frühere Regel vermerkte nur diese nicht im gemeinsamen Zustand, sperre_berichtigen)
 NUR_ERGEBNIS = ("weiterleitung", "zu_gross", "adresse", "zeitfenster")
 
 
@@ -142,31 +156,60 @@ def _code(a):
 
 
 def _abbruch_vermerken(a, anfrage):
-    """Abbruch im gemeinsamen Zustand wie im Dokumentschritt (`letzter_abbruch`, bei möglicher Sperre
-    `sperre_verdacht`, `nicht_vor` aus einem Retry-After), außer für Abbrüche, die nur ein Ergebnis der Probe sind
-    (NUR_ERGEBNIS, HTTP-Codes außer sessionnet.SPERRE_HTTP). Meldung ohne Adresse (keine Nummern). Liefert, ob vermerkt
-    wurde."""
+    """Abbruch der Probe melden (Entscheidung 07.12.2026 (1), Antwort A): nur ein Ergebnis der Probe, zählt nicht für
+    die Sperre des Abrufs. Der gemeinsame Zustand bleibt unberührt (kein `letzter_abbruch`, kein `sperre_verdacht`,
+    kein `nicht_vor`); das Ergebnis mit Art und Code steht im Eintrag `ris_probe` (_abbruch_ergebnis). Abbrüche außer
+    NUR_ERGEBNIS und HTTP-Codes außer sessionnet.SPERRE_HTTP erscheinen als Warnung im Log, Meldung ohne Adresse (keine
+    Nummern). Liefert, ob gewarnt wurde."""
     if a.art in NUR_ERGEBNIS or a.art == "http" and _code(a) not in sessionnet.SPERRE_HTTP:
         return False
-    jetzt = abruf.uhr()
-    zeit = jetzt.isoformat(timespec="seconds")
     code = _code(a)
     meldung = f"RIS-Probe: Abbruch {a.art} bei Anfrage {anfrage}" + (f" (HTTP {code})" if code else "")
-    neu = {"letzter_abbruch": {"zuletzt": zeit, "art": a.art, "code": code, "meldung": meldung}}
-    z = sessionnet._zustand()
-    if sessionnet.moegliche_sperre(a):
-        bisher = z.get("sperre_verdacht") if isinstance(z.get("sperre_verdacht"), dict) else {}
-        naechte = bisher.get("naechte", 0) if isinstance(bisher.get("naechte"), int) else 0
-        neu["sperre_verdacht"] = {"naechte": naechte + 1, "zuletzt": zeit, "art": a.art, "code": code,
-                                  "meldung": meldung}
-    if a.nicht_vor is not None:
-        alt = sessionnet._zeit(z.get("nicht_vor"))
-        if alt is None or a.nicht_vor > alt:
-            neu["nicht_vor"] = a.nicht_vor.isoformat(timespec="seconds")
-    sessionnet._zustand_aendern(**neu)
-    sessionnet._warnung(f"{meldung}; in derselben Nacht keine weitere Anfrage"
-                        + (" (Nacht mit möglicher Sperre)" if "sperre_verdacht" in neu else ""))
+    sessionnet._warnung(f"{meldung}; nur Ergebnis der Probe, zählt nicht für die Sperre des Abrufs; keine weitere "
+                        "Anfrage der Probe")
     return True
+
+
+def _zaehlte_frueher(teil):
+    """Zählte die frühere Regel (bis 07.12.2026) diesen Teil des Eintrags (`robots` oder `datei`) als Nacht mit
+    möglicher Sperre? Art (`ergebnis`) nach sessionnet.moegliche_sperre und nicht in NUR_ERGEBNIS."""
+    if not isinstance(teil, dict):
+        return False
+    art, code = teil.get("ergebnis"), teil.get("http")
+    if not isinstance(art, str) or art in NUR_ERGEBNIS:
+        return False
+    return sessionnet.moegliche_sperre(types.SimpleNamespace(art=art, code=code))
+
+
+def sperre_berichtigen(z=None):
+    """Einmalige Berichtigung der Sperrzählung (Entscheidung 07.12.2026 (1), siehe Moduldoku): ohne Anfrage, vor der
+    Pausenregel des Abrufs. `z`: der geprüfte Zustand (sessionnet._zustand_pruefen), sonst wird er gelesen. Liefert
+    den Zustand nach der Berichtigung (unverändert, wenn sie nicht wirkt)."""
+    if z is None:
+        z = sessionnet._zustand()
+    probe = z.get(SCHLUESSEL)
+    if not isinstance(probe, dict) or "sperre_berichtigt" in probe or "zaehlt_fuer_sperre" in probe:
+        return z
+    if not any(_zaehlte_frueher(probe.get(teil)) for teil in ("robots", "datei")):
+        return z
+    probe_zeit = sessionnet._zeit(probe.get("zeit"))
+    datum = probe_zeit.date().isoformat() if probe_zeit else "unbekannt"
+    verdacht = z.get("sperre_verdacht")
+    naechte = verdacht.get("naechte") if isinstance(verdacht, dict) else None
+    ok = sessionnet._zeit(sessionnet._stand().get("abruf_ok"))
+    zurueckgesetzt = probe_zeit is None or ok is not None and ok > probe_zeit
+    neu = {SCHLUESSEL: {**probe, "sperre_berichtigt": abruf.uhr().isoformat(timespec="seconds")}}
+    if not zurueckgesetzt and isinstance(naechte, int) and not isinstance(naechte, bool) and naechte > 0:
+        neu["sperre_verdacht"] = {**verdacht, "naechte": naechte - 1} if naechte > 1 else None
+        text = (f"Sperrzählung berichtigt: Vermerk der RIS-Probe vom {datum} zurückgenommen, jetzt {naechte - 1} von "
+                f"{sessionnet.SPERRE_NAECHTE}")
+    else:
+        text = (f"Sperrzählung: Vermerk der RIS-Probe vom {datum} nicht mehr enthalten (Zählung seither zurückgesetzt "
+                f"oder unlesbar), unverändert {naechte if isinstance(naechte, int) else 0} von "
+                f"{sessionnet.SPERRE_NAECHTE}")
+    sessionnet._zustand_aendern(**neu)
+    print(text)
+    return sessionnet._zustand()
 
 
 def _abbruch_ergebnis(a):
@@ -225,7 +268,7 @@ def _probe(eintrag, n):
     probe = {"zeit": abruf.uhr().isoformat(timespec="seconds"), "ergebnis": "gesendet", "anfragen": 0,
              "selbsttest": selbst, "form_robots": dokumente.adressform(robots_url),
              "form_datei": dokumente.adressform(ziel), "form_downloadUrl": dokumente.adressform(eintrag["downloadUrl"]),
-             "robots": None, "datei": None}
+             "robots": None, "datei": None, "zaehlt_fuer_sperre": False}   # 07.12.2026 (1), sperre_berichtigen
     sessionnet._zustand_setzen(SCHLUESSEL, probe)
 
     def fertig(ergebnis):

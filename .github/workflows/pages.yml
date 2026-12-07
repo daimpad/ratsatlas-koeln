@@ -77,7 +77,9 @@
 # werden HTTP-Code, Medientyp, PDF ja/nein und ob der Kopf erkannt wurde). Nur mit RATSATLAS_RIS_PROBE = „ja“
 # (zusätzlich zu RATSATLAS_STADT_INFORMIERT), dieselbe Abrufpolitik (20 s Abstand, Zeitfenster, ohne Wiederholung);
 # danach eine dritte Sicherung (eigener Schlüssel). Die Variable nach der Nacht wieder löschen (ein zweiter Lauf fragt
-# ohnehin nicht an).
+# ohnehin nicht an). Ein Abbruch der Probe ist nur ihr Ergebnis und zählt nicht für die Sperre des Abrufs (Entscheidung
+# 07.12.2026 (1)); den in der Nacht zum 5.12.2026 noch gezählten Vermerk nimmt der Abrufschritt einmal zurück, vor
+# seiner Pausenregel und ohne Anfrage (risprobe.sperre_berichtigen).
 # Fehlt nach dem Wiederherstellen der Zustand des Abrufs (data/raw/zustand_abruf.json), hält ein Wächter den
 # freigegebenen Lauf vor dem Abruf an (rot: kein Abruf, keine Dokumente, keine Veröffentlichung, keine Sicherung);
 # überstimmen nur mit RATSATLAS_VOLLABRUF=ja (neuer Vollabruf ab Seite 1, gesetzt lassen, bis eine Abrufnacht gelaufen
@@ -251,7 +253,8 @@ jobs:
       # ersten Anfrage vermerkt); nur mit RATSATLAS_RIS_PROBE=ja (zusätzlich zu RATSATLAS_STADT_INFORMIERT), sonst
       # keine Anfrage und nichts geschrieben. Wie der Dokumentschritt ohne eigenes `if` (läuft nicht nach einem roten
       # Abrufschritt oder Wächter), hält die Veröffentlichung nicht an und hat ein eigenes Zeitlimit (zweimal 20 s
-      # Abstand, Fristen 60 und 120 s, Prüfprozess und Selbsttest je höchstens 60 s)
+      # Abstand, Fristen 60 und 120 s, Prüfprozess und Selbsttest je höchstens 60 s). Ein Abbruch steht nur im Eintrag
+      # ris_probe und zählt nicht für die Sperre des Abrufs (Entscheidung 07.12.2026 (1))
       - name: Einmalige Probe der Weboberfläche des Ratsinformationssystems (höchstens 2 Anfragen, gesperrt bis zur Freigabe)
         id: risprobe
         continue-on-error: true
@@ -264,9 +267,9 @@ jobs:
           RATSATLAS_ABSTAND: "20"
         run: python -m pipeline risprobe
 
-      # Dritte Sicherung nur mit Freigabe der Probe: Eintrag ris_probe im Zustand (damit „einmalig“ über Nächte hält)
-      # und gegebenenfalls ein Abbruch; auch nach einem Fehler oder dem Zeitlimit des Schritts. Eigener Schlüssel, der
-      # nächste Lauf nimmt den jüngsten (raw-)
+      # Dritte Sicherung nur mit Freigabe der Probe: Eintrag ris_probe im Zustand (damit „einmalig“ über Nächte hält,
+      # mit dem Ergebnis auch eines Abbruchs); auch nach einem Fehler oder dem Zeitlimit des Schritts. Eigener
+      # Schlüssel, der nächste Lauf nimmt den jüngsten (raw-)
       - name: Abrufzustand nach der Probe der Weboberfläche sichern
         if: always() && steps.risprobe.outcome != 'skipped' && vars.RATSATLAS_STADT_INFORMIERT == 'ja' && vars.RATSATLAS_RIS_PROBE == 'ja'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
