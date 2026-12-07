@@ -160,7 +160,9 @@ wenn die Pause nicht mehr ins Zeitfenster passt oder Retry-After zu lang oder un
 vorsichtshalber eine Weiterleitung (etwa auf die Sperrseite einer Firewall) und gültiges JSON in unerwarteter Form
 (Art `unlesbar`: kein Objekt, Body ohne Listen, Seite ohne Liste `data` oder mit einem nicht leeren `links`, das kein
 Objekt ist). Nach drei solchen Nächten ohne vollständigen Lauf dazwischen pausiert der Abruf sieben Tage; ein
-vollständiger Lauf setzt den Zähler zurück. Nicht: Ablehnung durch den Proxy der Ausführungsumgebung (`proxy`),
+vollständiger Lauf setzt den Zähler zurück. Abbrüche der einmaligen RIS-Probe (pipeline/risprobe.py) zählen nicht
+(Entscheidung 07.12.2026 (1)); einen nach der früheren Regel gezählten nimmt risprobe.sperre_berichtigen einmal zurück,
+aufgerufen vor der Pausenregel (fetch_all). Nicht: Ablehnung durch den Proxy der Ausführungsumgebung (`proxy`),
 ungültige Adressen (`adresse`) und eine gescheiterte Zertifikatsprüfung (`tls`, vermutlich eine Einstellung der
 Ausführungsumgebung; ein Zertifikat der Gegenseite oder eine Sperrseite ist nicht ausgeschlossen), denn diese Anfragen
 haben die Stadt nicht als HTTP-Anfrage erreicht, sowie ein Vollabruf deutlich kleiner als der vorhandene Stand (Art
@@ -1473,6 +1475,14 @@ def fetch_all():
         except ZustandUnlesbar as e:   # keine Anfrage; laut, bis jemand die Datei prüft (jeder Lauf bricht so ab)
             _stand_setzen(abruf_fehler={"zeit": _now(), "meldung": str(e)[:300]})
             raise
+        # Einmalige Berichtigung vor der Pausenregel (Entscheidung 07.12.2026 (1)): Ein Abbruch der RIS-Probe zählte
+        # nach der früheren Regel als Nacht mit möglicher Sperre; ohne Anfrage, wirkt genau einmal. Scheitert sie,
+        # gilt der Zustand unverändert (vorsichtig: höchstens eine Nacht zu viel gezählt), mit Warnung
+        try:
+            from . import risprobe   # hier, weil risprobe dieses Modul importiert
+            zustand = risprobe.sperre_berichtigen(zustand)
+        except Exception as e:
+            _warnung(f"Berichtigung der Sperrzählung nicht ausgeführt ({type(e).__name__}: {e})"[:300])
         grund = _pause_grund(zustand, lokal)
         pause = bool(grund)
     if grund:

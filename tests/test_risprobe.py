@@ -145,31 +145,31 @@ def test_robots_fehlt_zwei_anfragen(oparl, monkeypatch):
     assert "letzter_abbruch" not in _zustand()
 
 
-@pytest.mark.parametrize("antwort, http, ergebnis, abbruch, sperrnacht", [
-    ((403, {}, b""), 403, "http", True, True),
-    ((500, {}, b""), 500, "aufgegeben", True, True),          # genau ein Versuch, keine Wiederholung
-    ((410, {}, b""), 410, "http", False, False),
-    ((204, {}, b""), 204, "anderer_status", False, False),
-    ((301, {"Location": "/start/9001"}, b""), 301, "weiterleitung", False, False),
+@pytest.mark.parametrize("antwort, http, ergebnis, abbruch", [
+    ((403, {}, b""), 403, "http", True),
+    ((500, {}, b""), 500, "aufgegeben", True),          # genau ein Versuch, keine Wiederholung
+    ((410, {}, b""), 410, "http", False),
+    ((204, {}, b""), 204, "anderer_status", False),
+    ((301, {"Location": "/start/9001"}, b""), 301, "weiterleitung", False),
 ])
 def test_robots_anders_als_200_oder_404_keine_zweite_anfrage(oparl, monkeypatch, capsys, antwort, http, ergebnis,
-                                                            abbruch, sperrnacht):
+                                                            abbruch):
     """Jede andere Antwort auf robots.txt (Code, Weiterleitung, Fehler des Servers): keine zweite Anfrage und keine
-    Wiederholung. 401/403/429 und „aufgegeben“ nach 5xx wirken wie im Dokumentschritt (letzter_abbruch, Nacht mit
-    möglicher Sperre); ein anderer Code und eine Weiterleitung sind nur ein Ergebnis."""
+    Wiederholung. Seit 07.12.2026 (1) ist jeder Abbruch nur ein Ergebnis der Probe: kein letzter_abbruch, keine Nacht
+    mit möglicher Sperre im gemeinsamen Zustand; 401/403/429 und „aufgegeben“ nach 5xx zusätzlich als Warnung."""
     _vorbereiten(oparl, monkeypatch, robots=antwort)
     risprobe.schritt()
     assert _anfragen(oparl) == [("/robots.txt", {})]
     z = _zustand()
     p = z["ris_probe"]
     assert (p["robots"]["http"], p["robots"]["ergebnis"], p["datei"], p["anfragen"]) == (http, ergebnis, None, 1)
-    assert ("letzter_abbruch" in z) == abbruch and ("sperre_verdacht" in z) == sperrnacht
-    if abbruch:
-        assert z["letzter_abbruch"]["meldung"].startswith("RIS-Probe: Abbruch") and _ohne_nummern(json.dumps(z))
+    assert set(z) == {"ris_probe"} and p["zaehlt_fuer_sperre"] is False
     if ergebnis == "weiterleitung":
         assert p["robots"]["form_ziel"] == "http://N.N.N.N:N/start/N"
     aus = capsys.readouterr()
     assert _ohne_nummern(aus.out + aus.err)
+    warnung = "nur Ergebnis der Probe, zählt nicht für die Sperre des Abrufs"
+    assert (f"RIS-Probe: Abbruch {ergebnis} bei Anfrage 1" in aus.err and warnung in aus.err) == abbruch
 
 
 def test_zweiter_lauf_keine_anfrage(oparl, monkeypatch, capsys):
@@ -241,8 +241,8 @@ def test_weiterleitung_wird_nicht_verfolgt(oparl, monkeypatch, capsys):
     ((403, {}, b""), 403, "http", "", None, True),
 ])
 def test_ergebnis_der_datei(oparl, monkeypatch, capsys, antwort, http, ergebnis, typ, pdf, abbruch):
-    """HTML statt PDF: vermerkt als „PDF nein“, Kopf nicht geprüft; ohne Content-Type „(fehlt)“; 404 nur ein Ergebnis;
-    403 wirkt wie im Dokumentschritt (letzter_abbruch, Nacht mit möglicher Sperre)."""
+    """HTML statt PDF: vermerkt als „PDF nein“, Kopf nicht geprüft; ohne Content-Type „(fehlt)“; 404 und 403 nur ein
+    Ergebnis der Probe (Entscheidung 07.12.2026 (1)), 403 zusätzlich als Warnung."""
     _vorbereiten(oparl, monkeypatch, datei=antwort)
     risprobe.schritt()
     assert _anfragen(oparl) == [("/robots.txt", {}), GETFILE]
@@ -250,9 +250,10 @@ def test_ergebnis_der_datei(oparl, monkeypatch, capsys, antwort, http, ergebnis,
     d = z["ris_probe"]["datei"]
     assert (d["http"], d["ergebnis"], d["content_type"], d["pdf"]) == (http, ergebnis, typ, pdf)
     assert d["kopf_erkannt"] is (True if pdf else None)
-    assert ("letzter_abbruch" in z) == abbruch and ("sperre_verdacht" in z) == abbruch
+    assert set(z) == {"ris_probe"}
     aus = capsys.readouterr()
     assert _ohne_nummern(aus.out + aus.err)
+    assert ("zählt nicht für die Sperre des Abrufs" in aus.err) == abbruch
 
 
 def test_datei_zu_gross_nur_ergebnis(oparl, monkeypatch):
@@ -335,3 +336,150 @@ def test_kandidat_erste_datei_mit_http_404_nach_zeit():
     e, n = risprobe.kandidat(eintraege)
     assert n == "9001" and e["file"].endswith("/files/3")
     assert risprobe.kandidat({}) is None
+
+
+# --- Entscheidung 07.12.2026 (1), Antwort A: Abbrüche der Probe zählen nicht für die Sperre des Abrufs; einmalige
+# Berichtigung des nach der früheren Regel gezählten Vermerks (risprobe.sperre_berichtigen). Alle Zustände erfunden.
+
+def _alter_vermerk(naechte, probe_zeit, verdacht_zeit, teil="robots", art="sperre", code=None, **probe):
+    """Zustand wie nach der früheren Regel: Eintrag ris_probe ohne `zaehlt_fuer_sperre` mit einem Abbruch (Art, Code)
+    und, wenn `naechte`, `sperre_verdacht` mit einem späteren echten Vermerk des Abrufs."""
+    eintrag = {"zeit": probe_zeit.isoformat(timespec="seconds"), "ergebnis": "ohne_zweite_anfrage", "anfragen": 1,
+               "selbsttest": True, "robots": None, "datei": None, **probe}
+    eintrag[teil] = {"http": code, "ergebnis": art}
+    werte = {"ris_probe": eintrag}
+    if naechte:
+        werte["sperre_verdacht"] = {"naechte": naechte, "zuletzt": verdacht_zeit.isoformat(timespec="seconds"),
+                                    "art": "http", "code": 401, "meldung": "[Testdaten] HTTP 401"}
+    sessionnet._zustand_aendern(**werte)
+
+
+@pytest.mark.parametrize("antwort", [
+    (401, {}, b""),
+    (403, {}, b""),
+    (429, {"Retry-After": "86400"}, b""),
+    (503, {}, b""),
+])
+def test_probe_abbruch_erhoeht_die_sperrzaehlung_nicht(oparl, monkeypatch, capsys, antwort):
+    """Ein Abbruch der Probe mit möglicher Sperre (401/403, 429 mit Retry-After, aufgegeben nach 5xx) lässt den
+    gemeinsamen Zustand unberührt: `sperre_verdacht` bleibt bei 1, kein `letzter_abbruch`, kein `nicht_vor`. Das
+    Ergebnis steht nur in ris_probe (Art und Code) und als Warnung im Log."""
+    _vorbereiten(oparl, monkeypatch, robots=antwort)
+    verdacht = {"naechte": 1, "zuletzt": (NACHT - timedelta(days=1)).isoformat(), "art": "http", "code": 401,
+                "meldung": "[Testdaten]"}
+    sessionnet._zustand_setzen("sperre_verdacht", verdacht)
+    risprobe.schritt()
+    z = _zustand()
+    assert set(z) == {"sperre_verdacht", "ris_probe"} and z["sperre_verdacht"] == verdacht
+    p = z["ris_probe"]
+    assert p["robots"]["http"] == antwort[0] and p["robots"]["ergebnis"] in ("http", "aufgegeben")
+    assert p["zaehlt_fuer_sperre"] is False and "sperre_berichtigt" not in p
+    assert "nur Ergebnis der Probe, zählt nicht für die Sperre des Abrufs" in capsys.readouterr().err
+    # die eigene Probe der neuen Regel wird nie „berichtigt“
+    assert risprobe.sperre_berichtigen() == z and _zustand() == z
+
+
+def test_berichtigung_genau_einmal(oparl, capsys):
+    """2 → 1 mit Merker und Logzeile nur mit Zahlen; `zuletzt`, `art`, `code` und `meldung` des echten Vermerks
+    bleiben. Ein zweiter Aufruf ändert nichts (bleibt 1)."""
+    _alter_vermerk(2, NACHT, NACHT + timedelta(days=2))
+    vorher = _zustand()["sperre_verdacht"]
+    z = risprobe.sperre_berichtigen()
+    assert z == _zustand() and z["sperre_verdacht"] == {**vorher, "naechte": 1}
+    merker = z["ris_probe"]["sperre_berichtigt"]
+    assert sessionnet._zeit(merker) is not None
+    assert capsys.readouterr().out.strip() == ("Sperrzählung berichtigt: Vermerk der RIS-Probe vom 2026-12-04 "
+                                               "zurückgenommen, jetzt 1 von 3")
+    roh = config.ZUSTAND.read_bytes()
+    assert risprobe.sperre_berichtigen() == z
+    assert config.ZUSTAND.read_bytes() == roh and capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("teil, art, code", [("robots", "sperre", None), ("robots", "http", 403),
+                                             ("datei", "http", 401), ("datei", "aufgegeben", 503)])
+def test_berichtigung_eins_auf_null_entfernt_den_schluessel(oparl, capsys, teil, art, code):
+    """1 → 0: `sperre_verdacht` entfällt; der Merker steht in ris_probe. Gilt für robots.txt und getfile.asp."""
+    _alter_vermerk(1, NACHT, NACHT, teil=teil, art=art, code=code)
+    z = risprobe.sperre_berichtigen()
+    assert "sperre_verdacht" not in z and "sperre_verdacht" not in _zustand()
+    assert "sperre_berichtigt" in z["ris_probe"]
+    assert capsys.readouterr().out.strip().endswith("zurückgenommen, jetzt 0 von 3")
+
+
+@pytest.mark.parametrize("teil, art, code, extra", [
+    ("robots", "fehlt", 404, {}),                       # robots.txt fehlt: kein Abbruch
+    ("robots", "erlaubt", 200, {}),
+    ("robots", "gesperrt", 200, {}),
+    ("robots", "weiterleitung", 301, {}),               # nach der früheren Regel nur ein Ergebnis
+    ("robots", "http", 410, {}),
+    ("datei", "http", 404, {}),
+    ("datei", "zu_gross", 200, {}),
+    ("datei", "ok", 200, {}),
+    ("robots", "sperre", None, {"zaehlt_fuer_sperre": False}),             # Probe nach der neuen Regel
+    ("robots", "sperre", None, {"sperre_berichtigt": "2026-12-07T22:10:00+00:00"}),   # schon berichtigt
+])
+def test_ohne_gezaehlten_abbruch_der_probe_keine_aenderung(oparl, capsys, teil, art, code, extra):
+    """Ohne einen nach der früheren Regel gezählten Abbruch in ris_probe (oder schon berichtigt): nichts geschrieben."""
+    _alter_vermerk(2, NACHT, NACHT + timedelta(days=2), teil=teil, art=art, code=code, **extra)
+    roh = config.ZUSTAND.read_bytes()
+    z = risprobe.sperre_berichtigen()
+    assert config.ZUSTAND.read_bytes() == roh and z["sperre_verdacht"]["naechte"] == 2
+    assert capsys.readouterr().out == ""
+
+
+def test_ohne_ris_probe_keine_aenderung(oparl, capsys):
+    """Testdaten und frische Installation: ohne Eintrag ris_probe keine Änderung, auch ohne Zustandsdatei."""
+    assert risprobe.sperre_berichtigen() == {} and not config.ZUSTAND.exists()
+    sessionnet._zustand_setzen("sperre_verdacht", {"naechte": 2, "zuletzt": NACHT.isoformat(), "art": "sperre",
+                                                   "code": None, "meldung": "[Testdaten]"})
+    roh = config.ZUSTAND.read_bytes()
+    risprobe.sperre_berichtigen()
+    assert config.ZUSTAND.read_bytes() == roh and capsys.readouterr().out == ""
+
+
+def test_berichtigung_nach_zurueckgesetzter_zaehlung_nur_merker(oparl, capsys):
+    """Setzte ein vollständiger Abruf nach der Probe die Zählung zurück (`abruf_ok` in STAND.json nach ris_probe.zeit),
+    enthält sie den Vermerk der Probe nicht mehr: Zahl unverändert, nur der Merker (wirkt dann nie mehr)."""
+    _alter_vermerk(2, NACHT, NACHT + timedelta(days=3))
+    sessionnet._stand_setzen(abruf_ok=(NACHT + timedelta(days=1)).isoformat(timespec="seconds"))
+    z = risprobe.sperre_berichtigen()
+    assert z["sperre_verdacht"]["naechte"] == 2 and "sperre_berichtigt" in z["ris_probe"]
+    assert "unverändert 2 von 3" in capsys.readouterr().out
+    roh = config.ZUSTAND.read_bytes()
+    risprobe.sperre_berichtigen()
+    assert config.ZUSTAND.read_bytes() == roh
+
+
+def test_berichtigung_vor_der_pausenpruefung_des_abrufs(oparl, monkeypatch, capsys):
+    """Szenario der Nächte zum 5. und 7.12.2026: Zustand mit 2 Nächten, eine davon der Vermerk der Probe; in dieser
+    Nacht endet der Abruf erneut mit HTTP 401. Danach 2 von 3 (nicht 3) und keine Pause; die Berichtigung sendet keine
+    Anfrage."""
+    jetzt = datetime.now(timezone.utc)
+    _alter_vermerk(2, jetzt - timedelta(days=3), jetzt - timedelta(hours=20))
+
+    def abgelehnt(url, pausen=None):
+        raise abruf.Abbruch(f"HTTP 401: {url}", "http", code=401)
+    monkeypatch.setattr(abruf, "get_json", abgelehnt)
+    sessionnet.fetch_all()
+    z = _zustand()
+    assert z["sperre_verdacht"]["naechte"] == 2 and z["sperre_verdacht"]["code"] == 401
+    assert "sperre_berichtigt" in z["ris_probe"]
+    assert sessionnet._pause_grund(z, True) is None
+    aus = capsys.readouterr()
+    assert "Sperrzählung berichtigt: Vermerk der RIS-Probe vom" in aus.out and "jetzt 1 von 3" in aus.out
+    assert "Nacht mit möglicher Sperre (2. ohne vollständigen Lauf" in aus.err
+    assert oparl.anfragen == []
+
+
+def test_berichtigung_hebt_die_pause_vor_dem_abruf_auf(oparl):
+    """Drei Nächte, eine davon der Vermerk der Probe: ohne Berichtigung pausierte der Abruf sieben Tage; mit ihr läuft er
+    (lokaler Testserver), und der vollständige Lauf setzt die Zählung zurück."""
+    jetzt = datetime.now(timezone.utc)
+    _alter_vermerk(3, jetzt - timedelta(days=3), jetzt - timedelta(hours=20))
+    assert sessionnet._pause_grund(_zustand(), True)   # ohne Berichtigung: pausiert
+    sessionnet.fetch_all()
+    assert oparl.anfragen
+    stand = json.loads(config.STAND.read_text())
+    assert "abruf_uebersprungen" not in stand and "abruf_ok" in stand
+    z = _zustand()
+    assert "sperre_verdacht" not in z and "sperre_berichtigt" in z["ris_probe"]
