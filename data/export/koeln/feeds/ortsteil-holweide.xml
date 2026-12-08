@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-holweide</id>
 <title>Ratsatlas Köln – Holweide</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Holweide</subtitle>
-<updated>2026-11-30T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-holweide.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135935#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „geändert beschlossen“ – AN/1902/2026 Sicherer Radverkehr entlang der Bergisch Gladbacher Straße zwischen Kreuzung Buschfeldstraße und ARAL-Tankstelle</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1902/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135930#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „ungeändert beschlossen“ – AN/1899/2026 Überprüfung und Umsetzung sachgerechter Abstellmöglichkeiten für Fahrräder an der Colonia Allee in Holweide</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1899/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136053#vorlage</id>
 <title>Neue Vorlage AN/1956/2026: Holweide – Stadtplanungsfehler am Bahnübergang Kaspar-Düppes-Straße, Teil 2</title>
@@ -20,14 +34,14 @@
 <title>Neue Vorlage AN/1902/2026: Sicherer Radverkehr entlang der Bergisch Gladbacher Straße zwischen Kreuzung Buschfeldstraße und ARAL-Tankstelle</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1902/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135930#vorlage</id>
 <title>Neue Vorlage AN/1899/2026: Überprüfung und Umsetzung sachgerechter Abstellmöglichkeiten für Fahrräder an der Colonia Allee in Holweide</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1899/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135359#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
@@ -693,19 +707,5 @@
 <updated>2024-06-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#1601/2024"/>
 <summary>Kenntnisnahme (Mitteilung) am 2024-06-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/120056#beratung-2024-06-03-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „ungeändert beschlossen“ – AN/0235/2024 Kein Kreisverkehr an der Piccoloministraße / Honschaftsstraße</title>
-<updated>2024-06-03T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/0235/2024"/>
-<summary>Entscheidung am 2024-06-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/121614#vorlage</id>
-<title>Neue Vorlage AN/0773/2024: Umgehende Umsetzung des einstimmig gefassten Beschlusses der Bezirksvertretung Mülheim aus Oktober 2023 (AN/1840/2023) zur Barrierefreiheit auf dem Piccoplatz in Holweide</title>
-<updated>2024-05-21T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/0773/2024"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: entschieden</summary>
 </entry>
 </feed>
