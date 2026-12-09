@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-deutz</id>
 <title>Ratsatlas Köln – Deutz</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Deutz</subtitle>
-<updated>2026-12-07T00:00:00Z</updated>
+<updated>2026-12-09T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-deutz.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136276#vorlage</id>
+<title>Neue Vorlage AN/2041/2026: Ergänzungsantrag zu TOP 10.7: Bedarfsfeststellungsbeschluss für die Beauftragung externer Gutachterleistungen für die Gesamtinstandsetzung der Severinsbrücke (1960/2026)</title>
+<updated>2026-12-09T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#AN/2041/2026"/>
+<summary>Gem. Änderungsantrag (Rat) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#beratung-2026-12-07-Finanzausschuss</id>
 <title>Finanzausschuss: „ohne Votum behandelt“ – 1430/2026 Einrichtungs- und Mittelfreigabebeschluss des Neubaus mit einer Dreifachsporthalle und entsprechende Freigabe von investiven Auszahlungsermächtigungen für die Städtische Realschule Köln-Deutz, Im Hasental 41, 50679 Köln</title>
@@ -34,7 +41,7 @@
 <title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – AN/1879/2026 Baubeschluss und verbindlicher Zeitplan für die Generalsanierung der Bezirkssportanlage Reitweg, Antrag CDU</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#AN/1879/2026"/>
-<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
@@ -146,7 +153,7 @@
 <title>Neue Vorlage AN/1879/2026: Baubeschluss und verbindlicher Zeitplan für die Generalsanierung der Bezirkssportanlage Reitweg, Antrag CDU</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#AN/1879/2026"/>
-<summary>Antrag nach § 3 BV1 (CDU) · Stand: beraten, ohne Entscheidung</summary>
+<summary>Antrag nach § 3 BV1 (CDU) · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -700,12 +707,5 @@
 <updated>2026-06-15T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#AN/0990/2026"/>
 <summary>Gem. Antrag nach § 3 BV1 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132578#vorlage</id>
-<title>Neue Vorlage 1260/2026: Das Kölner Energiemobil als Informations- und Beratungsangebot</title>
-<updated>2026-06-15T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#1260/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
 </entry>
 </feed>

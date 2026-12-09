@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-altstadt-sued</id>
 <title>Ratsatlas Köln – Altstadt/Süd</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Altstadt/Süd</subtitle>
-<updated>2026-12-08T00:00:00Z</updated>
+<updated>2026-12-09T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-altstadt-sued.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136276#vorlage</id>
+<title>Neue Vorlage AN/2041/2026: Ergänzungsantrag zu TOP 10.7: Bedarfsfeststellungsbeschluss für die Beauftragung externer Gutachterleistungen für die Gesamtinstandsetzung der Severinsbrücke (1960/2026)</title>
+<updated>2026-12-09T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/2041/2026"/>
+<summary>Gem. Änderungsantrag (Rat) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135246#vorlage</id>
 <title>Neue Vorlage 2932/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke vom 14.10.2026 (AN/1623/2026) betreffend Verkehrliche Neuordnung rund um den Neumarkt</title>
@@ -42,6 +49,13 @@
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1982/2026"/>
 <summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136061#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – AN/1962/2026 Zukunft des Standorts Hohe Straße, Anfrage Die Linke</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1962/2026"/>
+<summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135871#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
@@ -104,7 +118,7 @@
 <title>Neue Vorlage AN/1962/2026: Zukunft des Standorts Hohe Straße, Anfrage Die Linke</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1962/2026"/>
-<summary>Anfrage nach § 4 BV1 (Die Linke) · Stand: offen</summary>
+<summary>Anfrage nach § 4 BV1 (Die Linke) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136007#vorlage</id>
@@ -693,19 +707,5 @@
 <updated>2026-06-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/0082/2026"/>
 <summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130659#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – 0092/2026 Änderung der Katholischen Hauptschule Großer Griechenmarkt 76, 50676 Köln, Schulnummer 140909 von 3 auf 2 Züge ab dem Schuljahr 2027/28</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#0092/2026"/>
-<summary>Anhörung (BV) am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133598#vorlage</id>
-<title>Neue Vorlage 1870/2026: Einwohneranfrage - Severinsbrücke/Helenenwallstraße</title>
-<updated>2026-06-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1870/2026"/>
-<summary>Einwohneranfrage nach § 39 Abs. 6 · Stand: entschieden</summary>
 </entry>
 </feed>

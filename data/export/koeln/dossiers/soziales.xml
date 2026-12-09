@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/soziales</id>
 <title>Ratsatlas Köln – Soziales, Wohnen und Gesundheit</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Soziales, Wohnen und Gesundheit (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-08T00:00:00Z</updated>
+<updated>2026-12-09T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/soziales.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/soziales-wohnen-und-gesundheit/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135599#vorlage</id>
+<title>Neue Vorlage 3151/2026: Neue Gebührensatzung für die Leistungen der Stadt Köln als untere Gesundheitsbehörde</title>
+<updated>2026-12-09T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3151/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135352#vorlage</id>
 <title>Neue Vorlage 2982/2026: Verlängerung befristeter Stellen im Auszugsmanagement</title>
@@ -258,7 +265,7 @@
 <title>Ausschuss für Chancengerechtigkeit und Integration: „ungeändert empfohlen“ – AN/1812/2026 Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
-<summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Entscheidung am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135345#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -370,7 +377,7 @@
 <title>Neue Vorlage AN/1812/2026: Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
-<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: in Beratung</summary>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
@@ -426,7 +433,7 @@
 <title>Ausschuss für Chancengerechtigkeit und Integration: „vertagt“ – AN/1812/2026 Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
 <updated>2026-11-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135674#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
@@ -700,12 +707,5 @@
 <updated>2026-11-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
 <summary>Vorberatung (Fachausschuss) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134133#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
-<title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „Kenntnis genommen“ – 2240/2026 Beantwortung einer schriftlichen Anfrage der Volt-Fraktion aus der Sitzung des Hauptausschusses vom 10.08.2026 (AN/1240/2026) betreffend "Hitzeschutz für vulnerable Personengruppen"</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2240/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 </feed>
