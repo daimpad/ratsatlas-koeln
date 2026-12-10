@@ -3,38 +3,94 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-altstadt-sued</id>
 <title>Ratsatlas Köln – Altstadt/Süd</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Altstadt/Süd</subtitle>
-<updated>2026-12-09T00:00:00Z</updated>
+<updated>2026-12-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-altstadt-sued.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136276#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – AN/2041/2026 Ergänzungsantrag zu TOP 10.7: Bedarfsfeststellungsbeschluss für die Beauftragung externer Gutachterleistungen für die Gesamtinstandsetzung der Severinsbrücke (1960/2026)</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/2041/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136007#beratung-2026-12-10-Rat</id>
+<title>Rat: „endgültig zurückgezogen“ – AN/1932/2026 TOP 3.1 - Suchthilfezentrum am Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1932/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135246#beratung-2026-12-10-Rat</id>
+<title>Rat: „Kenntnis genommen“ – 2932/2026 Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke vom 14.10.2026 (AN/1623/2026) betreffend Verkehrliche Neuordnung rund um den Neumarkt</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2932/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135239#beratung-2026-12-10-Rat</id>
+<title>Rat: „Kenntnis genommen“ – 2926/2026 Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke vom 01.10.2026 (AN/1592/2026) betreffend MIV-Umfahrung Neumarkt und Durchgangsverkehr</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2926/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135147#beratung-2026-12-10-Rat</id>
+<title>Rat: „Sache ist erledigt“ – AN/1623/2026 Verkehrliche Neuordnung rund um den Neumarkt</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1623/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135007#beratung-2026-12-10-Rat</id>
+<title>Rat: „Sache ist erledigt“ – AN/1592/2026 MiV-Umfahrung Neumarkt und Durchgangsverkehr</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1592/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
+<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-12-10-Rat</id>
+<title>Rat: „geändert beschlossen“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136276#vorlage</id>
 <title>Neue Vorlage AN/2041/2026: Ergänzungsantrag zu TOP 10.7: Bedarfsfeststellungsbeschluss für die Beauftragung externer Gutachterleistungen für die Gesamtinstandsetzung der Severinsbrücke (1960/2026)</title>
 <updated>2026-12-09T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/2041/2026"/>
-<summary>Gem. Änderungsantrag (Rat) · Stand: offen</summary>
+<summary>Gem. Änderungsantrag (Rat) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135246#vorlage</id>
 <title>Neue Vorlage 2932/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke vom 14.10.2026 (AN/1623/2026) betreffend Verkehrliche Neuordnung rund um den Neumarkt</title>
 <updated>2026-12-08T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2932/2026"/>
-<summary>Beantwortung einer Anfrage (Rat bzw. HA) · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (Rat bzw. HA) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135954#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1908/2026 Schutzräume und Angebote speziell für Frauen und queere Menschen im geplanten Suchthilfezentrum Perlengraben</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1908/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-12-07-Finanzausschuss</id>
 <title>Finanzausschuss: „ohne Votum behandelt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
-<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-12-04T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
@@ -69,7 +125,7 @@
 <title>Bezirksvertretung 1 (Innenstadt): „ohne Votum behandelt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132846#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
@@ -146,7 +202,7 @@
 <title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „ohne Votum behandelt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135970#vorlage</id>
@@ -160,7 +216,7 @@
 <title>Neue Vorlage AN/1908/2026: Schutzräume und Angebote speziell für Frauen und queere Menschen im geplanten Suchthilfezentrum Perlengraben</title>
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1908/2026"/>
-<summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
+<summary>Grüne Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135939#vorlage</id>
@@ -219,25 +275,32 @@
 <summary>Vorberatung (Fachausschuss) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135239#vorlage</id>
+<title>Neue Vorlage 2926/2026: Beantwortung einer schriftlichen Anfrage der Fraktion Die Linke vom 01.10.2026 (AN/1592/2026) betreffend MIV-Umfahrung Neumarkt und Durchgangsverkehr</title>
+<updated>2026-11-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2926/2026"/>
+<summary>Beantwortung einer Anfrage (Rat bzw. HA) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135657#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
 <title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „Kenntnis genommen“ – 3191/2026 Ausweitung der Öffnungszeiten vom DKR im Gesundheitsamt am Neumarkt zum 09.01.2027</title>
 <updated>2026-11-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3191/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
 <title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „vertagt“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
 <updated>2026-11-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135657#vorlage</id>
 <title>Neue Vorlage 3191/2026: Ausweitung der Öffnungszeiten vom DKR im Gesundheitsamt am Neumarkt zum 09.01.2027</title>
 <updated>2026-11-16T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#3191/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
+<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135354#vorlage</id>
@@ -321,14 +384,14 @@
 <title>Neue Vorlage AN/1592/2026: MiV-Umfahrung Neumarkt und Durchgangsverkehr</title>
 <updated>2026-10-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1592/2026"/>
-<summary>Die Linke. Anfrage nach § 4 · Stand: offen</summary>
+<summary>Die Linke. Anfrage nach § 4 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135147#vorlage</id>
 <title>Neue Vorlage AN/1623/2026: Verkehrliche Neuordnung rund um den Neumarkt</title>
 <updated>2026-10-15T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1623/2026"/>
-<summary>Die Linke. Anfrage nach § 4 · Stand: offen</summary>
+<summary>Die Linke. Anfrage nach § 4 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132846#vorlage</id>
@@ -349,7 +412,7 @@
 <title>Rat: „vertagt“ – AN/1592/2026 MiV-Umfahrung Neumarkt und Durchgangsverkehr</title>
 <updated>2026-10-08T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1592/2026"/>
-<summary>Antrag / Anfrage am 2026-10-08; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: offen</summary>
+<summary>Antrag / Anfrage am 2026-10-08; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130728#beratung-2026-10-08-Rat</id>
@@ -643,69 +706,6 @@
 <title>Bezirksvertretung 1 (Innenstadt): „Sache ist erledigt“ – 1870/2026 Einwohneranfrage - Severinsbrücke/Helenenwallstraße</title>
 <updated>2026-06-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1870/2026"/>
-<summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133538#vorlage</id>
-<title>Neue Vorlage 1839/2026: Beantwortung einer mündlichen Anfrage zur Vorlage 0870/2026 - Sachstandsbericht zur Zukunft des Abendmarktes auf dem Rudolfplatz</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1839/2026"/>
-<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133319#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „Kenntnis genommen“ – 1748/2026 Straßenbaumaßnahme „Achterstraße“, hier: Mitteilung über notwendige Unterhaltungsmaßnahmen zur Erhaltung der Verkehrssicherheit</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1748/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133217#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „Sache ist erledigt“ – AN/0896/2026 Brand in der Severinstraße am 02.06.2026 - Rettungsfähigkeit bei engen Straßenprofilen, Antrage B90/Die Grünen</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/0896/2026"/>
-<summary>Antrag / Anfrage am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132316#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – 1117/2026 Umgestaltung Spielplatz Trude Herr Park</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#1117/2026"/>
-<summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132143#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – 0993/2026 Eingangsklassen am Musikzweig des Humboldt-Gymnasium Kartäuserwall 40, 50676 Köln-Altstadt/Süd, Schulnummer 166649</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#0993/2026"/>
-<summary>Anhörung (BV) am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132006#vorlage</id>
-<title>Neue Vorlage 0870/2026: Sachstandsbericht zur Zukunft des Abendmarktes auf dem Rudolfplatz</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#0870/2026"/>
-<summary>Mitteilung Ausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131232#beratung-2026-06-25-Ausschuss%20Kunst%20und%20Kultur</id>
-<title>Ausschuss Kunst und Kultur: „vertagt“ – 0412/2026 Sanierung und Optimierung des Fotoarchivs und der Depotflächen auf der Ebene 5.0 im Rautenstrauch-Joest-Museum hier: Aufhebungsbeschluss</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#0412/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130787#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – AN/0083/2026 Verkehrssicherheit auf der Fahrradstraße Pantaleonswall / Trierer Straße erhöhen, Antrag SPD</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/0083/2026"/>
-<summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130786#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – AN/0082/2026 Maßnahmenpaket Severinstraße, gem. Antrag SPD und Volt</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/0082/2026"/>
 <summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

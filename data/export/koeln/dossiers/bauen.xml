@@ -3,11 +3,109 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/bauen</id>
 <title>Ratsatlas Köln – Bauen und Stadtentwicklung</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Bauen und Stadtentwicklung (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-09T00:00:00Z</updated>
+<updated>2026-12-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/bauen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/bauen-und-stadtentwicklung/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#vorlage</id>
+<title>Neue Vorlage AN/2050/2026: Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2050/2026"/>
+<summary>AfD Änderungsantrag nach § 13 · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#beratung-2026-12-10-Rat</id>
+<title>Rat: „verwiesen in nachfolgende Gremien“ – AN/2050/2026 Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2050/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136077#beratung-2026-12-10-Rat</id>
+<title>Rat: „verwiesen in nachfolgende Gremien“ – AN/1975/2026 Anpassung der Leitlinien zum Bau-Turbo</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136070#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – AN/1968/2026 Übertragung einer Aufgabe an das Rechnungsprüfungsamt nach § 104 Abs. 3 GO NRW: Prüfung von wesentlichen Kostensteigerungen bei Bauvorhaben</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1968/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136052#beratung-2026-12-10-Rat</id>
+<title>Rat: „endgültig abgelehnt“ – AN/1955/2026 Alle wollen wohnen: Wohnen ist ein Menschenrecht</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1955/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134950#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 2725/2026 Beschluss über Stellungnahmen sowie Satzungsbeschluss des Bebauungsplanentwurfs [vorhabenbezogener Bebauungsplan] Nummer 74401/02, Arbeitstitel: Hauptstraße/Urbacher Weg in Köln-Porz</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2725/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134941#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 2716/2026 Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134851#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 2664/2026 Beschluss über Stellungnahmen sowie Satzungsbeschluss des Bebauungsplanentwurfs [vorhabenbezogener Bebauungsplan] Nummer 72453/03, Arbeitstitel: Adalbertstraße in Köln-Höhenberg</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenberg#2664/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134184#vorlage</id>
+<title>Neue Vorlage 2285/2026: Beschluss über Stellungnahmen, Änderung sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) Nr. 66461/16 Arbeitstitel: "Franz-Geuer-Straße" in Köln-Ehrenfeld</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2285/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134184#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 2285/2026 Beschluss über Stellungnahmen, Änderung sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) Nr. 66461/16 Arbeitstitel: "Franz-Geuer-Straße" in Köln-Ehrenfeld</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2285/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133909#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 2051/2026 Beschluss über die Stellungnahmen sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) Nr. 63452/02 Arbeitstitel: "Widdersdorfer Straße 158 und 188a" in Köln-Ehrenfeld</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2051/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133831#beratung-2026-12-10-Rat</id>
+<title>Rat: „geändert beschlossen“ – 1978/2026 Integriertes Klimaanpassungskonzept IKA Köln inklusive Maßnahmenpakete Klimawandelanpassung</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1978/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#vorlage</id>
+<title>Neue Vorlage 1430/2026: Einrichtungs- und Mittelfreigabebeschluss des Neubaus mit einer Dreifachsporthalle und entsprechende Freigabe von investiven Auszahlungsermächtigungen für die Städtische Realschule Köln-Deutz, Im Hasental 41, 50679 Köln</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#1430/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 1430/2026 Einrichtungs- und Mittelfreigabebeschluss des Neubaus mit einer Dreifachsporthalle und entsprechende Freigabe von investiven Auszahlungsermächtigungen für die Städtische Realschule Köln-Deutz, Im Hasental 41, 50679 Köln</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#1430/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134950#vorlage</id>
 <title>Neue Vorlage 2725/2026: Beschluss über Stellungnahmen sowie Satzungsbeschluss des Bebauungsplanentwurfs [vorhabenbezogener Bebauungsplan] Nummer 74401/02, Arbeitstitel: Hauptstraße/Urbacher Weg in Köln-Porz</title>
@@ -48,7 +146,7 @@
 <title>Ausschuss Schule und Weiterbildung: „ungeändert empfohlen“ – 2716/2026 Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
 <updated>2026-12-08T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-08; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-12-08; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136194#vorlage</id>
@@ -63,6 +161,20 @@
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#3517/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136149#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/2000/2026 Sanierung des 2. Frauenhauses – notwendiges Ausweichquartier</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2000/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136138#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1995/2026 Fördermöglichkeiten zur Sanierung und Weiterentwicklung der Kölner Frauenhausinfrastruktur</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1995/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136084#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
@@ -132,7 +244,7 @@
 <title>Finanzausschuss: „ohne Votum behandelt“ – 2716/2026 Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134892#beratung-2026-12-07-Finanzausschuss</id>
@@ -154,6 +266,13 @@
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1978/2026"/>
 <summary>Anhörung (BV) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133786#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – 1953/2026 Beantwortung einer Anfrage der Fraktion Die Linke zum baulichen Zustand des Zweiten Frauenhauses</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1953/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#beratung-2026-12-07-Finanzausschuss</id>
@@ -233,6 +352,13 @@
 <summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135852#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – 3330/2026 Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3330/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135852#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
 <title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 3330/2026 Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
 <updated>2026-12-03T00:00:00Z</updated>
@@ -284,6 +410,13 @@
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135696#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
 <title>Bezirksvertretung 5 (Nippes): „Kenntnis genommen“ – 3220/2026 Sachstandsbericht zur verbindlichen Bauleitplanung</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3220/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135696#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „Kenntnis genommen“ – 3220/2026 Sachstandsbericht zur verbindlichen Bauleitplanung</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3220/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
@@ -350,6 +483,13 @@
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2839/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135053#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
+<title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 2798/2026 Geschäftsbericht "Wohnen in Köln 2025" - Fakten, Zahlen, und Ergebnisse 2025</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2798/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135010#beratung-2026-12-03-Betriebsausschuss%20Wallraf-Richartz-Museum%20%26%20Fondation%20Corboud</id>
@@ -468,35 +608,28 @@
 <title>Neue Vorlage AN/2000/2026: Sanierung des 2. Frauenhauses – notwendiges Ausweichquartier</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2000/2026"/>
-<summary>Die Linke. Anfrage nach § 4 · Stand: offen</summary>
+<summary>Die Linke. Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136138#vorlage</id>
 <title>Neue Vorlage AN/1995/2026: Fördermöglichkeiten zur Sanierung und Weiterentwicklung der Kölner Frauenhausinfrastruktur</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1995/2026"/>
-<summary>SPD Anfrage nach § 4 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132852#vorlage</id>
-<title>Neue Vorlage 1430/2026: Einrichtungs- und Mittelfreigabebeschluss des Neubaus mit einer Dreifachsporthalle und entsprechende Freigabe von investiven Auszahlungsermächtigungen für die Städtische Realschule Köln-Deutz, Im Hasental 41, 50679 Köln</title>
-<updated>2026-12-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:deutz#1430/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+<summary>SPD Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136109#vorlage</id>
 <title>Neue Vorlage AN/1986/2026: Änderungsantrag CDU, SPD, Grüne/Volt "Integriertes Stadtentwicklungskonzept Porz-Mitte Empfehlungen des Beirates Porz Mitte vom 08.10.2026,</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#AN/1986/2026"/>
-<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: beraten, ohne Entscheidung</summary>
+<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136109#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
 <title>Bezirksvertretung 7 (Porz): „ungeändert beschlossen“ – AN/1986/2026 Änderungsantrag CDU, SPD, Grüne/Volt "Integriertes Stadtentwicklungskonzept Porz-Mitte Empfehlungen des Beirates Porz Mitte vom 08.10.2026,</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#AN/1986/2026"/>
-<summary>Antrag / Anfrage am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Antrag / Anfrage am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136016#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
@@ -573,139 +706,6 @@
 <title>Bezirksvertretung 7 (Porz): „ungeändert empfohlen“ – 2716/2026 Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
-<summary>Anhörung (BV) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134899#vorlage</id>
-<title>Neue Vorlage 2690/2026: Beantwortung einer schriftlichen Anfrage der FDP/KSG-Fraktion in der Sitzung des Sportausschusses am 25.06.2026 betreffend "Sachstand zur Finanzierung der Generalsanierung der Sporthalle Süd in Köln-Zollstock"</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#2690/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134680#beratung-2026-12-01-Ausschuss%20f%C3%BCr%20Bauen%20und%20Wohnen</id>
-<title>Ausschuss für Bauen und Wohnen: „Kenntnis genommen“ – 0001/2026/5 Sachstandsbericht zum Projekt Jüdisches Museum im Archäologischen Quartier Köln (MiQua) - Stand 11. November 2026</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0001/2026/5"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134256#beratung-2026-12-01-Ausschuss%20f%C3%BCr%20Bauen%20und%20Wohnen</id>
-<title>Ausschuss für Bauen und Wohnen: „Kenntnis genommen“ – 0004/2026/5 Sachstandsbericht zur Generalinstandsetzung des Römisch-Germanischen Museums (RGM) - Stand 12. November 2026</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#0004/2026/5"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133281#vorlage</id>
-<title>Neue Vorlage AN/0928/2026: Quartiersentwicklung Kalk Süd ohne Städtebauförderung und ISEK?</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#AN/0928/2026"/>
-<summary>Anfrage nach § 4 BV8 (Linke) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136084#vorlage</id>
-<title>Neue Vorlage AN/1977/2026: Mögliche Wohnbebauung an der Ignystraße in Köln-Weiden</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiden#AN/1977/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136077#vorlage</id>
-<title>Neue Vorlage AN/1975/2026: Anpassung der Leitlinien zum Bau-Turbo</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136070#vorlage</id>
-<title>Neue Vorlage AN/1968/2026: Übertragung einer Aufgabe an das Rechnungsprüfungsamt nach § 104 Abs. 3 GO NRW: Prüfung von wesentlichen Kostensteigerungen bei Bauvorhaben</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1968/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136052#vorlage</id>
-<title>Neue Vorlage AN/1955/2026: Alle wollen wohnen: Wohnen ist ein Menschenrecht</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1955/2026"/>
-<summary>Die Linke. Antrag nach § 3 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135900#vorlage</id>
-<title>Neue Vorlage 3345/2026: Beantwortung der Anfrage AN/1464/2026 zu "Klima-Sanierungsgebiete"</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3345/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134941#vorlage</id>
-<title>Neue Vorlage 2716/2026: Einrichtung der Interimsbauten infolge der Wiedereinführung des G9-Unterrichts am Lessing-Gymnasium, Heerstr. 7, 51143 Köln-Porz-Zündorf sowie entsprechende Freigabe von investiven Auszahlungsermächtigungen im Teilfinanzplan 0301, Schulträgeraufgaben</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#2716/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134892#vorlage</id>
-<title>Neue Vorlage 2684/2026: Freigabe von Mitteln aus dem politischen VN, Zuschuss für das Entlastungs- und Erweiterungsbauprojekt Hahnentorburg der EhrenGarde der Stadt Köln 1902 e.V.</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2684/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
-<title>Ausschuss für Bürgerbeteiligung, Anregungen und Beschwerden: „ungeändert beschlossen“ – 2343/2026 Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
-<updated>2026-11-30T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
-<summary>Entscheidung am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135196#vorlage</id>
-<title>Neue Vorlage 2900/2026: Aufhebung des Beschlusses zum Ausschreibungsverfahren zur Suche eines Investors*einer Investorin mit Grundstück zur Planung und Errichtung eines mindestens 4/6-zügigen Gymnasiums mit vier Sportübungseinheiten im Stadtbezirk Köln-Rodenkirchen</title>
-<updated>2026-11-27T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rodenkirchen#2900/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136016#vorlage</id>
-<title>Neue Vorlage AN/1938/2026: Anfrage CDU-Fraktion "Baugebiet Nachtigallenstraße in Porz-Wahn"</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#AN/1938/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136014#vorlage</id>
-<title>Neue Vorlage AN/1936/2026: Anfrage SPD-Fraktion "Bebauung des B-Plan-Gebiets Poller Damm – Wohnbauprojekte und Gestaltung der Erschließungsstraßen"</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:poll#AN/1936/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135852#vorlage</id>
-<title>Neue Vorlage 3330/2026: Drittes Forum Via Culturalis am 3. November 2026 – Ergebnisse und Perspektiven für die Entwicklung eines Kulturquartiers</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3330/2026"/>
-<summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135823#vorlage</id>
-<title>Neue Vorlage 3316/2026: Beantwortung einer mündlichen Nachfrage zur Mitteilung 2279/2026 zum Erhalt und zur Sicherung des Kugelgasbehälters auf dem Max Becker-Areal in Köln-Ehrenfeld</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#3316/2026"/>
-<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135758#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
-<title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 3266/2026 Informationsveranstaltung zur Sozialen Erhaltungssatzung Kalk Mitte am 19.01.2027</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3266/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135688#vorlage</id>
-<title>Neue Vorlage 3212/2026: Quartalsbericht über die Anwendung des "Wohnungsbau-Turbos" in Köln, 4. Quartal</title>
-<updated>2026-11-26T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3212/2026"/>
-<summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
+<summary>Anhörung (BV) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

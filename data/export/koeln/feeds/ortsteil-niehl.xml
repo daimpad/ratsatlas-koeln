@@ -3,24 +3,52 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-niehl</id>
 <title>Ratsatlas Köln – Niehl</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Niehl</subtitle>
-<updated>2026-12-04T00:00:00Z</updated>
+<updated>2026-12-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-niehl.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136312#vorlage</id>
+<title>Neue Vorlage AN/2061/2026: ÄA zu TOP 10.33 Grundsatzbeschluss zur zukünftigen Nutzung des Industriegebiets südlich 'Am Ölhafen' Niehl in Köln-Nippes</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/2061/2026"/>
+<summary>Die Linke. Änderungsantrag nach § 13 · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136312#beratung-2026-12-10-Rat</id>
+<title>Rat: „endgültig abgelehnt“ – AN/2061/2026 ÄA zu TOP 10.33 Grundsatzbeschluss zur zukünftigen Nutzung des Industriegebiets südlich 'Am Ölhafen' Niehl in Köln-Nippes</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/2061/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136133#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 3476/2026 Grundsatzbeschluss zur zukünftigen Nutzung des Industriegebiets südlich 'Am Ölhafen' Niehl in Köln-Nippes</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3476/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136024#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – 3420/2026 Satzung über das besondere Vorkaufsrecht für das Gebiet ‚Industriegebiet südlich „Am Ölhafen“ Niehl' in Köln-Nippes nach § 25 Absatz 1 Satz 1 Nr. 2 Baugesetzbuch</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3420/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136133#vorlage</id>
 <title>Neue Vorlage 3476/2026: Grundsatzbeschluss zur zukünftigen Nutzung des Industriegebiets südlich 'Am Ölhafen' Niehl in Köln-Nippes</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3476/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136024#vorlage</id>
 <title>Neue Vorlage 3420/2026: Satzung über das besondere Vorkaufsrecht für das Gebiet ‚Industriegebiet südlich „Am Ölhafen“ Niehl' in Köln-Nippes nach § 25 Absatz 1 Satz 1 Nr. 2 Baugesetzbuch</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3420/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135916#vorlage</id>
@@ -679,33 +707,5 @@
 <updated>2026-03-12T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1494/2025"/>
 <summary>Entscheidung am 2026-03-12; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/130501#beratung-2026-03-12-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „geändert beschlossen“ – 3638/2025 Beschluss über die Einleitung eines Bebauungsplanverfahrens (vorhabenbezogener Bebauungsplan) und zur Durchführung eines städtebaulichen Qualifizierungsverfahrens</title>
-<updated>2026-03-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3638/2025"/>
-<summary>Anhörung (BV) am 2026-03-12; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/125686#beratung-2026-03-12-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/0172/2025 Unübersichtliche Situation in der Kautschukstraße zwischen Niehler Straße und Josefine-Clouth-Straße</title>
-<updated>2026-03-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/0172/2025"/>
-<summary>Entscheidung am 2026-03-12; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/122075#beratung-2026-03-12-Bezirksvertretung%205%20%28Nippes%29</id>
-<title>Bezirksvertretung 5 (Nippes): „vertagt“ – AN/0945/2024 Weiterer Zebrastreifen in der Nesselrodestraße</title>
-<updated>2026-03-12T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/0945/2024"/>
-<summary>Entscheidung am 2026-03-12; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131514#vorlage</id>
-<title>Neue Vorlage AN/0335/2026: Radwegverbindung Neusser Landstraße – Merkenich</title>
-<updated>2026-03-02T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/0335/2026"/>
-<summary>Antrag nach § 3 BV6 (SPD) · Stand: zurückgezogen</summary>
 </entry>
 </feed>

@@ -3,11 +3,46 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/beteiligung</id>
 <title>Ratsatlas Köln – Beteiligung, Integration und Internationales</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Beteiligung, Integration und Internationales (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-08T00:00:00Z</updated>
+<updated>2026-12-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/beteiligung.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/beteiligung-integration-und-internationales/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136304#vorlage</id>
+<title>Neue Vorlage AN/2055/2026: Änderungsantrag zur Beschlussvorlage TOP 10.24 „Neukonzeption des „Kölner Bleiberechtsprogramms“ und Anpassung des zugehörigen Förderprogramms unter dem Namen „Kölner Integrationsprogramm“, Ds.-Nr. 2889/2026</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2055/2026"/>
+<summary>Die Linke. Änderungsantrag nach § 13 · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136304#beratung-2026-12-10-Rat</id>
+<title>Rat: „endgültig abgelehnt“ – AN/2055/2026 Änderungsantrag zur Beschlussvorlage TOP 10.24 „Neukonzeption des „Kölner Bleiberechtsprogramms“ und Anpassung des zugehörigen Förderprogramms unter dem Namen „Kölner Integrationsprogramm“, Ds.-Nr. 2889/2026</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2055/2026"/>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136299#vorlage</id>
+<title>Neue Vorlage AN/2051/2026: ÄA zu TOP 10.30 Fortsetzung der Maßnahme "Willkommen und Ankommen in Köln"</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2051/2026"/>
+<summary>CDU Änderungsantrag nach § 13 · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136299#beratung-2026-12-10-Rat</id>
+<title>Rat: „ungeändert beschlossen“ – AN/2051/2026 ÄA zu TOP 10.30 Fortsetzung der Maßnahme "Willkommen und Ankommen in Köln"</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2051/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135346#beratung-2026-12-10-Rat</id>
+<title>Rat: „geändert beschlossen“ – 2978/2026 Fortsetzung der Maßnahme "Willkommen und Ankommen in Köln" für Zugewanderte aus den südosteuropäischen Mitgliedsstaaten der EU</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2978/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136004#beratung-2026-12-08-Rechnungspr%C3%BCfungsausschuss</id>
 <title>Rechnungsprüfungsausschuss: „endgültig abgelehnt“ – AN/1931/2026 Maßnahmen im Ausländeramt</title>
@@ -41,7 +76,56 @@
 <title>Neue Vorlage AN/2027/2026: Änderungsantrag zu TOP 2.1 – „Förderung der Gewaltschutzberatung sowie der Kinder- und Jugendberatung“</title>
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2027/2026"/>
-<summary>Gem. Änderungsantrag (Rat) · Stand: offen</summary>
+<summary>Gem. Änderungsantrag (Rat) · Stand: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136230#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „endgültig abgelehnt“ – AN/2027/2026 Änderungsantrag zu TOP 2.1 – „Förderung der Gewaltschutzberatung sowie der Kinder- und Jugendberatung“</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2027/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136170#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/2008/2026 Sachstand Gender Budgeting Dezember 2026</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2008/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136149#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/2000/2026 Sanierung des 2. Frauenhauses – notwendiges Ausweichquartier</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2000/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136144#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1998/2026 Mobbing und Bossing bei der Arbeitgeberin Stadt Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1998/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136138#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1995/2026 Fördermöglichkeiten zur Sanierung und Weiterentwicklung der Kölner Frauenhausinfrastruktur</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1995/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135989#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1926/2026 Mehr Licht für mehr Sicherheit</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1926/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135987#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „geändert beschlossen“ – AN/1924/2026 Förderung der Gewaltschutzberatung sowie der Kinder- und Jugendberatung</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1924/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135971#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
@@ -49,6 +133,20 @@
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:suelz#3388/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135954#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – AN/1908/2026 Schutzräume und Angebote speziell für Frauen und queere Menschen im geplanten Suchthilfezentrum Perlengraben</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1908/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135949#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „Kenntnis genommen“ – 3378/2026 Orange Days 2026</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3378/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135891#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
@@ -72,6 +170,13 @@
 <summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135346#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 2978/2026 Fortsetzung der Maßnahme "Willkommen und Ankommen in Köln" für Zugewanderte aus den südosteuropäischen Mitgliedsstaaten der EU</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2978/2026"/>
+<summary>Anhörung (BV) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135346#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
 <title>Bezirksvertretung 2 (Rodenkirchen): „ungeändert empfohlen“ – 2978/2026 Fortsetzung der Maßnahme "Willkommen und Ankommen in Köln" für Zugewanderte aus den südosteuropäischen Mitgliedsstaaten der EU</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -86,6 +191,62 @@
 <summary>Vorberatung (Fachausschuss) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-07-Finanzausschuss</id>
+<title>Finanzausschuss: „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
+<title>Bezirksvertretung 4 (Ehrenfeld): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
+<title>Bezirksvertretung 3 (Lindenthal): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
+<title>Bezirksvertretung 2 (Rodenkirchen): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134855#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „Kenntnis genommen“ – 2668/2026 3. Gleichstellungsaktionsplan</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2668/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134849#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „Kenntnis genommen“ – 2662/2026 Beantwortung der Anfrage AN/1283/2026: Frauenquoten in städtischen Beteiligungsunternehmen</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2662/2026"/>
+<summary>Antrag / Anfrage am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134848#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „Kenntnis genommen“ – 2661/2026 Beantwortung einer mündlichen Anfrage von Michelle Achour zur Mitteilung 3336/2026 "Gender Pay Gap in Köln"</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2661/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134494#beratung-2026-12-07-Bezirksvertretung%202%20%28Rodenkirchen%29</id>
 <title>Bezirksvertretung 2 (Rodenkirchen): „Sache ist erledigt“ – 2498/2026 Bürgereingabe nach § 24 GO - Parksituation im Ortskern Rodenkirchen, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -93,18 +254,25 @@
 <summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133786#beratung-2026-12-07-Ausschuss%20f%C3%BCr%20die%20Gleichstellung%20von%20Frauen%20und%20M%C3%A4nnern</id>
+<title>Ausschuss für die Gleichstellung von Frauen und Männern: „vertagt“ – 1953/2026 Beantwortung einer Anfrage der Fraktion Die Linke zum baulichen Zustand des Zweiten Frauenhauses</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1953/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134849#vorlage</id>
 <title>Neue Vorlage 2662/2026: Beantwortung der Anfrage AN/1283/2026: Frauenquoten in städtischen Beteiligungsunternehmen</title>
 <updated>2026-12-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2662/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136170#vorlage</id>
 <title>Neue Vorlage AN/2008/2026: Sachstand Gender Budgeting Dezember 2026</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2008/2026"/>
-<summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
+<summary>Grüne Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
@@ -184,6 +352,27 @@
 <summary>Anhörung (BV) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-03-Bezirksvertretung%206%20%28Chorweiler%29</id>
+<title>Bezirksvertretung 6 (Chorweiler): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-03-Bezirksvertretung%205%20%28Nippes%29</id>
+<title>Bezirksvertretung 5 (Nippes): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134255#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
 <title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – 2348/2026 Einwohneranfrage, Verkehrssituation Hildeboldplatz / Im Klapperhof, Stadtbezirk 1 (Innenstadt)</title>
 <updated>2026-12-03T00:00:00Z</updated>
@@ -195,21 +384,21 @@
 <title>Neue Vorlage AN/2000/2026: Sanierung des 2. Frauenhauses – notwendiges Ausweichquartier</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2000/2026"/>
-<summary>Die Linke. Anfrage nach § 4 · Stand: offen</summary>
+<summary>Die Linke. Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136144#vorlage</id>
 <title>Neue Vorlage AN/1998/2026: Mobbing und Bossing bei der Arbeitgeberin Stadt Köln</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1998/2026"/>
-<summary>Volt Anfrage nach § 4 · Stand: offen</summary>
+<summary>Volt Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136138#vorlage</id>
 <title>Neue Vorlage AN/1995/2026: Fördermöglichkeiten zur Sanierung und Weiterentwicklung der Kölner Frauenhausinfrastruktur</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1995/2026"/>
-<summary>SPD Anfrage nach § 4 · Stand: offen</summary>
+<summary>SPD Anfrage nach § 4 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136116#vorlage</id>
@@ -251,14 +440,21 @@
 <title>Jugendhilfeausschuss: „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
+<title>Bezirksvertretung 7 (Porz): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
+<updated>2026-12-01T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134855#vorlage</id>
 <title>Neue Vorlage 2668/2026: 3. Gleichstellungsaktionsplan</title>
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2668/2026"/>
-<summary>Mitteilung Ausschuss · Stand: offen</summary>
+<summary>Mitteilung Ausschuss · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136074#vorlage</id>
@@ -350,6 +546,13 @@
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1624/2026"/>
 <summary>Antrag / Anfrage am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135039#beratung-2026-11-30-Ausschuss%20Allgemeine%20Verwaltung%20und%20Rechtsfragen%20%2F%20Vergabe%20%2F%20Internationales</id>
+<title>Ausschuss Allgemeine Verwaltung und Rechtsfragen / Vergabe / Internationales: „Kenntnis genommen“ – 2785/2026 Beantwortung einer mündlichen Anfrage von Isabel Gerken im Ausschuss Allgemeine Verwaltung/Vergabe/Internationales zur Unterbringung Geflüchteter</title>
+<updated>2026-11-30T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2785/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#beratung-2026-11-30-Ausschuss%20f%C3%BCr%20B%C3%BCrgerbeteiligung%2C%20Anregungen%20und%20Beschwerden</id>
@@ -468,7 +671,7 @@
 <title>Bezirksvertretung 8 (Kalk): „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
 <updated>2026-11-26T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Kenntnisnahme (Mitteilung) am 2026-11-26; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135116#beratung-2026-11-26-Bezirksvertretung%208%20%28Kalk%29</id>
@@ -496,216 +699,13 @@
 <title>Neue Vorlage AN/1926/2026: Mehr Licht für mehr Sicherheit</title>
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1926/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135987#vorlage</id>
 <title>Neue Vorlage AN/1924/2026: Förderung der Gewaltschutzberatung sowie der Kinder- und Jugendberatung</title>
 <updated>2026-11-25T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1924/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135954#vorlage</id>
-<title>Neue Vorlage AN/1908/2026: Schutzräume und Angebote speziell für Frauen und queere Menschen im geplanten Suchthilfezentrum Perlengraben</title>
-<updated>2026-11-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#AN/1908/2026"/>
-<summary>Grüne Anfrage nach § 4 · Stand: offen</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135891#vorlage</id>
-<title>Neue Vorlage 3340/2026: Beantwortung einer schriftlichen Anfrage der Fraktion die Grünen und der SPD, aus der Sitzung der Bezirksvertretung 2, vom 02.12.2024 betreffend "Einwohneranfrage - Godorf, Hofanlage mit Laubenhaus, Godorfer Hauptstr. [Hausnummer ausgelassen] bedroht" (Vorlage 3028/2026)</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:godorf#3340/2026"/>
-<summary>Beantwortung e. Einwohneranfrage (BV) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135341#beratung-2026-11-24-Mobilit%C3%A4tsausschuss</id>
-<title>Mobilitätsausschuss: „Kenntnis genommen“ – 2974/2026 Mitteilung zur Bürgereingabe nach § 24 GO NRW - Einsatz Anzeigen-App, Freihaltung von Fahrrad- und Fußgängerüberwegen, Erhöhung Bußgelder, Az.: [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-24T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2974/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-24; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135903#vorlage</id>
-<title>Neue Vorlage 3348/2026: Vergabe bezirksorientierter Mittel an Frauen gegen Erwerbslosigkeit e.V.</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:nippes#3348/2026"/>
-<summary>Beschlussvorlage Bezirksvertretung · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135857#vorlage</id>
-<title>Neue Vorlage AN/1863/2026: Dauerhafte Bank gegen Gewalt an Frauen und Mädchen im Stadtbezirk Innenstadt, gem. Antrag SPD und Die Linke</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/1863/2026"/>
-<summary>Gem. Antrag nach § 3 BV1 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#vorlage</id>
-<title>Neue Vorlage AN/1812/2026: Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
-<summary>Änderungsantrag nach § 13 der GeschO Rat · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135617#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „vertagt“ – AN/1791/2026 Bereitstellung von Menstruationsprodukte Spendern für die Städtischen Schulen</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1791/2026"/>
-<summary>Antrag / Anfrage am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135144#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 2868/2026 LSBTI-Förderprogramm 2026</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2868/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135134#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 2860/2026 49. Bericht zur Situation Geflüchteter in Köln</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2860/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135033#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 2780/2026 Sprach- und Integrationsmittlungspool für die Stadt Köln – bikup Jahresbericht 2025</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2780/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132422#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 1170/2026 Beantwortung der Anfrage AN/0645/2026 der Fraktion Die Linke bezüglich Partizipationsmöglichkeiten von Schulgemeinschaften und Anwohner*innen bei Bauprojekten</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1170/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132407#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – AN/0645/2026 Partizipationsmöglichkeiten von Schulgemeinschaften und Anwohner*innen bei Bauprojekten</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/0645/2026"/>
-<summary>Antrag / Anfrage am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134250#vorlage</id>
-<title>Neue Vorlage 2343/2026: Bürgereingabe nach § 24 GO NRW - Transparente, diskriminierungsfreie und demokratisch kontrollierte Vergabe von öffentlich gefördertem Wohnraum durch die GAG Immobilien AG in Köln,</title>
-<updated>2026-11-20T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2343/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135820#vorlage</id>
-<title>Neue Vorlage 3314/2026: Mitteilung offener Bürgereingaben nach § 24 GO NRW für den Ausschuss</title>
-<updated>2026-11-19T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3314/2026"/>
-<summary>Mitteilung Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135778#vorlage</id>
-<title>Neue Vorlage 3283/2026: Bürgereingaben nach §24 GO NRW - Verwahrlosung im öffentlichen Raum durch illegale Graffiti/Schmierereien/Verschmutzungen an Fassaden und Stromkästen, Aktenzeichen [Hausnummer ausgelassen]/2026 und [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-19T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3283/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135775#vorlage</id>
-<title>Neue Vorlage 3280/2026: Bürgereingaben nach §24 GO NRW - Sensibilisierung für Sauberkeit im öffentlichen Raum, Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]; Nachhaltige Verbesserung der Stadtsauberkeit - Konzeptvorschlag: "Pack´s ein - Nix lijje losse!", Aktenzeichen [Hausnummer ausgelassen]/[Hausnummer ausgelassen]</title>
-<updated>2026-11-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3280/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135718#vorlage</id>
-<title>Neue Vorlage 3235/2026: Beantwortung einer mündlichen Anfrage zur Vorlage "In Vielfalt durch Vielfalt - Strukturanalyse kulturelle Teilhabe in den städtischen Kulturinstitutionen" (0855/2026)</title>
-<updated>2026-11-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3235/2026"/>
-<summary>Beantwortung e. mündl. Anfrage (Auss.) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135617#vorlage</id>
-<title>Neue Vorlage AN/1791/2026: Bereitstellung von Menstruationsprodukte Spendern für die Städtischen Schulen</title>
-<updated>2026-11-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1791/2026"/>
-<summary>Volt Antrag nach § 3 · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135547#vorlage</id>
-<title>Neue Vorlage 3107/2026: Stellungnahme zum Antrag „Kein Raum für Sexismus und Machtmissbrauch – klare Standards in der Kölner Kulturförderung“</title>
-<updated>2026-11-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3107/2026"/>
-<summary>Stellungnahme zu e. Antrag (Ausschuss) · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135148#vorlage</id>
-<title>Neue Vorlage AN/1624/2026: Bürgerbeteiligungsportal nutzerfreundlicher gestalten und niedrigschwellige Beteiligung ermöglichen</title>
-<updated>2026-11-18T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1624/2026"/>
-<summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135684#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „vertagt“ – AN/1812/2026 Ergänzungs- und Änderungsantrag zur Beschlussvorlage 1152/2026 2. Kölner Lebenslagenbericht – Potenziale und Herkunftsidentitäten von Menschen mit internationaler Familiengeschichte stärker berücksichtigen</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1812/2026"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135673#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
-<title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „vertagt“ – AN/1806/2026 Entwicklung und Nutzung der Ehrenamtskarte und der Jubiläums-Ehrenamtskarte in Köln</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1806/2026"/>
-<summary>Antrag / Anfrage am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135569#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „Kenntnis genommen“ – 3126/2026 Beantwortung der Anfrage der CDU-Fraktion im Rat der Stadt Köln aus der Sitzung des Ausschusses für Chancengerechtigkeit und Integration vom 15.09.2026 betreffend die Mehrsprachigkeit bei Ämtern</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3126/2026"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135531#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „ungeändert beschlossen“ – AN/1775/2026 Prüfantrag zur „Interkulturelle Öffnung der Kölner Senior*innenarbeit – Gleichberechtigte Teilhabe älterer Menschen mit internationaler Familiengeschichte“</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1775/2026"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135516#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „geändert beschlossen“ – AN/1767/2026 Antrag zum Thema Landtagswahlen in NRW 2027 „Potentiale von Menschen mit internationaler Familiengeschichte hervorheben - keinen Wahlkampf auf dem Rücken dieser Menschen“</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1767/2026"/>
-<summary>Entscheidung am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135406#vorlage</id>
-<title>Neue Vorlage 3016/2026: Beantwortung einer Anfrage im Ausschuss Chancengerechtigkeit und Integration des Mitglieds Sati Arikpinar zum Thema Passbeschaffung bei jungen Geflüchteten aus Afghanistan (AN/1360/2026)</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3016/2026"/>
-<summary>Beantwortung einer Anfrage (Ausschuss) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135406#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „vertagt“ – 3016/2026 Beantwortung einer Anfrage im Ausschuss Chancengerechtigkeit und Integration des Mitglieds Sati Arikpinar zum Thema Passbeschaffung bei jungen Geflüchteten aus Afghanistan (AN/1360/2026)</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3016/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135258#beratung-2026-11-17-Ausschuss%20Soziales%2C%20Gesundheit%2C%20Seniorinnen%20und%20Senioren</id>
-<title>Ausschuss Soziales, Gesundheit, Seniorinnen und Senioren: „Kenntnis genommen“ – 2941/2026 Beantwortung der Anfrage AN/1454/2026 von SE Schubert bezüglich geschlechtersensibler Toilettenanlagen bei Veranstaltungen der Stadt oder in städtischen Gebäuden</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2941/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135144#beratung-2026-11-17-Ausschuss%20f%C3%BCr%20Chancengerechtigkeit%20und%20Integration</id>
-<title>Ausschuss für Chancengerechtigkeit und Integration: „Kenntnis genommen“ – 2868/2026 LSBTI-Förderprogramm 2026</title>
-<updated>2026-11-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2868/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

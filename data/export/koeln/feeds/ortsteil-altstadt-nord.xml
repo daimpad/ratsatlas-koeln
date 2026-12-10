@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-altstadt-nord</id>
 <title>Ratsatlas Köln – Altstadt/Nord</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Altstadt/Nord</subtitle>
-<updated>2026-12-07T00:00:00Z</updated>
+<updated>2026-12-10T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-altstadt-nord.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134315#vorlage</id>
+<title>Neue Vorlage 2397/2026: Voruntersuchung zur Erhöhung der Betriebssicherheit und Reduzierung des Ausfallrisikos des Gebäudeensembles Museum Ludwig, Philharmonie und Tiefgarage – Bedarfsfeststellungs- und Planungsbeschluss</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2397/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134315#beratung-2026-12-10-Rat</id>
+<title>Rat: „geändert beschlossen“ – 2397/2026 Voruntersuchung zur Erhöhung der Betriebssicherheit und Reduzierung des Ausfallrisikos des Gebäudeensembles Museum Ludwig, Philharmonie und Tiefgarage – Bedarfsfeststellungs- und Planungsbeschluss</title>
+<updated>2026-12-10T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2397/2026"/>
+<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135934#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
 <title>Bezirksvertretung 9 (Mülheim): „vertagt“ – AN/1901/2026 Bepflanzte Sitzmöbel auf dem Mülheimer Bahnhofsvorplatz aufarbeiten oder ersetzen</title>
@@ -65,6 +79,13 @@
 <summary>Antrag / Anfrage am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135943#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – 3374/2026 Beantwortung einer schriftlichen Anfrage der Fraktion B90/Die Grünen aus der Sitzung der Bezirksvertretung Innenstadt v. 17.09.2026; betr. "Regelung der Zufahrt auf den Roncalliplatz und zum Dom-Hotel" (AN/1431/2026)</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3374/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135459#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
 <title>Ausschuss für Stadtentwicklung und regionale Zusammenarbeit: „Kenntnis genommen“ – 3050/2026 Beantwortung einer mündlichen Anfrage des RM Schwanitz aus der Sitzung am 01.10.2026 betr.Sachstand Außerkraftsetzung der Widmung am Roncalliplatz</title>
 <updated>2026-12-03T00:00:00Z</updated>
@@ -84,13 +105,6 @@
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2839/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134315#vorlage</id>
-<title>Neue Vorlage 2397/2026: Voruntersuchung zur Erhöhung der Betriebssicherheit und Reduzierung des Ausfallrisikos des Gebäudeensembles Museum Ludwig, Philharmonie und Tiefgarage – Bedarfsfeststellungs- und Planungsbeschluss</title>
-<updated>2026-12-03T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2397/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134315#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
@@ -139,7 +153,7 @@
 <title>Neue Vorlage 3374/2026: Beantwortung einer schriftlichen Anfrage der Fraktion B90/Die Grünen aus der Sitzung der Bezirksvertretung Innenstadt v. 17.09.2026; betr. "Regelung der Zufahrt auf den Roncalliplatz und zum Dom-Hotel" (AN/1431/2026)</title>
 <updated>2026-12-02T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3374/2026"/>
-<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+<summary>Beantwortung einer Anfrage (BV) · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136103#vorlage</id>
@@ -693,19 +707,5 @@
 <updated>2026-06-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#0870/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-06-30; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133716#vorlage</id>
-<title>Neue Vorlage AN/1159/2026: Einbahnstraßenregelung Wolfstraße /Entlastung der Gertruden- und Apostelnstraße, gem. Dringlichkeitsantrag B90/Die Grünen, Die Linke, CDU und SPD</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#AN/1159/2026"/>
-<summary>Gem. Dringlichkeitsantrag BV1 · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133716#beratung-2026-06-25-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert beschlossen“ – AN/1159/2026 Einbahnstraßenregelung Wolfstraße /Entlastung der Gertruden- und Apostelnstraße, gem. Dringlichkeitsantrag B90/Die Grünen, Die Linke, CDU und SPD</title>
-<updated>2026-06-25T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#AN/1159/2026"/>
-<summary>Entscheidung am 2026-06-25; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
