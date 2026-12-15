@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/bezirk-innenstadt</id>
 <title>Ratsatlas Köln – Stadtbezirk Innenstadt, ohne genaueren Ort</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Stadtbezirk Innenstadt, ohne genaueren Ort</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-15T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/bezirk-innenstadt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135380#vorlage</id>
+<title>Neue Vorlage 2998/2026: Beantwortung einer Anfrage der CDU-Fraktion in der Bezirksvertretung Innenstadt vom 17.09.2026 zu AN/1447/2026 "Taubenverschmutzung an Plätzen und Brücken"</title>
+<updated>2026-12-15T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#2998/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136076#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
 <title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – AN/1974/2026 Voraussetzungen des Züricher Modells (4-Säulen-Modell), Anfrage CDU</title>
@@ -84,6 +91,13 @@
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#3303/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135380#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – 2998/2026 Beantwortung einer Anfrage der CDU-Fraktion in der Bezirksvertretung Innenstadt vom 17.09.2026 zu AN/1447/2026 "Taubenverschmutzung an Plätzen und Brücken"</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#2998/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136051#vorlage</id>
@@ -693,19 +707,5 @@
 <updated>2026-09-17T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#0636/2026"/>
 <summary>Entscheidung am 2026-09-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131582#beratung-2026-09-17-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „Sache ist erledigt“ – AN/0374/2026 Großformatige Werbung in der Innenstadt, Anfrage Die Linke</title>
-<updated>2026-09-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#AN/0374/2026"/>
-<summary>Antrag / Anfrage am 2026-09-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131338#beratung-2026-09-17-Bezirksvertretung%201%20%28Innenstadt%29</id>
-<title>Bezirksvertretung 1 (Innenstadt): „ungeändert empfohlen“ – 0483/2026 Energetische Sanierung des Quäker Nachbarschaftsheimes, Kreutzer Straße 5 - 9, 50672 Köln</title>
-<updated>2026-09-17T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:innenstadt#0483/2026"/>
-<summary>Anhörung (BV) am 2026-09-17; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

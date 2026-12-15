@@ -9,6 +9,13 @@
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136053#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – AN/1956/2026 Holweide – Stadtplanungsfehler am Bahnübergang Kaspar-Düppes-Straße, Teil 2</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1956/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135935#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
 <title>Bezirksvertretung 9 (Mülheim): „geändert beschlossen“ – AN/1902/2026 Sicherer Radverkehr entlang der Bergisch Gladbacher Straße zwischen Kreuzung Buschfeldstraße und ARAL-Tankstelle</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -27,7 +34,7 @@
 <title>Neue Vorlage AN/1956/2026: Holweide – Stadtplanungsfehler am Bahnübergang Kaspar-Düppes-Straße, Teil 2</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/1956/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+<summary>Anfrage nach § 4 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135935#vorlage</id>
@@ -700,12 +707,5 @@
 <updated>2024-06-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#AN/0773/2024"/>
 <summary>Entscheidung am 2024-06-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/121560#beratung-2024-06-03-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
-<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 1601/2024 Beantwortung einer Anfrage der Koalitionsfraktionen CDU und SPD sowie der FDP aus der Sitzung der BV 9 Mülheim am 02.08.23 betr. "Holweide–Abzweigendes Teilstück (Weg) d. Iddelsfelder Straße zw. Auf dem Pützacker/Iddelsfelder Straße" (AN/1329/2024)</title>
-<updated>2024-06-03T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:holweide#1601/2024"/>
-<summary>Kenntnisnahme (Mitteilung) am 2024-06-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>

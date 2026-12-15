@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/umwelt</id>
 <title>Ratsatlas Köln – Umwelt, Grün und Klima</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Umwelt, Grün und Klima (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-10T00:00:00Z</updated>
+<updated>2026-12-15T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/umwelt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/umwelt-gruen-und-klima/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135380#vorlage</id>
+<title>Neue Vorlage 2998/2026: Beantwortung einer Anfrage der CDU-Fraktion in der Bezirksvertretung Innenstadt vom 17.09.2026 zu AN/1447/2026 "Taubenverschmutzung an Plätzen und Brücken"</title>
+<updated>2026-12-15T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#2998/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136311#vorlage</id>
 <title>Neue Vorlage AN/2060/2026: Änderungsantrag zu TOP 3.4 – „Hitzeschutz in städtischen Einrichtungen – Klimatisierung vorbereiten und Fördermöglichkeiten konsequent nutzen“</title>
@@ -114,6 +121,13 @@
 <summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136048#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – AN/1953/2026 Raser- und Lärmbelastung auf der Honschaftsstraße in Höhenhaus</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenhaus#AN/1953/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135996#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
 <title>Bezirksvertretung 3 (Lindenthal): „Kenntnis genommen“ – 3403/2026 Beantwortung AN 1848/2026 – Ignystraße/ Garten Müller: Beschlusslage und offene Fragen zur Planung im Grünzug West</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -198,6 +212,13 @@
 <summary>Anhörung (BV) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133026#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „Kenntnis genommen“ – 1571/2026 Vorstellung: Konzept Kopfbäume in der Kölner Stadtlandschaft</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1571/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133026#beratung-2026-12-07-Bezirksvertretung%204%20%28Ehrenfeld%29</id>
 <title>Bezirksvertretung 4 (Ehrenfeld): „Kenntnis genommen“ – 1571/2026 Vorstellung: Konzept Kopfbäume in der Kölner Stadtlandschaft</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -280,6 +301,13 @@
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1850/2026"/>
 <summary>Entscheidung am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135380#beratung-2026-12-03-Bezirksvertretung%201%20%28Innenstadt%29</id>
+<title>Bezirksvertretung 1 (Innenstadt): „vertagt“ – 2998/2026 Beantwortung einer Anfrage der CDU-Fraktion in der Bezirksvertretung Innenstadt vom 17.09.2026 zu AN/1447/2026 "Taubenverschmutzung an Plätzen und Brücken"</title>
+<updated>2026-12-03T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:lindenthal#2998/2026"/>
+<summary>Kenntnisnahme (Mitteilung) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134706#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
@@ -384,7 +412,7 @@
 <title>Neue Vorlage AN/1953/2026: Raser- und Lärmbelastung auf der Honschaftsstraße in Höhenhaus</title>
 <updated>2026-11-30T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:hoehenhaus#AN/1953/2026"/>
-<summary>Anfrage nach § 4 der GeschO des Rates · Stand: offen</summary>
+<summary>Anfrage nach § 4 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135900#vorlage</id>
@@ -679,33 +707,5 @@
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1857/2026"/>
 <summary>Gem. Antrag nach § 3 BV5 · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135836#vorlage</id>
-<title>Neue Vorlage AN/1850/2026: Masterplan Sauberkeit- RheinRäumer auch für Chorweiler</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:chorweiler#AN/1850/2026"/>
-<summary>Antrag nach § 3 BV6 (CDU) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135729#vorlage</id>
-<title>Neue Vorlage 3245/2026: Erhöhung der Verbandsumlage für 2026 des Zweckverband Erholungsgebiet Stöckheimer Hof</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3245/2026"/>
-<summary>Beschlussvorlage Ausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135727#vorlage</id>
-<title>Neue Vorlage AN/1820/2026: Umsetzung der geplanten Baumpflanzungen nach Maßgabe des Straßenbaumkonzepts</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#AN/1820/2026"/>
-<summary>Anfrage nach § 4 BV8 (Grüne) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135571#beratung-2026-11-23-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 3128/2026 Beantwortung der mündlichen Anfrage zu Vorlage 2540/2026 aus der Sitzung des ASW am 21.09.2026 von Bärbel Hölzing (Bündnis 90/Die Grünen) betreffend "Förderprogramme zur Klimaanpassung von Schulhöfen"</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#3128/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-11-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

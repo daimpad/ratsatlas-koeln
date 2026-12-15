@@ -3,17 +3,24 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-duennwald</id>
 <title>Ratsatlas Köln – Dünnwald</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Dünnwald</subtitle>
-<updated>2026-11-24T00:00:00Z</updated>
+<updated>2026-12-07T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-duennwald.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
 <entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135925#beratung-2026-12-07-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
+<title>Bezirksvertretung 9 (Mülheim): „ungeändert beschlossen“ – AN/1895/2026 Dünnwald – Sanierung der Einfahrt am Parkplatz „Höhenfelder See“ am Kalkweg</title>
+<updated>2026-12-07T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald#AN/1895/2026"/>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+</entry>
+<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135925#vorlage</id>
 <title>Neue Vorlage AN/1895/2026: Dünnwald – Sanierung der Einfahrt am Parkplatz „Höhenfelder See“ am Kalkweg</title>
 <updated>2026-11-24T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald#AN/1895/2026"/>
-<summary>Antrag nach § 3 der GeschO des Rates · Stand: offen</summary>
+<summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135377#beratung-2026-11-09-Bezirksvertretung%209%20%28M%C3%BClheim%29</id>
@@ -700,12 +707,5 @@
 <updated>2024-11-04T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald#AN/1419/2024"/>
 <summary>Entscheidung am 2024-11-04; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/122119#beratung-2024-10-28-Ausschuss%20Schule%20und%20Weiterbildung</id>
-<title>Ausschuss Schule und Weiterbildung: „Kenntnis genommen“ – 1946/2024 Beantwortung einer mündlichen Anfrage der CDU-Fraktion aus der Sitzung des Ausschusses für Schule und Weiterbildung am 22.04.2024 betreffend "Mensa katholische Grundschule Am Portzenacker 1b, 51069 Köln"</title>
-<updated>2024-10-28T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:duennwald#1946/2024"/>
-<summary>Kenntnisnahme (Mitteilung) am 2024-10-28; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
