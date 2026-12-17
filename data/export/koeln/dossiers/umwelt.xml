@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/umwelt</id>
 <title>Ratsatlas Köln – Umwelt, Grün und Klima</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Umwelt, Grün und Klima (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-15T00:00:00Z</updated>
+<updated>2026-12-17T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/umwelt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/umwelt-gruen-und-klima/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136377#vorlage</id>
+<title>Neue Vorlage 3649/2026: Beantwortung einer schriftlichen Anfrage der SPD-Fraktion aus der Sitzung der Bezirksvertretung Kalk vom 24.09.2026 (AN/1495/2026) betreffend Hundeschwimmen im Wake Club Cologne am Rather See</title>
+<updated>2026-12-17T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:rath-heumar#3649/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135380#vorlage</id>
 <title>Neue Vorlage 2998/2026: Beantwortung einer Anfrage der CDU-Fraktion in der Bezirksvertretung Innenstadt vom 17.09.2026 zu AN/1447/2026 "Taubenverschmutzung an Plätzen und Brücken"</title>
@@ -700,12 +707,5 @@
 <updated>2026-11-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:suelz#AN/1862/2026"/>
 <summary>Antrag nach § 3 der GeschO des Rates · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135850#vorlage</id>
-<title>Neue Vorlage AN/1857/2026: Photovoltaik für die Rettungswache Scheibenstraße</title>
-<updated>2026-11-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1857/2026"/>
-<summary>Gem. Antrag nach § 3 BV5 · Stand: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/ortsteil-kalk</id>
 <title>Ratsatlas Köln – Kalk</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Kalk</subtitle>
-<updated>2026-12-03T00:00:00Z</updated>
+<updated>2026-12-16T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ortsteil-kalk.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136354#vorlage</id>
+<title>Neue Vorlage 3627/2026: Beantwortung einer schriftlichen Anfrage der AfD-Fraktion aus der Sitzung der Bezirksvertretung Kalk vom 24.09.2026, betr. Baumaßnahme Johann-Meyer-Straße (AN/1508/2026)</title>
+<updated>2026-12-16T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3627/2026"/>
+<summary>Beantwortung einer Anfrage (BV) · Stand: offen</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135518#beratung-2026-12-03-Ausschuss%20Kunst%20und%20Kultur</id>
 <title>Ausschuss Kunst und Kultur: „Kenntnis genommen“ – 3089/2026 Ergebnisse der europaweiten Markterkundung der Hallen 75-77 in Köln-Kalk</title>
@@ -700,12 +707,5 @@
 <updated>2026-06-23T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#1896/2026"/>
 <summary>Beantwortung einer Anfrage (BV) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133304#beratung-2026-06-23-Bezirksvertretung%207%20%28Porz%29</id>
-<title>Bezirksvertretung 7 (Porz): „ungeändert beschlossen“ – AN/0941/2026 Antrag der Fraktion Bündnis 90/Die Grünen-Volt "Kippengullis an der Straßenbahnhaltestelle Porz Markt der Linie 7"</title>
-<updated>2026-06-23T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#AN/0941/2026"/>
-<summary>Antrag / Anfrage am 2026-06-23; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 </feed>
