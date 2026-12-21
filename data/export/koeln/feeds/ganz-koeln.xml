@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/ganz-koeln</id>
 <title>Ratsatlas Köln – ganz Köln</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: ganz Köln</subtitle>
-<updated>2026-12-18T00:00:00Z</updated>
+<updated>2026-12-21T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ganz-koeln.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=koeln:ganz"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#vorlage</id>
+<title>Neue Vorlage AN/2050/2026: Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
+<updated>2026-12-21T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2050/2026"/>
+<summary>AfD Änderungsantrag nach § 13 · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136077#vorlage</id>
+<title>Neue Vorlage AN/1975/2026: Anpassung der Leitlinien zum Bau-Turbo</title>
+<updated>2026-12-21T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
+<summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/107918#vorlage</id>
 <title>Neue Vorlage AN/0804/2022: Zwei neue Landschaftsparks entlang der A4 und zwischen Widdersdorf und Lövenich</title>
@@ -219,13 +233,6 @@
 <summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#vorlage</id>
-<title>Neue Vorlage AN/2050/2026: Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2050/2026"/>
-<summary>AfD Änderungsantrag nach § 13 · Stand: in Beratung</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#beratung-2026-12-10-Rat</id>
 <title>Rat: „verwiesen in nachfolgende Gremien“ – AN/2050/2026 Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
 <updated>2026-12-10T00:00:00Z</updated>
@@ -335,7 +342,7 @@
 <title>Rat: „verwiesen in nachfolgende Gremien“ – AN/1975/2026 Anpassung der Leitlinien zum Bau-Turbo</title>
 <updated>2026-12-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
-<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
+<summary>Antrag / Anfrage am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136075#beratung-2026-12-10-Rat</id>
@@ -700,12 +707,5 @@
 <updated>2026-12-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#1978/2026"/>
 <summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132896#beratung-2026-12-10-Rat</id>
-<title>Rat: „abgesetzt für diese Sitzung“ – 1469/2026 Aufstellungsbeschluss zur 16. Änderung des Landschaftsplans Köln, hier: Ausweisung eines neuen Naturschutzgebietes am Weißer Bogen</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#1469/2026"/>
-<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: in Beratung</summary>
 </entry>
 </feed>
