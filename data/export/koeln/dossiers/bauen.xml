@@ -3,7 +3,7 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/bauen</id>
 <title>Ratsatlas Köln – Bauen und Stadtentwicklung</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Bauen und Stadtentwicklung (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-21T00:00:00Z</updated>
+<updated>2026-12-22T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/bauen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/bauen-und-stadtentwicklung/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
@@ -11,16 +11,23 @@
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#vorlage</id>
 <title>Neue Vorlage AN/2050/2026: Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
-<updated>2026-12-21T00:00:00Z</updated>
+<updated>2026-12-22T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/2050/2026"/>
 <summary>AfD Änderungsantrag nach § 13 · Stand: in Beratung</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136077#vorlage</id>
 <title>Neue Vorlage AN/1975/2026: Anpassung der Leitlinien zum Bau-Turbo</title>
-<updated>2026-12-21T00:00:00Z</updated>
+<updated>2026-12-22T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
 <summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131969#vorlage</id>
+<title>Neue Vorlage 0836/2026: Anregung der Bezirksvertretung Ehrenfeld zu "Verkauf des WDR-Produktionsgeländes in Bocklemünd – das Gelände muss in der Hand der Bürger*innen bleiben</title>
+<updated>2026-12-22T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#0836/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135780#vorlage</id>
@@ -700,12 +707,5 @@
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3338/2026"/>
 <summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135815#beratung-2026-12-01-Bezirksvertretung%207%20%28Porz%29</id>
-<title>Bezirksvertretung 7 (Porz): „ungeändert beschlossen“ – AN/1840/2026 Antrag CDU Fraktion "Städtebauliche Entwicklung der nicht mehr genutzten Flächen des ehem. Vegla Geländes in Porz-Mitte"</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:porz#AN/1840/2026"/>
-<summary>Antrag / Anfrage am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>
