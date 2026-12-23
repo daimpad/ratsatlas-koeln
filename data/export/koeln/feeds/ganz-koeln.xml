@@ -3,11 +3,46 @@
 <id>tag:ratsatlas-koeln,2026:feed/ganz-koeln</id>
 <title>Ratsatlas Köln – ganz Köln</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: ganz Köln</subtitle>
-<updated>2026-12-22T00:00:00Z</updated>
+<updated>2026-12-23T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/feeds/ganz-koeln.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=koeln:ganz"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136438#vorlage</id>
+<title>Neue Vorlage 3700/2026: Einwohneranfrage betreff: "Madaus-Gartenland"</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=bezirk:kalk#3700/2026"/>
+<summary>Einwohneranfrage nach § 39 Abs. 6 · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136391#vorlage</id>
+<title>Neue Vorlage 3662/2026: Anhörung der Bezirksvertretung 8 (Kalk) zu den Ergebnissen der Öffentlichkeitsbeteiligung und Beschluss über die Vorgaben zur Ausarbeitung einer zustimmungsfäligen Planung, Arbeitstitel: Olpener Straße 460 in Köln-Merheim (Bau-Turbo gemäß § 246e Bau)</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3662/2026"/>
+<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136353#vorlage</id>
+<title>Neue Vorlage 3626/2026: Drehung Einbahnstraße Trankgassenwerft 2923/2026 - Anrufung Hauptausschuss</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3626/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132896#vorlage</id>
+<title>Neue Vorlage 1469/2026: Aufstellungsbeschluss zur 16. Änderung des Landschaftsplans Köln, hier: Ausweisung eines neuen Naturschutzgebietes am Weißer Bogen</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#1469/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131969#vorlage</id>
+<title>Neue Vorlage 0836/2026: Anregung der Bezirksvertretung Ehrenfeld zu "Verkauf des WDR-Produktionsgeländes in Bocklemünd – das Gelände muss in der Hand der Bürger*innen bleiben</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#0836/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136422#vorlage</id>
 <title>Neue Vorlage AN/2074/2026: NSU-Mahnmal an der Keupstraße endlich realisieren – politische Zusagen einhalten und eine vorgezogene Umsetzung ermöglichen</title>
@@ -30,13 +65,6 @@
 <summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131969#vorlage</id>
-<title>Neue Vorlage 0836/2026: Anregung der Bezirksvertretung Ehrenfeld zu "Verkauf des WDR-Produktionsgeländes in Bocklemünd – das Gelände muss in der Hand der Bürger*innen bleiben</title>
-<updated>2026-12-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#0836/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136410#vorlage</id>
 <title>Neue Vorlage AN/2069/2026: Ausbau zentraler Tagesaufenthaltsmöglichkeiten für die Winterhilfe</title>
 <updated>2026-12-21T00:00:00Z</updated>
@@ -44,10 +72,10 @@
 <summary>Die Linke. Antrag nach § 3 · Stand: offen</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136353#vorlage</id>
-<title>Neue Vorlage 3626/2026: Drehung Einbahnstraße Trankgassenwerft 2923/2026 - Anrufung Hauptausschuss</title>
-<updated>2026-12-21T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#3626/2026"/>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136320#vorlage</id>
+<title>Neue Vorlage 3595/2026: Barrierefreier Umbau der Bushaltestelle Ubierring 2629/2026 - Anrufung Hauptausschuss</title>
+<updated>2026-12-18T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:neustadt-sued#3595/2026"/>
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: offen</summary>
 </entry>
 <entry>
@@ -679,33 +707,5 @@
 <updated>2026-12-10T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-nord#2397/2026"/>
 <summary>Vorberatung (Fachausschuss) am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134184#vorlage</id>
-<title>Neue Vorlage 2285/2026: Beschluss über Stellungnahmen, Änderung sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) Nr. 66461/16 Arbeitstitel: "Franz-Geuer-Straße" in Köln-Ehrenfeld</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2285/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134184#beratung-2026-12-10-Rat</id>
-<title>Rat: „ungeändert beschlossen“ – 2285/2026 Beschluss über Stellungnahmen, Änderung sowie Satzungsbeschluss betreffend den Bebauungsplan-Entwurf (vorhabenbezogener Bebauungsplan) Nr. 66461/16 Arbeitstitel: "Franz-Geuer-Straße" in Köln-Ehrenfeld</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:ehrenfeld#2285/2026"/>
-<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#vorlage</id>
-<title>Neue Vorlage 2264/2026: Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: beraten, ohne Entscheidung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134161#beratung-2026-12-10-Rat</id>
-<title>Rat: „geändert beschlossen“ – 2264/2026 Suchthilfezentrum Perlengraben Beschluss Trägerschaft</title>
-<updated>2026-12-10T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:altstadt-sued#2264/2026"/>
-<summary>Entscheidung am 2026-12-10; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

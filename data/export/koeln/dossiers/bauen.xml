@@ -3,11 +3,25 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/bauen</id>
 <title>Ratsatlas Köln – Bauen und Stadtentwicklung</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Bauen und Stadtentwicklung (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-22T00:00:00Z</updated>
+<updated>2026-12-23T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/bauen.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/bauen-und-stadtentwicklung/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136391#vorlage</id>
+<title>Neue Vorlage 3662/2026: Anhörung der Bezirksvertretung 8 (Kalk) zu den Ergebnissen der Öffentlichkeitsbeteiligung und Beschluss über die Vorgaben zur Ausarbeitung einer zustimmungsfäligen Planung, Arbeitstitel: Olpener Straße 460 in Köln-Merheim (Bau-Turbo gemäß § 246e Bau)</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:kalk#3662/2026"/>
+<summary>Beschlussvorlage Ausschuss · Stand: offen</summary>
+</entry>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131969#vorlage</id>
+<title>Neue Vorlage 0836/2026: Anregung der Bezirksvertretung Ehrenfeld zu "Verkauf des WDR-Produktionsgeländes in Bocklemünd – das Gelände muss in der Hand der Bürger*innen bleiben</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#0836/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136294#vorlage</id>
 <title>Neue Vorlage AN/2050/2026: Anpassung der Leitlinien zum Bau-Turbo - AN/1975/2026 - Änderungsantrag</title>
@@ -21,13 +35,6 @@
 <updated>2026-12-22T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#AN/1975/2026"/>
 <summary>Gem. Antrag nach § 3 (Rat) · Stand: in Beratung</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/131969#vorlage</id>
-<title>Neue Vorlage 0836/2026: Anregung der Bezirksvertretung Ehrenfeld zu "Verkauf des WDR-Produktionsgeländes in Bocklemünd – das Gelände muss in der Hand der Bürger*innen bleiben</title>
-<updated>2026-12-22T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:bocklemuend-mengenich#0836/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135780#vorlage</id>
@@ -286,7 +293,7 @@
 <title>Finanzausschuss: „ungeändert beschlossen“ – 2684/2026 Freigabe von Mitteln aus dem politischen VN, Zuschuss für das Entlastungs- und Erweiterungsbauprojekt Hahnentorburg der EhrenGarde der Stadt Köln 1902 e.V.</title>
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2684/2026"/>
-<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/133831#beratung-2026-12-07-Finanzausschuss</id>
@@ -566,7 +573,7 @@
 <title>Ausschuss Kunst und Kultur: „ungeändert beschlossen“ – 2684/2026 Freigabe von Mitteln aus dem politischen VN, Zuschuss für das Entlastungs- und Erweiterungsbauprojekt Hahnentorburg der EhrenGarde der Stadt Köln 1902 e.V.</title>
 <updated>2026-12-03T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ohne:2026#2684/2026"/>
-<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Vorberatung (Fachausschuss) am 2026-12-03; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/134851#beratung-2026-12-03-Ausschuss%20f%C3%BCr%20Stadtentwicklung%20und%20regionale%20Zusammenarbeit</id>
@@ -700,12 +707,5 @@
 <updated>2026-12-01T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#AN/1889/2026"/>
 <summary>Antrag nach § 3 BV5 (SPD) · Stand: entschieden</summary>
-</entry>
-<entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135887#beratung-2026-12-01-Ausschuss%20f%C3%BCr%20Bauen%20und%20Wohnen</id>
-<title>Ausschuss für Bauen und Wohnen: „Kenntnis genommen“ – 3338/2026 Einschätzung zur Zustimmungsfähigkeit des Bauvorhabens "Feldgärtenstraße 113 in Köln-Niehl"</title>
-<updated>2026-12-01T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:niehl#3338/2026"/>
-<summary>Kenntnisnahme (Mitteilung) am 2026-12-01; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
 </entry>
 </feed>

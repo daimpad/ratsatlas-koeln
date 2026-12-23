@@ -3,11 +3,18 @@
 <id>tag:ratsatlas-koeln,2026:feed/thema/umwelt</id>
 <title>Ratsatlas Köln – Umwelt, Grün und Klima</title>
 <subtitle>Neue Vorlagen und Beratungsergebnisse: Umwelt, Grün und Klima (Zuordnung abgeleitet)</subtitle>
-<updated>2026-12-18T00:00:00Z</updated>
+<updated>2026-12-23T00:00:00Z</updated>
 <link rel="self" type="application/atom+xml" href="https://koeln.ratsatlas.de/data/export/koeln/dossiers/umwelt.xml"/>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/thema/umwelt-gruen-und-klima/"/>
 <author><name>Ratsatlas Köln</name><uri>https://koeln.ratsatlas.de/</uri></author>
 <rights>Abgeleitet aus dem Ratsinformationssystem der Stadt Köln (OParl-API; Lizenz laut Katalog dl-de/zero 2.0, Klärung mit der Stadt offen). Datenquelle: Stadt Köln – offenedaten-koeln.de. Maßgeblich ist das Original.</rights>
+<entry>
+<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132896#vorlage</id>
+<title>Neue Vorlage 1469/2026: Aufstellungsbeschluss zur 16. Änderung des Landschaftsplans Köln, hier: Ausweisung eines neuen Naturschutzgebietes am Weißer Bogen</title>
+<updated>2026-12-23T00:00:00Z</updated>
+<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#1469/2026"/>
+<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
+</entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/107918#vorlage</id>
 <title>Neue Vorlage AN/0804/2022: Zwei neue Landschaftsparks entlang der A4 und zwischen Widdersdorf und Lövenich</title>
@@ -114,13 +121,6 @@
 <summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: entschieden</summary>
 </entry>
 <entry>
-<id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/132896#vorlage</id>
-<title>Neue Vorlage 1469/2026: Aufstellungsbeschluss zur 16. Änderung des Landschaftsplans Köln, hier: Ausweisung eines neuen Naturschutzgebietes am Weißer Bogen</title>
-<updated>2026-12-08T00:00:00Z</updated>
-<link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:weiss#1469/2026"/>
-<summary>Beschlussvorlage Rat bzw. Hauptausschuss · Stand: in Beratung</summary>
-</entry>
-<entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/136223#vorlage</id>
 <title>Neue Vorlage AN/2024/2026: Ergänzungsantrag zu TOP 8.1.6: Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
 <updated>2026-12-07T00:00:00Z</updated>
@@ -181,7 +181,7 @@
 <title>Bezirksvertretung 3 (Lindenthal): „geändert beschlossen“ – AN/1862/2026 Klimaanpassung im Stadtbezirk Lindenthal – Pilotprojekt für temporäre Begrünung („Hygroskin“) auf der Sülzburgstraße prüfen</title>
 <updated>2026-12-07T00:00:00Z</updated>
 <link rel="alternate" type="text/html" href="https://koeln.ratsatlas.de/?gebiet=ortsteil:suelz#AN/1862/2026"/>
-<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: beraten, ohne Entscheidung</summary>
+<summary>Entscheidung am 2026-12-07; Ergebnis laut Ratsinformationssystem. Stand der Vorlage: entschieden</summary>
 </entry>
 <entry>
 <id>https://buergerinfo.stadt-koeln.de/oparl/bodies/stadtverwaltung_koeln/papers/vo/135833#beratung-2026-12-07-Bezirksvertretung%203%20%28Lindenthal%29</id>
